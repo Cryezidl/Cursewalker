@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 500817265af652c897531d42a3246fe2, type: 3}
+  m_Name: Scythe
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.WeaponDefinition
+  displayName: Коса
+  description: Добей врага косой, чтобы добыть кровь.
+  price:
+    resource: {fileID: 11400000, guid: c5fb3efccdc55d0199dbddfefe1d2a64, type: 2}
+    amount: 25
+  baseDamage: 40
+  reach: 2.15
+  cooldown: 0.48
+  killingBlowRewards:
+  - resource: {fileID: 11400000, guid: c24c88ee0b6157ba99bca049c5b20e7a, type: 2}
+    amount: 10
+  bladeOutline:
+  - {x: 1.32, y: 0}
+  - {x: 1.3, y: 0.35}
+  - {x: 1.04, y: 0.7}
+  - {x: 0.67, y: 0.91}
+  attackClip: {fileID: 7400000, guid: d9a7903f1e6b5675b99b90e8ab049768, type: 2}
+  edgeStart: {x: 0.84, y: -0.04}
+  edgeEnd: {x: 1.08, y: -0.29}
+  poseOverrides:
+  - original: {fileID: 7400000, guid: 187652319d0b71d4280f5dc43a103931, type: 2}
+    replacement: {fileID: 7400000, guid: 7d452f80474c51c7942253ca41f40c37, type: 2}
+  - original: {fileID: 7400000, guid: 06eddb3147a116840bd50e29a0342343, type: 2}
+    replacement: {fileID: 7400000, guid: 8b2f72e52d4c5abfb3c92ff81baa1a9b, type: 2}
+  - original: {fileID: 7400000, guid: aa8a2ee8364ecea40902bbd9c25fc6d7, type: 2}
+    replacement: {fileID: 7400000, guid: 4cbee317b57c5d67bf8155e82004ea7b, type: 2}
+  - original: {fileID: 7400000, guid: a2eb3a36fcaa010438bcc4839fe1c962, type: 2}
+    replacement: {fileID: 7400000, guid: 1cfe54781f40539f849bd88517847aa2, type: 2}
+  - original: {fileID: 7400000, guid: 45a928901c31e3a4785e3dc7f9489972, type: 2}
+    replacement: {fileID: 7400000, guid: a1f6f3b97a7d5680b798d30257a4fb28, type: 2}
+  - original: {fileID: 7400000, guid: 353e75a85ab707040b222a1f2d9648fa, type: 2}
+    replacement: {fileID: 7400000, guid: 6886c454ed3f5d1bb5a3b05a35a8adfa, type: 2}
+  - original: {fileID: 7400000, guid: 2c25f823193687f4697d03cdffcf10f5, type: 2}
+    replacement: {fileID: 7400000, guid: c42f899fd0f459e9a0b6a4094fb3c848, type: 2}

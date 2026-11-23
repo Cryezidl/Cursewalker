@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 500817265af652c897531d42a3246fe2, type: 3}
+  m_Name: Sword
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.WeaponDefinition
+  displayName: Серебряный клинок
+  description: Стартовое оружие.
+  price:
+    resource: {fileID: 11400000, guid: c5fb3efccdc55d0199dbddfefe1d2a64, type: 2}
+    amount: 0
+  baseDamage: 40
+  reach: 1.8
+  cooldown: 0.36
+  killingBlowRewards: []
+  bladeOutline: []
