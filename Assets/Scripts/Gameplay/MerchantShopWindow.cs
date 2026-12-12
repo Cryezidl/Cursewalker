@@ -4,7 +4,7 @@ using UnityEngine;
 namespace TCT.Gameplay
 {
     /// <summary>The merchant's shop drawn as an ink sheet: portrait and talk on the left, wares on the right.</summary>
-    internal sealed class MerchantShopWindow
+    internal sealed partial class MerchantShopWindow
     {
         private const float W = 1100f, H = 646f;
         private static readonly Color Ink = new(0.10f, 0.07f, 0.09f);
@@ -14,7 +14,7 @@ namespace TCT.Gameplay
 
         private static readonly System.Globalization.CultureInfo Ru = new("ru-RU");
 
-        private enum Page { Wares, Sharpen }
+        private enum Page { Wares, Sharpen, Curses }
 
         private readonly MerchantStall merchant;
         private readonly MerchantStall.Look look;
@@ -30,15 +30,18 @@ namespace TCT.Gameplay
 
         public MerchantStall Owner => merchant;
 
-        public MerchantShopWindow(MerchantStall merchant)
+        public MerchantShopWindow(MerchantStall merchant, ExpeditionMenu menu)
         {
             this.merchant = merchant;
+            this.menu = menu;
             look = merchant.Style;
         }
 
         public void Opened(DemoExpedition expedition)
         {
             page = Page.Wares;
+            BackFromCurseTree();
+            curseScroll = Vector2.zero;
             openedAt = Time.unscaledTime;
             stampRow = -1;
             stampWeapon = null;
@@ -46,7 +49,19 @@ namespace TCT.Gameplay
             Talk(MerchantStall.Pick(MerchantStall.ShopIdle));
         }
 
-        public void TogglePage() => page = page == Page.Wares ? Page.Sharpen : Page.Wares;
+        public void TogglePage() => SetPage(page switch
+        {
+            Page.Wares => Page.Sharpen,
+            Page.Sharpen => Page.Curses,
+            _ => Page.Wares,
+        });
+
+        private void SetPage(Page next)
+        {
+            if (page == next) return;
+            BackFromCurseTree();
+            page = next;
+        }
 
         private void Talk(string line)
         {
@@ -75,8 +90,12 @@ namespace TCT.Gameplay
                 Tex(new Rect(0, 0, W, H), look.sheet, Color.white, ScaleMode.StretchToFill);
                 DrawMerchantColumn(now);
                 DrawTabs(expedition);
-                if (page == Page.Wares) DrawWares(expedition, now);
-                else DrawSharpening(expedition, now);
+                switch (page)
+                {
+                    case Page.Wares: DrawWares(expedition, now); break;
+                    case Page.Sharpen: DrawSharpening(expedition, now); break;
+                    case Page.Curses: DrawCurses(expedition); break;
+                }
                 DrawFooter(close);
             }
             finally
@@ -112,17 +131,21 @@ namespace TCT.Gameplay
 
         private void DrawTabs(DemoExpedition expedition)
         {
-            if (TabButton(new Rect(410, 40, 130, 46), "Товар", page == Page.Wares)) page = Page.Wares;
-            if (TabButton(new Rect(560, 40, 160, 46), "Заточка", page == Page.Sharpen)) page = Page.Sharpen;
+            if (TabButton(new Rect(410, 40, 107, 46), "Товар", page == Page.Wares)) SetPage(Page.Wares);
+            if (TabButton(new Rect(530, 40, 130, 46), "Заточка", page == Page.Sharpen)) SetPage(Page.Sharpen);
+            if (TabButton(new Rect(675, 40, 156, 46), "Проклятия", page == Page.Curses)) SetPage(Page.Curses);
             Tex(new Rect(916, 48, 30, 30), look.coin, Color.white, ScaleMode.ScaleToFit);
-            Label(new Rect(800, 44, 110, 38), "Серебро", 19, Faded, look.serifItalic, TextAnchor.MiddleRight);
-            Label(new Rect(952, 42, 110, 40), expedition.SilverBalance.ToString("N0", Ru), 26, Ink, look.serifBold, TextAnchor.MiddleLeft);
+            Label(new Rect(833, 44, 77, 38), "Серебро", 19, Faded, look.serifItalic, TextAnchor.MiddleRight);
+            string balance = expedition.SilverBalance.ToString("N0", Ru);
+            int balanceSize = balance.Length switch { <= 5 => 26, <= 7 => 21, <= 9 => 18, _ => 14 };
+            Label(new Rect(952, 42, 94, 40), balance, balanceSize, Ink, look.serifBold);
         }
 
         private bool TabButton(Rect r, string title, bool active)
         {
             bool hover = r.Contains(Event.current.mousePosition);
-            Label(r, title, 30, active ? Ink : hover ? Blood : Faded, look.serifBold, TextAnchor.MiddleLeft);
+            Color color = active ? Ink : hover ? Blood : Faded;
+            Label(r, title, 30, color, look.serifBold);
             if (active)
                 Tex(new Rect(r.x - 6, r.yMax - 8, r.width - 10, 16), look.underline, Color.white, ScaleMode.StretchToFill);
             return GUI.Button(r, GUIContent.none, GUIStyle.none);
@@ -160,7 +183,7 @@ namespace TCT.Gameplay
                     if (InkButton(new Rect(474, y + 64, 160, 50), "Заточить", true))
                     {
                         weaponIndex = Mathf.Max(0, IndexOf(expedition.OwnedWeapons, weapon));
-                        page = Page.Sharpen;
+                        SetPage(Page.Sharpen);
                     }
                 }
                 else
@@ -312,7 +335,10 @@ namespace TCT.Gameplay
         // ------------------------------------------------------------------ footer & widgets
         private void DrawFooter(Action close)
         {
-            Label(new Rect(70, 566, 600, 30), "Esc / F — уйти        Tab — товар / заточка", 17, Faded, look.serifItalic);
+            string keys = page == Page.Curses && activeCurse
+                ? "Esc — назад        F — уйти        Tab — сменить вкладку"
+                : "Esc / F — уйти        Tab — сменить вкладку";
+            Label(new Rect(70, 566, 680, 30), keys, 17, Faded, look.serifItalic);
             if (InkButton(new Rect(892, 556, 150, 48), "Уйти", true)) close();
         }
 

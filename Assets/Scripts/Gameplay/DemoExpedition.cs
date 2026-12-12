@@ -476,7 +476,8 @@ namespace TCT.Gameplay
         {
             string area = route.AreaName(body.position.x);
             TrackZone(area);
-            DrawHudPanel(new Rect(14, 14, 422, 142), new Color(0.026f, 0.027f, 0.06f, 0.88f));
+            var playerPanel = new Rect(14f, 14f, 422f, 142f);
+            DrawHudPanel(playerPanel, new Color(0.026f, 0.027f, 0.06f, 0.88f));
             if (!InkReady) DrawHudBox(new Rect(14, 14, 422, 2), new Color(0.69f, 0.51f, 0.33f, 0.9f));
             DrawAreaTitle(new Rect(26, 19, 399, 24), area);
             DrawHudBar(new Rect(26, 49, 146, 6), fighter.Health / Mathf.Max(1f, fighter.MaxHealth),
@@ -492,7 +493,7 @@ namespace TCT.Gameplay
             if (Time.time < noticeUntil && !fighter.Defeated)
                 DrawHudLabel(new Rect(26, 127, 399, 21), notice);
 
-            DrawBelfryHud(width, height);
+            DrawBelfryHud(width, playerPanel);
             if (Time.time < subtitleUntil)
             {
                 float subtitleWidth = Mathf.Min(510f, width - 48f);
@@ -536,7 +537,7 @@ namespace TCT.Gameplay
             GUILayout.EndArea();
         }
 
-        private void DrawBelfryHud(float width, float height)
+        private void DrawBelfryHud(float width, Rect playerPanel)
         {
             var red = new Color(0.73f, 0.16f, 0.28f);
             var background = new Color(0.026f, 0.027f, 0.06f, 0.88f);
@@ -545,7 +546,7 @@ namespace TCT.Gameplay
             {
                 float barWidth = Mathf.Min(510f, width - 48f);
                 float left = (width - barWidth) * 0.5f;
-                float top = height - 122f;
+                float top = left >= playerPanel.xMax + 28f ? playerPanel.yMin : playerPanel.yMax + 22f;
                 DrawHudPanel(new Rect(left, top, barWidth, 47f), background);
                 DrawHudLabel(new Rect(left + 12f, top + 1f, 185f, 24f), "Кровавый Звонарь", true);
                 DrawHudLabel(new Rect(left + 197f, top + 1f, barWidth - 209f, 24f), belfryBoss.Cue);

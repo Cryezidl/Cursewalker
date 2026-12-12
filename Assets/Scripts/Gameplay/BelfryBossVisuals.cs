@@ -5,6 +5,12 @@ namespace TCT.Gameplay
 {
     internal sealed class BelfryBossVisuals
     {
+        internal enum ChargeFrame { Anticipation, Crouch, Launch, Extend, Contact, Gather, Brake, Recover }
+        internal enum KnellFrame { Anticipation, Windup, ChestOpening, FirstToll, Recoil, SecondToll, FollowThrough, Settle }
+        internal enum LeapFrame { Anticipation, ThighRupture, DeepCrouch }
+
+        private const float LeapPaintedHeight = 700f;
+
         private static readonly Color Flesh = new(0.52f, 0.13f, 0.22f);
         private static readonly Color Shadow = new(0.27f, 0.08f, 0.16f);
         private static readonly Color Bone = new(0.93f, 0.68f, 0.54f);
@@ -16,7 +22,10 @@ namespace TCT.Gameplay
         private readonly SpriteRenderer[] waves = new SpriteRenderer[2];
         private readonly SpriteRenderer torso, forearm, skull, bell, heart, marker, markerCore, rearLeg, frontLeg;
         private readonly Transform bodyPose;
-        private readonly SpriteRenderer fan;
+        private readonly SpriteRenderer fan, charge, knell;
+        private readonly Sprite[] chargeFrames, knellFrames;
+        private readonly SpriteRenderer phaseOneLeap, phaseTwoLeap;
+        private readonly Sprite[] phaseOneLeapFrames, phaseTwoLeapFrames;
         private readonly float fanScale;
         private readonly LineRenderer tether;
         private readonly float height;
@@ -76,6 +85,22 @@ namespace TCT.Gameplay
                 for (int i = 0; i < claws.Length; i++)
                     claws[i] = Piece("Костяное лезвие", blade, rig, Vector2.zero, new(1.7f, 0.28f), Bone, 21);
             }
+            chargeFrames = Resources.LoadAll<Sprite>("BelfryBoss/Phase1Dash");
+            if (chargeFrames.Length == (int)ChargeFrame.Recover + 1)
+                charge = CreateAttackRenderer("Рывок Звонаря", chargeFrames, 460f);
+
+            knellFrames = Resources.LoadAll<Sprite>("BelfryBoss/Phase2Knell");
+            if (knellFrames.Length == (int)KnellFrame.Settle + 1)
+                knell = CreateAttackRenderer("Набат Звонаря", knellFrames, 420f);
+
+            phaseOneLeapFrames = Resources.LoadAll<Sprite>("BelfryBoss/Phase1Jump");
+            if (phaseOneLeapFrames.Length == (int)LeapFrame.DeepCrouch + 1)
+                phaseOneLeap = CreateAttackRenderer("Прыжок Звонаря — стадия 1", phaseOneLeapFrames, LeapPaintedHeight);
+
+            phaseTwoLeapFrames = Resources.LoadAll<Sprite>("BelfryBoss/Phase2Jump");
+            if (phaseTwoLeapFrames.Length == (int)LeapFrame.DeepCrouch + 1)
+                phaseTwoLeap = CreateAttackRenderer("Прыжок Звонаря — стадия 2", phaseTwoLeapFrames, LeapPaintedHeight);
+
             Transform fleshRoot = bodyPose ? bodyPose : rig;
             float bellX = bodyPose ? height * 0.17f : 0.45f;
             bell = Piece("Колокол", bellShape, fleshRoot, new(bellX, height * 0.86f), new(1.48f, height * 0.25f), Bone, 21, -14f);
@@ -133,6 +158,31 @@ namespace TCT.Gameplay
                 claw.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
                 claw.transform.localScale = new Vector3(1.28f + pose * 1.1f, 0.26f, 1f);
             }
+        }
+
+        internal void PoseAttack(ChargeFrame? chargeFrame, KnellFrame? knellFrame, LeapFrame? leapFrame,
+            bool phaseTwo, float facing, bool flash)
+        {
+            bool charging = PoseAttackFrame(charge, chargeFrames, (int?)chargeFrame, facing, flash);
+            bool tolling = PoseAttackFrame(knell, knellFrames, (int?)knellFrame, facing, flash);
+            bool phaseOneLeaping = PoseAttackFrame(phaseOneLeap, phaseOneLeapFrames, phaseTwo ? null : (int?)leapFrame, facing, flash);
+            bool phaseTwoLeaping = PoseAttackFrame(phaseTwoLeap, phaseTwoLeapFrames, phaseTwo ? (int?)leapFrame : null, facing, flash);
+            bool showRig = !charging && !tolling && !phaseOneLeaping && !phaseTwoLeaping;
+            if (rig.gameObject.activeSelf != showRig) rig.gameObject.SetActive(showRig);
+        }
+
+        private static bool PoseAttackFrame(SpriteRenderer renderer, Sprite[] frames, int? frame, float facing, bool flash)
+        {
+            if (!renderer) return false;
+
+            bool visible = frame.HasValue;
+            if (renderer.enabled != visible) renderer.enabled = visible;
+            if (frame is not int index) return false;
+
+            renderer.sprite = frames[index];
+            renderer.flipX = facing < 0f;
+            renderer.color = flash ? Bone : Color.white;
+            return true;
         }
 
         internal void PoseSweep(float? beat, int hitCount)
@@ -237,6 +287,17 @@ namespace TCT.Gameplay
         {
             foreach (var graphic in graphics)
                 Object.Destroy(graphic);
+        }
+
+        private SpriteRenderer CreateAttackRenderer(string name, Sprite[] frames, float paintedHeight)
+        {
+            System.Array.Sort(frames, (a, b) => string.CompareOrdinal(a.name, b.name));
+            // Attack sprites share a floor pivot and include their own pose and transparent padding.
+            float scale = height * frames[0].pixelsPerUnit / paintedHeight;
+            var renderer = Piece(name, frames[0], root, Vector2.zero, Vector2.one * scale, Color.white, 20);
+            BindSpriteTexture(renderer);
+            renderer.enabled = false;
+            return renderer;
         }
 
         private SpriteRenderer Piece(string name, Sprite sprite, Transform parent, Vector2 position,

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -40,12 +41,26 @@ namespace TCT.Gameplay
         private int closedFrame = -1;
         private MerchantStall merchant;
         private MerchantShopWindow merchantWindow;
+        private readonly CurseMenuEffects curseEffects = new();
+        private readonly List<DemonDefinition> acquiredCurses = new();
+
+        internal Texture2D CurseSigil => sigil;
+        internal CurseMenuEffects CurseEffects => curseEffects;
         internal bool BlocksGameplay => open || Time.frameCount == closedFrame;
         internal bool MerchantOpen => open && merchant;
         private static Rect OpenButton => new(Screen.width - 188, 12, 176, 34);
 
         internal DemonDefinition FindDemon(string assetName) =>
             Array.Find(demons, demon => demon && demon.name == assetName);
+
+        internal void CollectAcquiredCurses(List<DemonDefinition> result)
+        {
+            result.Clear();
+            var belfryCurse = expedition.UnlockedBelfryCurse;
+            foreach (var demon in demons)
+                if (demon && demon != belfryCurse && !result.Contains(demon)) result.Add(demon);
+            if (belfryCurse) result.Add(belfryCurse);
+        }
 
         private void Awake() => expedition = GetComponent<DemoExpedition>();
 
@@ -67,8 +82,12 @@ namespace TCT.Gameplay
             if (keys == null) return;
             if (MerchantOpen)
             {
-                if (keys.escapeKey.wasPressedThisFrame || keys.fKey.wasPressedThisFrame || keys.iKey.wasPressedThisFrame)
+                if (keys.fKey.wasPressedThisFrame || keys.iKey.wasPressedThisFrame)
                     Close();
+                else if (keys.escapeKey.wasPressedThisFrame)
+                {
+                    if (!merchantWindow.BackFromCurseTree()) Close();
+                }
                 else if (keys.tabKey.wasPressedThisFrame)
                     merchantWindow.TogglePage();
                 return;
@@ -80,7 +99,7 @@ namespace TCT.Gameplay
             }
             else if (open && keys.escapeKey.wasPressedThisFrame)
             {
-                if (tab == Tab.Demons && selectedDemon) selectedDemon = null;
+                if (tab == Tab.Demons && selectedDemon) ClearCurseSelection();
                 else if (tab == Tab.Inventory && weaponPage) weaponPage = false;
                 else if (tab == Tab.Shop) tab = Tab.Inventory;
                 else Close();
@@ -106,7 +125,7 @@ namespace TCT.Gameplay
             Open();
             if (!open) return;
             merchant = stall;
-            if (merchantWindow == null || merchantWindow.Owner != stall) merchantWindow = new MerchantShopWindow(stall);
+            if (merchantWindow == null || merchantWindow.Owner != stall) merchantWindow = new MerchantShopWindow(stall, this);
             merchantWindow.Opened(expedition);
         }
 
@@ -116,6 +135,7 @@ namespace TCT.Gameplay
             open = false;
             closedFrame = Time.frameCount;
             Time.timeScale = timeBeforePause;
+            curseEffects.Release();
             if (merchant)
             {
                 merchant.OnShopClosed();
@@ -171,8 +191,7 @@ namespace TCT.Gameplay
                             Array.IndexOf(demons, selectedDemon) >= 0)) DrawTree();
                         else
                         {
-                            selectedDemon = null;
-                            selectedUpgrade = null;
+                            if (selectedDemon || selectedUpgrade != null) ClearCurseSelection();
                             DrawDemons();
                         }
                         break;
@@ -198,19 +217,20 @@ namespace TCT.Gameplay
             if (Button(new Rect(974, 23, 112, 33), "Закрыть  [I]", Muted)) Close();
             if (Button(new Rect(34, 75, 181, 38), "Инвентарь", Gold, tab == Tab.Inventory))
             {
+                if (tab == Tab.Demons) ClearCurseSelection();
                 tab = Tab.Inventory;
                 weaponPage = false;
             }
             if (Button(new Rect(227, 75, 181, 38), "Оружейная", Gold, tab == Tab.Shop))
             {
+                if (tab == Tab.Demons) ClearCurseSelection();
                 tab = Tab.Shop;
                 weaponPage = false;
             }
             if (Button(new Rect(420, 75, 222, 38), expedition.CurseText("tab"), Lilac, tab == Tab.Demons))
             {
                 tab = Tab.Demons;
-                selectedDemon = expedition.UnlockedBelfryCurse;
-                selectedUpgrade = null;
+                ClearCurseSelection();
             }
             Paint(new Rect(7, 124, Width - 14, 1), Rim);
         }
@@ -478,15 +498,20 @@ namespace TCT.Gameplay
             Label(new Rect(x, 452, 104, 28), value, 20, Text, bold: true);
         }
 
+        private void ClearCurseSelection()
+        {
+            selectedDemon = null;
+            selectedUpgrade = null;
+            curseEffects.ResetHover();
+        }
+
         private void DrawDemons()
         {
             Label(new Rect(34, 143, 400, 32), expedition.CurseText("tab"), 23, Text, bold: true);
             var area = new Rect(34, 187, 1052, 384);
             Box(area, new Color(0.032f, 0.024f, 0.067f, 0.68f), Rim);
-            DemonDefinition belfryCurse = expedition.UnlockedBelfryCurse;
-            int count = belfryCurse ? 1 : 0;
-            foreach (var demon in demons)
-                if (demon) count++;
+            CollectAcquiredCurses(acquiredCurses);
+            int count = acquiredCurses.Count;
 
             if (count == 0)
             {
@@ -499,10 +524,7 @@ namespace TCT.Gameplay
             var view = new Rect(48, 201, 1024, 356);
             demonScroll = GUI.BeginScrollView(view, demonScroll,
                 new Rect(0, 0, 1008, Mathf.CeilToInt(count / 4f) * 162 - 12), false, false);
-            int index = 0;
-            foreach (var demon in demons)
-                if (demon) DrawDemonCard(demon, index++);
-            if (belfryCurse) DrawDemonCard(belfryCurse, index);
+            for (int i = 0; i < count; i++) DrawDemonCard(acquiredCurses[i], i);
             GUI.EndScrollView();
         }
 
@@ -521,7 +543,11 @@ namespace TCT.Gameplay
         private void DrawTree()
         {
             DemonDefinition demon = selectedDemon;
-            if (Button(new Rect(34, 143, 118, 32), expedition.CurseText("back"), Lilac)) selectedDemon = null;
+            if (Button(new Rect(34, 143, 118, 32), expedition.CurseText("back"), Lilac))
+            {
+                ClearCurseSelection();
+                return;
+            }
             Label(new Rect(168, 143, 530, 32), demon == expedition.UnlockedBelfryCurse ? expedition.CurseText("name") : demon.displayName, 23, Text, bold: true);
             Label(new Rect(716, 143, 370, 32), expedition.CurseText("tree"), 19, Lilac, bold: true);
             var field = new Rect(34, 187, 652, 384);
@@ -551,6 +577,8 @@ namespace TCT.Gameplay
                 bool ready = expedition.Demons.MeetsPrerequisites(demon, node);
                 Color color = unlocked ? Gold : ready ? Lilac : Muted;
                 if (Button(rect, "", color, node == selectedUpgrade)) selectedUpgrade = node;
+                curseEffects.DrawHover(node, new Rect(center.x - 44, center.y - 44, 88, 88), rect);
+                if (unlocked && demon == expedition.UnlockedBelfryCurse) CurseMenuEffects.DrawUnlockedOutline(rect);
                 DrawTexture(Inside(rect, 5), node.icon ? node.icon : sigil, color);
                 Label(new Rect(center.x - 70, center.y + 29, 140, 25), demon == expedition.UnlockedBelfryCurse ? expedition.CurseText(node.id + ".name") : node.displayName, 13, color, TextAnchor.MiddleCenter);
             }

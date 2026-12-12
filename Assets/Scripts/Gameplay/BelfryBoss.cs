@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
+using ChargeFrame = TCT.Gameplay.BelfryBossVisuals.ChargeFrame;
+using KnellFrame = TCT.Gameplay.BelfryBossVisuals.KnellFrame;
+using LeapFrame = TCT.Gameplay.BelfryBossVisuals.LeapFrame;
 
 namespace TCT.Gameplay
 {
@@ -12,6 +15,10 @@ namespace TCT.Gameplay
         private const float Margin = 2.2f;
         private const float ScreamDuration = 1.25f;
         private const float SweepInterval = 0.34f;
+        private const float ChargeDuration = 0.72f;
+        private const float ChargeClearance = 1.15f;
+        private const float SolidWidth = 2.25f;
+        private const float KnellWaveInterval = 0.47f;
         private readonly float[] availableAt = new float[(int)Move.Scream + 1];
         private readonly List<BloodEnemy> summons = new(4);
         private readonly float[] waveX = new float[2];
@@ -25,7 +32,9 @@ namespace TCT.Gameplay
         private VillageEnemySpawner spawner;
         private BelfryBossVisuals art;
         private BelfryAbsorption absorption;
-        private BoxCollider2D hurtbox;
+        private Rigidbody2D body;
+        private BoxCollider2D solid, hurtbox;
+        private Vector2 position;
         private BelfryTether tether;
         private State state;
         private Move move, previous;
@@ -69,11 +78,16 @@ namespace TCT.Gameplay
         private float Right => route.EncounterEnd - Margin;
         private float HeroX => heroBody.position.x;
         private Vector2 Feet => new(HeroX, movement.FeetY);
-        private float X => transform.position.x;
+        private float X => position.x;
         private float Floor => route.RoadSurface;
         private Vector2 Chest => (Vector2)transform.position + new Vector2(facing * 0.48f, bodyHeight * 0.59f);
         private float Elapsed => Time.time - since;
         private int SweepHits => phaseTwo ? 3 : 2;
+        private bool IsLowCharge => move == Move.Charge && state is State.Windup or State.Active;
+        private bool IsCrouching => IsLowCharge || (move == Move.Leap && state == State.Windup);
+        private bool IsKneeling => (move is Move.Charge or Move.Leap or Move.Spikes) && state == State.Recover;
+        private float PoseHeight => bodyHeight * (IsCrouching ? 0.43f : IsKneeling ? 0.59f : 1f);
+        private bool CanAdvance => !ended && hero && !hero.Defeated && !expedition.MenuBlocksGameplay;
 
         internal void Begin(DemoExpedition owner, ArenaFighter fighter, VillageRoute arena, VillageEnemySpawner village)
         {
@@ -84,7 +98,8 @@ namespace TCT.Gameplay
             route = arena;
             spawner = village;
             float x = Mathf.Clamp(route.BellX, Left, Right);
-            SetPosition(x);
+            position = new Vector2(x, Floor);
+            transform.position = position;
             facing = HeroX < x ? -1f : 1f;
             lastHeroX = HeroX;
             bodyHeight = movement.BodyHeight * 5f;
@@ -92,6 +107,17 @@ namespace TCT.Gameplay
             hurtbox = gameObject.AddComponent<BoxCollider2D>();
             hurtbox.isTrigger = true;
             hurtbox.enabled = false;
+
+            body = gameObject.AddComponent<Rigidbody2D>();
+            body.bodyType = RigidbodyType2D.Kinematic;
+            body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            var collision = new GameObject("Boss Body") { layer = LayerMask.NameToLayer("BossBody") };
+            collision.transform.SetParent(transform, false);
+            solid = collision.AddComponent<BoxCollider2D>();
+            solid.excludeLayers = ~(1 << hero.gameObject.layer);
+            solid.enabled = false;
+
             art = new BelfryBossVisuals(transform, bodyHeight);
             SetState(State.Intro, BelfryAbsorption.Duration);
             hero.HoldForCinematic();
@@ -108,6 +134,7 @@ namespace TCT.Gameplay
             ClearAbsorption();
             ended = true;
             if (hurtbox) hurtbox.enabled = false;
+            if (solid) solid.enabled = false;
             RemoveTether();
             foreach (var enemy in summons)
             {
@@ -127,9 +154,9 @@ namespace TCT.Gameplay
             Destroy(gameObject);
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
-            if (ended || hero.Defeated || expedition.MenuBlocksGameplay || Time.deltaTime <= 0f) return;
+            if (!CanAdvance) return;
 
             float delta = Time.deltaTime;
             stance = Mathf.Abs(HeroX - lastHeroX) > delta * 1.25f
@@ -141,10 +168,10 @@ namespace TCT.Gameplay
             switch (state)
             {
                 case State.Intro:
-                    absorption.Render(Elapsed, Chest);
                     if (Elapsed >= wait)
                     {
                         ClearAbsorption();
+                        EnableBodyCollision();
                         movement.SetLocomotionBlocked(false);
                         hurtbox.enabled = true;
                         SetState(State.Approach, 0.38f);
@@ -160,9 +187,29 @@ namespace TCT.Gameplay
                     if (Elapsed >= wait) SetState(State.Approach);
                     break;
             }
-            if (ended) return;
+        }
+
+        private void Update()
+        {
+            if (!CanAdvance || Time.deltaTime <= 0f) return;
+
+            if (IntroActive) absorption.Render(Elapsed, Chest);
+            else if (move == Move.Scream && state == State.Active && absorption != null)
+                absorption.Render(Elapsed * BelfryAbsorption.Duration / ScreamDuration, Chest);
             Render();
             UpdateCamera();
+        }
+
+        private void EnableBodyCollision()
+        {
+            // The player may already be standing where the boss materializes.
+            float separation = SolidWidth * 0.5f + movement.BodyHalfWidth;
+            if (Mathf.Abs(HeroX - X) < separation && Feet.y < Floor + solid.size.y &&
+                Feet.y + movement.BodyHeight > Floor)
+            {
+                heroBody.position = new Vector2(X + (separation + 0.025f) * facing, heroBody.position.y);
+            }
+            solid.enabled = true;
         }
 
         private void Approach()
@@ -288,14 +335,15 @@ namespace TCT.Gameplay
                     break;
 
                 case Move.Charge:
-                    float progress = Mathf.Clamp01(t / 0.72f);
+                    float progress = Mathf.Clamp01(t / ChargeDuration);
                     float lastX = X;
                     SetPosition(Mathf.Lerp(origin, aim, 1f - Mathf.Pow(1f - progress, 1.55f)));
-                    if (!chargeContact && HeroX >= Mathf.Min(lastX, X) - 1.1f &&
-                        HeroX <= Mathf.Max(lastX, X) + 1.1f && Feet.y < Floor + 1.15f)
+                    float contactRange = SolidWidth * 0.5f + movement.BodyHalfWidth;
+                    if (!chargeContact && HeroX >= Mathf.Min(lastX, X) - contactRange &&
+                        HeroX <= Mathf.Max(lastX, X) + contactRange && Feet.y < Floor + ChargeClearance)
                     {
                         chargeContact = true;
-                        hero.ReceiveAttack(34f, transform.position, bypassGuard: true);
+                        hero.ReceiveAttack(34f, position, bypassGuard: true);
                     }
                     if (progress >= 1f) Recover(1.5f);
                     break;
@@ -332,7 +380,7 @@ namespace TCT.Gameplay
                         expedition.RingBelfry();
                         strike = 1;
                     }
-                    if (AdvanceWaves(t, 0.47f, 14f, 1.05f, 17f, 48f)) Recover(2f);
+                    if (AdvanceWaves(t, KnellWaveInterval, 14f, 1.05f, 17f, 48f)) Recover(2f);
                     break;
 
                 case Move.Tether:
@@ -381,7 +429,6 @@ namespace TCT.Gameplay
                         strike = 1;
                         ResolveScream();
                     }
-                    absorption.Render(t * BelfryAbsorption.Duration / ScreamDuration, Chest);
                     if (t >= ScreamDuration)
                     {
                         ClearAbsorption();
@@ -480,13 +527,20 @@ namespace TCT.Gameplay
             state = next;
             since = Time.time;
             wait = duration;
+            float height = IsLowCharge ? ChargeClearance : PoseHeight;
+            if (solid.size.y != height)
+            {
+                solid.size = new Vector2(SolidWidth, height);
+                solid.offset = Vector2.up * (height * 0.5f);
+            }
         }
 
         private void SetPosition(float x, float height = 0f)
         {
             // The encounter spans one continuous road. Props and boundary colliders
             // on the Ground layer must never act as a platform under the boss.
-            transform.position = new Vector3(x, Floor + height, 0f);
+            position = new Vector2(x, Floor + height);
+            body.MovePosition(position);
         }
 
         void IMeleeTarget.Hit(MeleeHit hit)
@@ -500,19 +554,18 @@ namespace TCT.Gameplay
         private void Render()
         {
             bool windup = state == State.Windup;
-            bool crouching = (move == Move.Charge && state is State.Windup or State.Active) ||
-                (move == Move.Leap && windup);
             bool sweeping = move == Move.Sweep && (windup || state == State.Active);
             float pose = move == Move.Sweep && state == State.Active
                 ? Mathf.PingPong(1f + 2f * Elapsed / SweepInterval, 1f) : windup ? Mathf.Clamp01(Elapsed / wait) : 0f;
-            bool kneeling = (move is Move.Charge or Move.Leap or Move.Spikes) && state == State.Recover;
-            float effectiveHeight = bodyHeight * (crouching ? 0.43f : kneeling ? 0.59f : 1f);
-            Vector2 size = new(crouching ? 3f : 2.25f, effectiveHeight);
+            float effectiveHeight = PoseHeight;
+            Vector2 size = new(IsCrouching ? 3f : SolidWidth, effectiveHeight);
             hurtbox.size = size;
             hurtbox.offset = Vector2.up * (size.y * 0.5f);
+            bool flash = Time.time < lastFlash;
             art.Pose(facing, effectiveHeight / bodyHeight, sweeping, pose, phaseTwo,
-                Time.time < lastFlash, state == State.Transforming, Time.time - phaseTime, windup,
-                move == Move.Knell, kneeling && move is Move.Charge or Move.Spikes);
+                flash, state == State.Transforming, Time.time - phaseTime, windup,
+                move == Move.Knell, IsKneeling && move is Move.Charge or Move.Spikes);
+            art.PoseAttack(GetChargeFrame(), GetKnellFrame(), GetLeapFrame(pose), phaseTwo, facing, flash);
             // The first hit is at zero, with each following hit one beat later.
             float? sweepBeat = move == Move.Sweep ? state switch
             {
@@ -539,6 +592,66 @@ namespace TCT.Gameplay
                 ? new Vector2(aim, Floor + 0.65f) : default;
             art.Tether(connected || tetherCue, hand, end, connected);
             if (tether) tether.Align(hand, end);
+        }
+
+        private ChargeFrame? GetChargeFrame()
+        {
+            if (phaseTwo || move != Move.Charge) return null;
+
+            float elapsed = Elapsed;
+            return state switch
+            {
+                State.Windup => elapsed < wait * 0.44f ? ChargeFrame.Anticipation : ChargeFrame.Crouch,
+                State.Active => (elapsed / ChargeDuration) switch
+                {
+                    < 0.14f => ChargeFrame.Launch,
+                    < 0.35f => ChargeFrame.Extend,
+                    < 0.51f => ChargeFrame.Contact,
+                    < 0.79f => ChargeFrame.Gather,
+                    _ => ChargeFrame.Extend
+                },
+                State.Recover => elapsed < 0.27f ? ChargeFrame.Brake : ChargeFrame.Recover,
+                _ => null
+            };
+        }
+
+        private KnellFrame? GetKnellFrame()
+        {
+            if (move != Move.Knell) return null;
+
+            const float tollHold = 0.12f;
+            const float followThroughHold = 0.26f;
+            float elapsed = Elapsed;
+            return state switch
+            {
+                State.Windup => (elapsed / wait) switch
+                {
+                    < 0.20f => KnellFrame.Anticipation,
+                    < 0.62f => KnellFrame.Windup,
+                    _ => KnellFrame.ChestOpening
+                },
+                State.Active => elapsed switch
+                {
+                    < tollHold => KnellFrame.FirstToll,
+                    < KnellWaveInterval => KnellFrame.Recoil,
+                    < KnellWaveInterval + tollHold => KnellFrame.SecondToll,
+                    < KnellWaveInterval + tollHold + followThroughHold => KnellFrame.FollowThrough,
+                    _ => KnellFrame.Settle
+                },
+                _ => null
+            };
+        }
+
+        private LeapFrame? GetLeapFrame(float windupProgress)
+        {
+            if (move != Move.Leap || state != State.Windup) return null;
+
+            return windupProgress switch
+            {
+                < 0.30f => LeapFrame.Anticipation,
+                < 0.72f => LeapFrame.ThighRupture,
+                _ => LeapFrame.DeepCrouch
+            };
         }
 
         private void PrepareCamera()

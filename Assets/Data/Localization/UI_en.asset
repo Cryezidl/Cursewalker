@@ -198,10 +198,6 @@ MonoBehaviour:
     m_Localized: "Before the Bellringer \xB7 1,000 blood"
     m_Metadata:
       m_Items: []
-  - m_Id: 110000000045
-    m_Localized: Bellringer fight
-    m_Metadata:
-      m_Items: []
   - m_Id: 110000000046
     m_Localized: "After the Bellringer \xB7 reward collected"
     m_Metadata:

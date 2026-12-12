@@ -36,6 +36,8 @@ namespace TCT.Gameplay
 
         private void LateUpdate()
         {
+            if (cinemachine.Follow != target) return;
+
             weight = Mathf.SmoothDamp(weight, TargetWeight(), ref velocity, smoothTime);
             Apply();
         }

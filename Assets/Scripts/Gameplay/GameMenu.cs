@@ -151,7 +151,6 @@ namespace TCT.Gameplay
                 GUILayout.Space(14);
                 GUILayout.Label(Text("debug.title"), label);
                 if (Button("preset.before-boss")) StartPreset("before-boss");
-                if (Button("preset.boss-fight")) StartPreset("boss-fight");
                 if (Button("preset.after-boss")) StartPreset("after-boss");
                 if (Button("debug.all")) OpenDevelopment();
                 GUILayout.Space(14);
@@ -289,7 +288,6 @@ namespace TCT.Gameplay
             if (Button("preset.clean")) StartPreset("clean");
             if (Button("preset.village")) StartPreset("village");
             if (Button("preset.before-boss")) StartPreset("before-boss");
-            if (Button("preset.boss-fight")) StartPreset("boss-fight");
             if (Button("preset.after-boss")) StartPreset("after-boss");
             Button("preset.zone2", enabled: false);
             if (Button("preset.max-weapons")) StartPreset("max-weapons");
