@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: e50ea581fd345ca4996aae9fd84f7672, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3bdae340782a51f4597fe9833723bfd6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -192,17 +192,22 @@ MonoBehaviour:
   pickup: {fileID: 3235633858094684047}
   hurtbox: {fileID: 6525089805450989280}
   poses:
-  - {fileID: 2082272792, guid: 2f5bbc100dadeed48a04a4b5176419c3, type: 3}
-  - {fileID: 236016097, guid: 2f5bbc100dadeed48a04a4b5176419c3, type: 3}
-  - {fileID: 555295256, guid: 2f5bbc100dadeed48a04a4b5176419c3, type: 3}
-  - {fileID: 1554021978, guid: 2f5bbc100dadeed48a04a4b5176419c3, type: 3}
-  placeholder: {fileID: 21300000, guid: e50ea581fd345ca4996aae9fd84f7672, type: 3}
+  - {fileID: 21300000, guid: 3bdae340782a51f4597fe9833723bfd6, type: 3}
+  - {fileID: 21300000, guid: 23b3ccb2019660f408da0f2e03c534e2, type: 3}
+  - {fileID: 21300000, guid: 558777d926df0e04b91ff42d5a6fd2bc, type: 3}
+  - {fileID: 21300000, guid: 1b1c6b0557b1e484c89d72cf15396596, type: 3}
+  placeholder: {fileID: 0}
   loot: {fileID: 11400000, guid: 8b3d142d31a42334ab6e57fb743dcb1e, type: 2}
   terrain:
     serializedVersion: 2
     m_Bits: 8
   maxHealth: 115
   speed: 3.65
+  playerStunDuration: 0
+  blastRadius: 2.6
+  blastEnemyDamage: 60
+  blastHeroDamage: 20
+  blastKnockback: 1.6
 --- !u!1 &1825677816153054639
 GameObject:
   m_ObjectHideFlags: 0

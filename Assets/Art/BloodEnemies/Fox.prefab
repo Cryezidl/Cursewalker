@@ -192,17 +192,22 @@ MonoBehaviour:
   pickup: {fileID: 5867528884146160891}
   hurtbox: {fileID: 8750363611231756289}
   poses:
-  - {fileID: 2109069495, guid: 4ab6ab175048b9b4f9652ff46e53a4ad, type: 3}
-  - {fileID: 641754723, guid: 4ab6ab175048b9b4f9652ff46e53a4ad, type: 3}
-  - {fileID: -416733958, guid: 4ab6ab175048b9b4f9652ff46e53a4ad, type: 3}
-  - {fileID: -855265988, guid: 4ab6ab175048b9b4f9652ff46e53a4ad, type: 3}
-  placeholder: {fileID: 21300000, guid: c259688ddbc690d45a589b6145a66bf7, type: 3}
+  - {fileID: 21300000, guid: 72d8840daf65f5b4fa6694295c8c97cd, type: 3}
+  - {fileID: 21300000, guid: 1759e3dc33db0fd43b536bf5bbe740f8, type: 3}
+  - {fileID: 21300000, guid: cc692f86fe40ceb48840c9a0475250d8, type: 3}
+  - {fileID: 21300000, guid: 669e7bdd2b1b07c478370e5dde7645c9, type: 3}
+  placeholder: {fileID: 0}
   loot: {fileID: 11400000, guid: 7a8c48a25a9ef094fb10f211f68e5852, type: 2}
   terrain:
     serializedVersion: 2
     m_Bits: 8
   maxHealth: 92
   speed: 5.65
+  playerStunDuration: 0
+  blastRadius: 2.6
+  blastEnemyDamage: 60
+  blastHeroDamage: 20
+  blastKnockback: 1.6
 --- !u!1 &6259977913127044316
 GameObject:
   m_ObjectHideFlags: 0
@@ -376,7 +381,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: c259688ddbc690d45a589b6145a66bf7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 72d8840daf65f5b4fa6694295c8c97cd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
