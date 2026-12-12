@@ -20,7 +20,7 @@ namespace TCT.Gameplay
         private static readonly Color HudBlood = new(0.47f, 0.07f, 0.1f);
         private static readonly Color HudPaper = new(0.88f, 0.83f, 0.79f);
 
-        private const float ZoneSettle = 0.35f, ZoneDuration = 3.8f;
+        private const float ZoneSettle = 0.35f, ZoneDuration = 2.4f;
         private string zoneShown, zonePending, zoneTitle;
         private float zonePendingSince, zoneStartedAt = -100f;
         private readonly HashSet<string> zonesSeen = new();   // each title shows once per run
@@ -154,14 +154,14 @@ namespace TCT.Gameplay
                 padding = new RectOffset(),
                 wordWrap = false
             };
-            float fadeOut = 1f - Mathf.Clamp01((t - (ZoneDuration - 0.8f)) / 0.8f);
+            float fadeOut = 1f - Mathf.Clamp01((t - (ZoneDuration - 0.5f)) / 0.5f);
             var previous = GUI.color;
 
             // title letters, measured one by one so they can be spaced and staggered
             string title = zoneTitle.ToUpperInvariant();
             zoneStyle.font = inkHud.serifBold;
             zoneStyle.fontSize = 44;
-            float settle = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - 0.25f) / 1.1f));
+            float settle = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - 0.15f) / 0.7f));
             float spacing = Mathf.Lerp(16f, 7f, settle);
             var widths = new float[title.Length];
             float textWidth = 0f;
@@ -178,7 +178,7 @@ namespace TCT.Gameplay
             var swash = new Rect((width - swashW) * 0.5f, cy - swashH * 0.5f, swashW, swashH);
 
             // the brush stroke is dragged across from the left, then dries out
-            float reveal = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / 0.55f));
+            float reveal = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / 0.35f));
             if (inkHud.swash && reveal > 0f)
             {
                 GUI.color = new Color(1f, 1f, 1f, 0.94f * fadeOut * previous.a);
@@ -189,7 +189,7 @@ namespace TCT.Gameplay
             float x = (width - textWidth) * 0.5f;
             for (int i = 0; i < title.Length; i++)
             {
-                float local = Mathf.Clamp01((t - 0.3f - i * 0.045f) / 0.35f);
+                float local = Mathf.Clamp01((t - 0.18f - i * 0.025f) / 0.22f);
                 if (local > 0f)
                 {
                     float drop = (1f - local) * -10f;
@@ -200,10 +200,10 @@ namespace TCT.Gameplay
             }
 
             // red rule and an italic epigraph in ink underneath
-            float under = Mathf.Clamp01((t - 0.9f) / 0.5f) * fadeOut;
+            float under = Mathf.Clamp01((t - 0.55f) / 0.3f) * fadeOut;
             if (inkHud.rule && under > 0f)
             {
-                float ruleW = Mathf.Max(220f, textWidth * 0.75f) * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - 0.8f) / 0.6f));
+                float ruleW = Mathf.Max(220f, textWidth * 0.75f) * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - 0.5f) / 0.35f));
                 GUI.color = new Color(1f, 1f, 1f, under * previous.a);
                 GUI.DrawTexture(new Rect((width - ruleW) * 0.5f, swash.yMax - 4f, ruleW, 12f), inkHud.rule,
                     ScaleMode.StretchToFill, true);
