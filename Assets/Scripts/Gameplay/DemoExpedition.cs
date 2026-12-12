@@ -468,12 +468,13 @@ namespace TCT.Gameplay
 
         private void DrawHud(float width, float height)
         {
-            DrawHudBox(new Rect(14, 14, 422, 142), new Color(0.026f, 0.027f, 0.06f, 0.88f));
-            DrawHudBox(new Rect(14, 14, 422, 2), new Color(0.69f, 0.51f, 0.33f, 0.9f));
-            DrawHudLabel(new Rect(26, 19, 399, 24), route.AreaName(body.position.x), true);
-            DrawHudBox(new Rect(26, 49, 146, 6), new Color(0.27f, 0.23f, 0.34f, 0.94f));
-            DrawHudBox(new Rect(26, 49, 146 * Mathf.Clamp01(fighter.Health / Mathf.Max(1f, fighter.MaxHealth)), 6),
-                new Color(0.78f, 0.29f, 0.37f));
+            string area = route.AreaName(body.position.x);
+            TrackZone(area);
+            DrawHudPanel(new Rect(14, 14, 422, 142), new Color(0.026f, 0.027f, 0.06f, 0.88f));
+            if (!InkReady) DrawHudBox(new Rect(14, 14, 422, 2), new Color(0.69f, 0.51f, 0.33f, 0.9f));
+            DrawAreaTitle(new Rect(26, 19, 399, 24), area);
+            DrawHudBar(new Rect(26, 49, 146, 6), fighter.Health / Mathf.Max(1f, fighter.MaxHealth),
+                InkReady ? new Color(0.6f, 0.09f, 0.13f) : new Color(0.78f, 0.29f, 0.37f), new Color(0.27f, 0.23f, 0.34f, 0.94f));
             DrawHudLabel(new Rect(182, 38, 244, 24), $"{fighter.Health:0} HP   ·   {Equipped.displayName}");
             var amounts = new StringBuilder();
             foreach (var resource in resources)
@@ -490,14 +491,15 @@ namespace TCT.Gameplay
             {
                 float subtitleWidth = Mathf.Min(510f, width - 48f);
                 var subtitle = new Rect((width - subtitleWidth) * 0.5f, height - 160f, subtitleWidth, 28f);
-                DrawHudBox(subtitle, new Color(0.026f, 0.027f, 0.06f, 0.88f));
+                DrawHudPanel(subtitle, new Color(0.026f, 0.027f, 0.06f, 0.88f));
                 subtitle.xMin += 12f;
                 DrawHudLabel(subtitle, belfrySubtitle, true);
             }
             DrawWeaponAbilityHud(width, height);
+            DrawZoneCard(width, height);
 
             const string controls = "A/D · движение   Пробел · двойной прыжок   ЛКМ/J · комбо   ПКМ · блок   Q · круговой   E · оружие   1 · захват   Shift/K · рывок   F · торг   I · инвентарь   Esc · пауза";
-            DrawHudBox(new Rect(14, height - 33, Mathf.Min(1090, width - 28), 25), new Color(0.026f, 0.027f, 0.06f, 0.88f));
+            DrawHudPanel(new Rect(14, height - 33, Mathf.Min(1090, width - 28), 25), new Color(0.026f, 0.027f, 0.06f, 0.88f));
             DrawHudLabel(new Rect(24, height - 33, Mathf.Min(1070, width - 48), 25), controls);
 
             if (!debug) return;
@@ -537,24 +539,20 @@ namespace TCT.Gameplay
                 float barWidth = Mathf.Min(510f, width - 48f);
                 float left = (width - barWidth) * 0.5f;
                 float top = height - 122f;
-                DrawHudBox(new Rect(left, top, barWidth, 47f), background);
+                DrawHudPanel(new Rect(left, top, barWidth, 47f), background);
                 DrawHudLabel(new Rect(left + 12f, top + 1f, 185f, 24f), "Кровавый Звонарь", true);
                 DrawHudLabel(new Rect(left + 197f, top + 1f, barWidth - 209f, 24f), belfryBoss.Cue);
-                var bar = new Rect(left + 12f, top + 30f, barWidth - 24f, 8f);
-                DrawHudBox(bar, track);
-                bar.width *= belfryBoss.Health / BelfryBoss.MaxHealth;
-                DrawHudBox(bar, red);
+                DrawHudBar(new Rect(left + 12f, top + 30f, barWidth - 24f, 8f), belfryBoss.Health / BelfryBoss.MaxHealth, red, track);
                 return;
             }
             if (BelfryBossDefeated) return;
 
-            DrawHudBox(new Rect(14f, 162f, 422f, 43f), background);
+            DrawHudPanel(new Rect(14f, 162f, 422f, 43f), background);
             bool ready = belfryBlood >= BelfryBloodRequired;
             string label = ready ? $"{BelfryBloodRequired:N0} / {BelfryBloodRequired:N0} крови · Иди к звоннице" :
                 $"Кровь за добивания косой · {belfryBlood:N0} / {BelfryBloodRequired:N0}";
             DrawHudLabel(new Rect(26f, 164f, 398f, 21f), label, ready);
-            DrawHudBox(new Rect(26f, 190f, 398f, 6f), track);
-            DrawHudBox(new Rect(26f, 190f, 398f * belfryBlood / BelfryBloodRequired, 6f), red);
+            DrawHudBar(new Rect(26f, 190f, 398f, 6f), (float)belfryBlood / BelfryBloodRequired, red, track);
         }
 
         private void DrawWeaponAbilityHud(float width, float height)
@@ -566,7 +564,7 @@ namespace TCT.Gameplay
             string action = hookEquipped
                 ? cooldown > 0f ? $"Хук · {cooldown:0.0} с" : "E · Хук"
                 : "E · Удар в рывке";
-            DrawHudBox(new Rect(width - 254, height - 66, 240, 26), new Color(0.026f, 0.027f, 0.06f, 0.88f));
+            DrawHudPanel(new Rect(width - 254, height - 66, 240, 26), new Color(0.026f, 0.027f, 0.06f, 0.88f));
             DrawHudLabel(new Rect(width - 244, height - 66, 220, 26), action, !hookEquipped || cooldown <= 0f);
         }
 
@@ -580,10 +578,8 @@ namespace TCT.Gameplay
                 (cooldown <= 0f && fighter.HealingCharge > 0 && fighter.Health < fighter.MaxHealth);
             DrawHudLabel(new Rect(26, 82, 285, 20), $"{charge}   ·   {action}", ready);
 
-            var bar = new Rect(315, 90, 105, 6);
-            DrawHudBox(bar, new Color(0.27f, 0.23f, 0.34f, 0.94f));
-            bar.width *= (float)fighter.HealingCharge / fighter.MaxHealingCharge;
-            DrawHudBox(bar, new Color(0.46f, 0.74f, 0.56f));
+            DrawHudBar(new Rect(315, 90, 105, 6), (float)fighter.HealingCharge / fighter.MaxHealingCharge,
+                InkReady ? new Color(0.27f, 0.42f, 0.33f) : new Color(0.46f, 0.74f, 0.56f), new Color(0.27f, 0.23f, 0.34f, 0.94f));
         }
 
         private string CurrentObjective()
@@ -605,9 +601,10 @@ namespace TCT.Gameplay
 
         private void DrawHudLabel(Rect rect, string value, bool bold = false)
         {
-            hudLabel.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
-            hudLabel.normal.textColor = bold ? new Color(0.96f, 0.82f, 0.61f) : new Color(0.92f, 0.91f, 0.95f);
+            ApplyHudLabelStyle(bold);
+            FitHudLabel(rect, value);
             GUI.Label(rect, value, hudLabel);
+            hudLabel.fontSize = 15;
         }
 
         private static void DrawHudBox(Rect rect, Color color)
