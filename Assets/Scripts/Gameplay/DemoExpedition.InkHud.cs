@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace TCT.Gameplay
@@ -22,6 +23,7 @@ namespace TCT.Gameplay
         private const float ZoneSettle = 0.35f, ZoneDuration = 3.8f;
         private string zoneShown, zonePending, zoneTitle;
         private float zonePendingSince, zoneStartedAt = -100f;
+        private readonly HashSet<string> zonesSeen = new();   // each title shows once per run
         [NonSerialized] private GUIStyle zoneStyle;
 
         private bool InkReady => inkHud != null && inkHud.panel && inkHud.bar && inkHud.serif && inkHud.serifBold;
@@ -120,6 +122,7 @@ namespace TCT.Gameplay
             if (Time.unscaledTime - zonePendingSince < ZoneSettle) return;
             zoneShown = area;
             zonePending = null;
+            if (!zonesSeen.Add(area)) return;
             zoneTitle = area;
             zoneStartedAt = Time.unscaledTime;
         }
