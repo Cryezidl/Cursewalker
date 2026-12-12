@@ -9,6 +9,7 @@ namespace TCT.Gameplay
     {
         [Serializable] private struct Socket { public Sprite sprite; public Vector2 grip, tip; }
         [SerializeField] private Socket[] sockets;
+        [SerializeField] private Material strokeMaterial;
         private readonly Dictionary<Sprite, Socket> poses = new();
         private SpriteRenderer art;
         private ArenaFighter fighter;
@@ -37,7 +38,7 @@ namespace TCT.Gameplay
             part.transform.SetParent(mount,false);
             var line = part.AddComponent<LineRenderer>();
             line.useWorldSpace = false;
-            line.sharedMaterial = art.sharedMaterial;
+            line.sharedMaterial = strokeMaterial ? strokeMaterial : art.sharedMaterial;
             line.sortingLayerID = art.sortingLayerID;
             line.sortingOrder = art.sortingOrder + 1;
             line.startColor = line.endColor = color;

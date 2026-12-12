@@ -19,6 +19,322 @@ MonoBehaviour:
     m_Key: test.hello
     m_Metadata:
       m_Items: []
+  - m_Id: 110000000001
+    m_Key: menu.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000002
+    m_Key: menu.pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000003
+    m_Key: menu.new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000004
+    m_Key: menu.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000005
+    m_Key: menu.main
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000006
+    m_Key: menu.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000007
+    m_Key: menu.confirmMain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000008
+    m_Key: menu.confirmQuit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000009
+    m_Key: menu.loseRun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000010
+    m_Key: menu.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000011
+    m_Key: menu.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000012
+    m_Key: settings.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000013
+    m_Key: settings.audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000014
+    m_Key: settings.master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000015
+    m_Key: settings.music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000016
+    m_Key: settings.effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000017
+    m_Key: settings.display
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000018
+    m_Key: settings.mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000019
+    m_Key: settings.window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000020
+    m_Key: settings.borderless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000021
+    m_Key: settings.fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000022
+    m_Key: settings.resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000023
+    m_Key: settings.vsync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000024
+    m_Key: settings.gameplay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000025
+    m_Key: settings.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000026
+    m_Key: settings.shake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000027
+    m_Key: settings.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000028
+    m_Key: settings.bindings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000029
+    m_Key: debug.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000030
+    m_Key: debug.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000031
+    m_Key: debug.hotkeys
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000032
+    m_Key: debug.presetName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000033
+    m_Key: debug.saveNamed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000034
+    m_Key: debug.namedSaved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000035
+    m_Key: debug.quickSaved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000036
+    m_Key: debug.noQuickSave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000037
+    m_Key: debug.writeError
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000038
+    m_Key: debug.invalidPreset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000039
+    m_Key: debug.resetBlood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000040
+    m_Key: debug.fillBlood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000041
+    m_Key: debug.win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000042
+    m_Key: preset.clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000043
+    m_Key: preset.village
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000044
+    m_Key: preset.before-boss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000045
+    m_Key: preset.boss-fight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000046
+    m_Key: preset.after-boss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000047
+    m_Key: preset.zone2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000048
+    m_Key: preset.max-weapons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000050
+    m_Key: menu.loseSession
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000060
+    m_Key: curse.tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000061
+    m_Key: curse.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000062
+    m_Key: curse.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000063
+    m_Key: curse.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000064
+    m_Key: curse.tree
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000065
+    m_Key: curse.select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000066
+    m_Key: curse.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000067
+    m_Key: curse.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000068
+    m_Key: curse.free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000069
+    m_Key: curse.owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000070
+    m_Key: curse.need
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000071
+    m_Key: curse.poor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000072
+    m_Key: curse.buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000073
+    m_Key: curse.blood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000074
+    m_Key: curse.victory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000075
+    m_Key: curse.rematch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000076
+    m_Key: curse.fan.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000077
+    m_Key: curse.fan.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000078
+    m_Key: curse.circle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000079
+    m_Key: curse.circle.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000080
+    m_Key: curse.wideFan.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000081
+    m_Key: curse.wideFan.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000082
+    m_Key: curse.wideCircle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000083
+    m_Key: curse.wideCircle.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000084
+    m_Key: curse.overflow.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000085
+    m_Key: curse.overflow.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000086
+    m_Key: curse.heart.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000087
+    m_Key: curse.heart.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000088
+    m_Key: memory.belfry.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000089
+    m_Key: memory.belfry.text
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

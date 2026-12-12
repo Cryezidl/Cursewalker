@@ -12,11 +12,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 500817265af652c897531d42a3246fe2, type: 3}
   m_Name: Sword
   m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.WeaponDefinition
-  displayName: Серебряный клинок
-  description: Стартовое оружие.
+  poseOverrides: []
+  attackClip: {fileID: 0}
+  moveset: {fileID: 11400000, guid: 45d4e61fd9e7f334f829cc569931af16, type: 2}
+  edgeStart: {x: 0, y: 0}
+  edgeEnd: {x: 0, y: 0}
+  inventoryIcon: {fileID: 2800000, guid: 2271143d638b64a4e8b0f93ef0203c5e, type: 3}
+  displayName: "\u0421\u0435\u0440\u0435\u0431\u0440\u044F\u043D\u044B\u0439 \u043A\u043B\u0438\u043D\u043E\u043A"
+  description: "\u0421\u0442\u0430\u0440\u0442\u043E\u0432\u043E\u0435 \u043E\u0440\u0443\u0436\u0438\u0435."
   price:
     resource: {fileID: 11400000, guid: c5fb3efccdc55d0199dbddfefe1d2a64, type: 2}
     amount: 0
+  ability: 1
+  abilityPrice: 1000
+  damageUpgrade:
+    firstPrice: 300
+    priceMultiplierPercent: 150
+    maxLevel: 10
+    bonusPerLevel: 0.1
+  critUpgrade:
+    firstPrice: 400
+    priceMultiplierPercent: 150
+    maxLevel: 10
+    bonusPerLevel: 0.05
+  executionUpgrade:
+    firstPrice: 700
+    priceMultiplierPercent: 180
+    maxLevel: 5
+    bonusPerLevel: 0.08
+  lootUpgrade:
+    firstPrice: 500
+    priceMultiplierPercent: 170
+    maxLevel: 5
+    bonusPerLevel: 0.08
+  uniquePrice: 800
+  temperingPrice: 2000
   baseDamage: 40
   reach: 1.8
   cooldown: 0.36

@@ -1,0 +1,470 @@
+fileFormatVersion: 2
+guid: 4ab6ab175048b9b4f9652ff46e53a4ad
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 950320771010136943
+    second: FoxPoses_0
+  - first:
+      213: 40249689813172056
+    second: FoxPoses_1
+  - first:
+      213: 6793945529505348695
+    second: FoxPoses_2
+  - first:
+      213: 6263508608418070838
+    second: FoxPoses_3
+  - first:
+      213: -4124832640967161096
+    second: FoxPoses_4
+  - first:
+      213: -7498652574121507883
+    second: FoxPoses_5
+  - first:
+      213: 670944223977624822
+    second: FoxPoses_6
+  - first:
+      213: 4541160964251881494
+    second: FoxPoses_7
+  - first:
+      213: -5663983702744307271
+    second: FoxPoses_8
+  - first:
+      213: -8927492785387252395
+    second: FoxPoses_9
+  - first:
+      213: 756025364455197671
+    second: FoxPoses_10
+  - first:
+      213: -6375363710531958706
+    second: FoxPoses_11
+  - first:
+      213: -2955883867997499314
+    second: FoxPoses_12
+  - first:
+      213: 7634158153620204137
+    second: FoxPoses_13
+  - first:
+      213: 5579335862974065479
+    second: FoxPoses_14
+  - first:
+      213: 5850095522023542250
+    second: FoxPoses_15
+  - first:
+      213: -3887220008744676964
+    second: FoxPoses_16
+  - first:
+      213: 2285460650839484712
+    second: FoxPoses_17
+  - first:
+      213: 4567392466154693379
+    second: FoxPoses_18
+  - first:
+      213: 3967902234181843022
+    second: FoxPoses_19
+  - first:
+      213: -2158666480255158271
+    second: FoxPoses_20
+  - first:
+      213: -550957259296750591
+    second: FoxPoses_21
+  - first:
+      213: -5413031353864662221
+    second: FoxPoses_22
+  - first:
+      213: -2746103689998040604
+    second: FoxPoses_23
+  - first:
+      213: -2192006618263798480
+    second: FoxPoses_24
+  - first:
+      213: -9043824240086448701
+    second: FoxPoses_25
+  - first:
+      213: -8873336163146771571
+    second: FoxPoses_26
+  - first:
+      213: -613981097135252195
+    second: FoxPoses_27
+  - first:
+      213: 7126659116917243980
+    second: FoxPoses_28
+  - first:
+      213: 4707371853282610955
+    second: FoxPoses_29
+  - first:
+      213: 3287241947123434652
+    second: FoxPoses_30
+  - first:
+      213: -8957746022785070766
+    second: FoxPoses_31
+  - first:
+      213: 359362807713957472
+    second: FoxPoses_32
+  - first:
+      213: 7663097894747945115
+    second: FoxPoses_33
+  - first:
+      213: -7159854560387910383
+    second: FoxPoses_34
+  - first:
+      213: 4395599266570406887
+    second: FoxPoses_35
+  - first:
+      213: -3463680303147519570
+    second: FoxPoses_36
+  - first:
+      213: 5525075333672572243
+    second: FoxPoses_37
+  - first:
+      213: 5917778400876660413
+    second: FoxPoses_38
+  - first:
+      213: -2219800203278483112
+    second: FoxPoses_39
+  - first:
+      213: -9131831548779616104
+    second: FoxPoses_40
+  - first:
+      213: 3684390548623778591
+    second: FoxPoses_41
+  - first:
+      213: -4871536972168884595
+    second: FoxPoses_42
+  - first:
+      213: -5057139801117977930
+    second: FoxPoses_43
+  - first:
+      213: -3010883049163654084
+    second: FoxPoses_44
+  - first:
+      213: 6545775870106388611
+    second: FoxPoses_45
+  - first:
+      213: -3853375852987509792
+    second: FoxPoses_46
+  - first:
+      213: 3905889057062775263
+    second: FoxPoses_47
+  - first:
+      213: -955523144902929029
+    second: FoxPoses_48
+  - first:
+      213: -4585984214688105102
+    second: FoxPoses_49
+  - first:
+      213: 6748711791625864060
+    second: FoxPoses_50
+  - first:
+      213: 6002983008717617618
+    second: FoxPoses_51
+  - first:
+      213: -917584061061911818
+    second: FoxPoses_52
+  - first:
+      213: 4924586414882853293
+    second: FoxPoses_53
+  - first:
+      213: -4073824665251852552
+    second: FoxPoses_54
+  - first:
+      213: 4659909092700545289
+    second: FoxPoses_55
+  - first:
+      213: 1314389167765586025
+    second: FoxPoses_56
+  - first:
+      213: -7760326352749975590
+    second: FoxPoses_57
+  - first:
+      213: -2050859245052937621
+    second: FoxPoses_58
+  - first:
+      213: -9042194015572726347
+    second: FoxPoses_59
+  - first:
+      213: -2570004768820316655
+    second: FoxPoses_60
+  - first:
+      213: -8515975881552890132
+    second: FoxPoses_61
+  - first:
+      213: -6504160405277351951
+    second: FoxPoses_62
+  - first:
+      213: 7308845240419451327
+    second: FoxPoses_63
+  - first:
+      213: -1373356562522225294
+    second: FoxPoses_64
+  - first:
+      213: -4492287424976142443
+    second: FoxPoses_65
+  - first:
+      213: 4606765546709797083
+    second: FoxPoses_66
+  - first:
+      213: -8243348624071125931
+    second: FoxPoses_67
+  - first:
+      213: -8259533808329464565
+    second: FoxPoses_68
+  - first:
+      213: 2263128909677081295
+    second: FoxPoses_69
+  - first:
+      213: 2657645968228557551
+    second: FoxPoses_70
+  - first:
+      213: 3693725257029178371
+    second: FoxPoses_71
+  - first:
+      213: -4010482268057945035
+    second: FoxPoses_72
+  - first:
+      213: 8438624585117369084
+    second: FoxPoses_73
+  - first:
+      213: -8738190651403928184
+    second: FoxPoses_74
+  - first:
+      213: 4360500846440432684
+    second: FoxPoses_75
+  - first:
+      213: -8656638625988080885
+    second: FoxPoses_76
+  - first:
+      213: -6254906370232109606
+    second: FoxPoses_77
+  - first:
+      213: -868270408712662157
+    second: FoxPoses_78
+  - first:
+      213: 7766481981099390660
+    second: FoxPoses_79
+  - first:
+      213: 6562478932267129987
+    second: FoxPoses_80
+  - first:
+      213: 7040150471171848210
+    second: FoxPoses_81
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 296
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Fox_Idle
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 721
+        width: 586
+        height: 348
+      alignment: 9
+      pivot: {x: 0.6416382, y: 0.00862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e586ea0c1d37d2e47b25c06bbde8e442
+      internalID: 2109069495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fox_Bite
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 720
+        width: 629
+        height: 335
+      alignment: 9
+      pivot: {x: 0.6534181, y: 0.0089552235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27b4eb2bd576fb84d87670fbd04e43aa
+      internalID: 641754723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fox_Crouch
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 125
+        width: 588
+        height: 364
+      alignment: 9
+      pivot: {x: 0.6547619, y: 0.008241759}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5bde58b24a5f904da4884de50d1ce30
+      internalID: -416733958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fox_Pounce
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 164
+        width: 635
+        height: 340
+      alignment: 9
+      pivot: {x: 0.68661416, y: 0.00882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e403d3c570fe42419c574d5c3e21049
+      internalID: -855265988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 81dc901d8c93e7f43bb632a8c9c2cd89
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Fox_Bite: 641754723
+      Fox_Crouch: -416733958
+      Fox_Idle: 2109069495
+      Fox_Pounce: -855265988
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

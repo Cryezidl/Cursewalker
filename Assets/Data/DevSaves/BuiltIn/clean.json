@@ -1,0 +1,18 @@
+{
+  "game": {
+    "version": 1,
+    "wallet": [],
+    "weapons": [
+      {
+        "weapon": "Sword",
+        "levels": []
+      }
+    ],
+    "equipped": "Sword",
+    "demonNodes": [],
+    "belfryBlood": 0,
+    "belfryDefeated": false
+  },
+  "checkpoint": 0,
+  "startFight": false
+}

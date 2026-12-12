@@ -22,6 +22,322 @@ MonoBehaviour:
     m_Localized: "\u041F\u0440\u0438\u0432\u0435\u0442"
     m_Metadata:
       m_Items: []
+  - m_Id: 110000000001
+    m_Localized: "The Cursed Traveller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000002
+    m_Localized: "Пауза"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000003
+    m_Localized: "Новая игра"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000004
+    m_Localized: "Продолжить"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000005
+    m_Localized: "В главное меню"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000006
+    m_Localized: "Выйти из игры"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000007
+    m_Localized: "Вернуться в главное меню?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000008
+    m_Localized: "Выйти из игры?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000009
+    m_Localized: "Прогресс текущей вылазки будет потерян."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000010
+    m_Localized: "Подтвердить"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000011
+    m_Localized: "Назад"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000012
+    m_Localized: "Настройки"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000013
+    m_Localized: "Звук"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000014
+    m_Localized: "Общая громкость"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000015
+    m_Localized: "Музыка"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000016
+    m_Localized: "Эффекты"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000017
+    m_Localized: "Экран"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000018
+    m_Localized: "Режим экрана"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000019
+    m_Localized: "Окно"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000020
+    m_Localized: "Безрамочное окно"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000021
+    m_Localized: "Полный экран"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000022
+    m_Localized: "Разрешение"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000023
+    m_Localized: "Вертикальная синхронизация"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000024
+    m_Localized: "Игра"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000025
+    m_Localized: "Язык"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000026
+    m_Localized: "Тряска камеры"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000027
+    m_Localized: "Управление"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000028
+    m_Localized: "A / D — движение · Пробел — прыжок\nЛКМ / J — атака · W / S — направление · ПКМ — блок\nShift / K — рывок · Q — круговой удар · E — способность оружия\n1 — кровавый захват (удерживай для усиления)\nCtrl — лечение · B — вызов Звонаря\nI — инвентарь · Esc — назад / пауза"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000029
+    m_Localized: "Разработка"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000030
+    m_Localized: "Все пресеты"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000031
+    m_Localized: "F5 — быстрый снимок · F9 — загрузка · F3 — отладка · R — чистый старт"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000032
+    m_Localized: "Название пресета"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000033
+    m_Localized: "Сохранить текущее состояние как пресет"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000034
+    m_Localized: "Пресет сохранён."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000035
+    m_Localized: "Быстрый снимок сохранён."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000036
+    m_Localized: "Быстрый снимок отсутствует или повреждён."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000037
+    m_Localized: "Не удалось записать пресет."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000038
+    m_Localized: "Пресет отсутствует или повреждён."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000039
+    m_Localized: "Сбросить счётчик Звонаря"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000040
+    m_Localized: "Заполнить счётчик Звонаря"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000041
+    m_Localized: "Объявить Звонаря побеждённым"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000042
+    m_Localized: "Чистый старт в хабе"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000043
+    m_Localized: "Деревня · коса с закалкой I"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000044
+    m_Localized: "Перед Звонарём · 1 000 крови"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000045
+    m_Localized: "Бой со Звонарём"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000046
+    m_Localized: "После Звонаря · награда получена"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000047
+    m_Localized: "Вторая зона · в разработке"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000048
+    m_Localized: "Максимум доступного оружия"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000050
+    m_Localized: "Прогресс текущей игры будет потерян."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000060
+    m_Localized: "Проклятия"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000061
+    m_Localized: "Первое проклятие скрыто"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000062
+    m_Localized: "Победите босса у звонницы, чтобы открыть первое проклятие"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000063
+    m_Localized: "‹  Проклятия"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000064
+    m_Localized: "Дерево прокачки"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000065
+    m_Localized: "Выбери узел для прокачки за кровь"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000066
+    m_Localized: "Проклятие крови — Второй пульс"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000067
+    m_Localized: "Воспоминание — Звонница\nНабат стих, а рука всё ещё помнила вес верёвки.\n\nВеер в конце комбо и круг на 1 открыты. Удержание 1 расширяет круг за заряд лечения."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000068
+    m_Localized: "Бесплатно"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000069
+    m_Localized: "Открыто"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000070
+    m_Localized: "Нужны предыдущие узлы"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000071
+    m_Localized: "Не хватает крови"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000072
+    m_Localized: "Купить за кровь"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000073
+    m_Localized: "Кровь"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000074
+    m_Localized: "Победа · +2 000 серебра · Открыт Второй пульс"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000075
+    m_Localized: "Звонарь повержен · B — повторить бой"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000076
+    m_Localized: "Веер артерий"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000077
+    m_Localized: "Заверши комбо, чтобы захватить врагов впереди. Пульс ударит через 0,4 с."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000078
+    m_Localized: "Круг артерий"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000079
+    m_Localized: "Нажми 1 для захвата вокруг себя. Удерживай 1 для расширения за один заряд лечения."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000080
+    m_Localized: "Разветвление · веер"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000081
+    m_Localized: "Увеличивает дальность веера и раскрывает его шире."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000082
+    m_Localized: "Разветвление · круг"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000083
+    m_Localized: "Увеличивает радиус обычного и усиленного круга."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000084
+    m_Localized: "Перелив"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000085
+    m_Localized: "При убийстве первым пульсом каждая свободная артерия ищет новую цель рядом с телом."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000086
+    m_Localized: "Чужое русло"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000087
+    m_Localized: "Три убийства одним пульсом создают среди тел сердце. Оно бьёт вокруг себя один раз."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000088
+    m_Localized: "Воспоминание — Звонница"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110000000089
+    m_Localized: "Набат стих, а рука всё ещё помнила вес верёвки."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

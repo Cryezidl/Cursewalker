@@ -10,40 +10,59 @@ namespace TCT.Gameplay
     [CreateAssetMenu(fileName = "MovementConfig", menuName = "TCT/Movement/Movement Config")]
     public class MovementConfig : ScriptableObject
     {
-        [Header("Бег: задаём «за сколько секунд пересечь комнату»")]
+        [Header("Скорость движения")]
         [Tooltip("Эталонная дистанция в юнитах (примерно ширина типовой комнаты).")]
         [Min(1f)] public float referenceDistance = 20f;
 
-        [Tooltip("За сколько секунд эту дистанцию надо пройти обычным шагом. Отсюда считается макс. скорость.")]
-        [Min(0.1f)] public float crossTime = 4f;
+        [Tooltip("За сколько секунд эту дистанцию надо пройти по земле. Отсюда считается макс. скорость.")]
+        [Min(0.1f)] public float crossTime = 2.6666667f;
 
-        [Tooltip("Время разгона с нуля до максимальной скорости.")]
-        [Min(0.01f)] public float accelerationTime = 0.12f;
+        [Tooltip("Время разгона с нуля до максимальной скорости на земле.")]
+        [Min(0.01f)] public float accelerationTime = 0.08f;
+
+        [Tooltip("Время разгона с нуля до максимальной скорости в воздухе.")]
+        [Min(0.01f)] public float airAccelerationTime = 0.1f;
 
         [Tooltip("Время остановки с максимальной скорости. Меньше разгона, чтобы персонаж не скользил.")]
         [Min(0.01f)] public float decelerationTime = 0.06f;
 
-        [Tooltip("Время разворота (когда жмёшь в сторону, противоположную движению).")]
-        [Min(0.01f)] public float turnTime = 0.08f;
+        [Tooltip("Время торможения с полной скорости до нуля перед разгоном в обратную сторону.")]
+        [Min(0.01f)] public float turnTime = 0.04f;
 
-        [Tooltip("Множитель управляемости в воздухе. 1 = как на земле, 0 = никакого управления.")]
-        [Range(0f, 1f)] public float airControl = 0.6f;
+        [Tooltip("Множитель торможения в воздухе, в том числе перед разворотом.")]
+        [Range(0f, 1f)] public float airControl = 0.8f;
+        [Tooltip("Доля наземной скорости при движении в воздухе.")]
+        [Range(0f, 1f)] public float airSpeedMultiplier = 0.78f;
+        [Tooltip("Доля обычной наземной скорости при удержании высоты во время атаки.")]
+        [Range(0f, 1f)] public float airAttackSpeedMultiplier = 0.18666667f;
 
-        [Tooltip("Во сколько раз быстрее максимальная скорость при зажатом Run.")]
-        [Min(1f)] public float runMultiplier = 1.5f;
+        [Tooltip("Доля максимальной скорости при удержании блока.")]
+        [Range(0.01f, 1f)] public float guardSpeedMultiplier = 0.35333333f;
+
+        [Tooltip("Минимальное отклонение оси движения, которое учитывает контроллер.")]
+        [Range(0f, 0.99f)] public float moveDeadzone = 0.01f;
 
         [Header("Прыжок: задаём высоту и время подъёма")]
         [Tooltip("Высота прыжка в юнитах.")]
         [Min(0.1f)] public float jumpHeight = 3f;
 
-        [Tooltip("Сколько секунд персонаж летит вверх до верхней точки (при зажатой кнопке).")]
-        [Min(0.05f)] public float riseTime = 0.4f;
+        [Tooltip("Базовое время подъёма без учёта замедления у вершины.")]
+        [Min(0.05f)] public float riseTime = 0.41f;
+
+        [Tooltip("Высота второго прыжка относительно первого.")]
+        [Range(0.1f, 1f)] public float airJumpHeightScale = 0.7f;
+
+        [Tooltip("Множитель гравитации у верхней точки прыжка.")]
+        [Range(0.1f, 1f)] public float apexGravityMultiplier = 0.7f;
+
+        [Tooltip("До какой вертикальной скорости действует плавный переход у верхней точки, юниты в секунду.")]
+        [Min(0.1f)] public float apexSpeed = 2f;
 
         [Tooltip("Во сколько раз сильнее гравитация при падении. Делает падение «тяжелее» подъёма.")]
-        [Min(1f)] public float fallGravityMultiplier = 1.5f;
+        [Min(1f)] public float fallGravityMultiplier = 1.65f;
 
         [Tooltip("Во сколько раз сильнее гравитация, если отпустить кнопку прыжка на подъёме. Даёт короткий прыжок.")]
-        [Min(1f)] public float jumpCutMultiplier = 3f;
+        [Min(1f)] public float jumpCutMultiplier = 2.8f;
 
         [Tooltip("Предельная скорость падения, юниты в секунду.")]
         [Min(1f)] public float maxFallSpeed = 25f;
@@ -72,12 +91,12 @@ namespace TCT.Gameplay
             float airTime = riseTime + fallTime;
 
             derivedValues =
-                $"Макс. скорость: {maxSpeed:F2} юн/с (с Run: {maxSpeed * runMultiplier:F2})\n" +
-                $"Ускорение: {maxSpeed / accelerationTime:F1} юн/с²\n" +
+                $"Макс. скорость: {maxSpeed:F2} юн/с\n" +
+                $"Ускорение на земле: {maxSpeed / accelerationTime:F1} юн/с², в воздухе: {maxSpeed * airSpeedMultiplier / airAccelerationTime:F1} юн/с²\n" +
                 $"Дистанция разгона: {maxSpeed * accelerationTime / 2f:F2} юн\n" +
                 $"Гравитация: {gravity:F1} юн/с²\n" +
                 $"Скорость отрыва: {jumpVelocity:F1} юн/с\n" +
-                $"Время в воздухе: {airTime:F2} с, дальность прыжка на бегу: {maxSpeed * airTime:F1} юн";
+                $"Базовая оценка без apex hang: {airTime:F2} с в воздухе, дальность {maxSpeed * airSpeedMultiplier * airTime:F1} юн";
         }
     }
 }

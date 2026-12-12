@@ -1,0 +1,284 @@
+fileFormatVersion: 2
+guid: fab78c094585aeb47a3d78d932ec57dc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1702227740329154302
+    second: CalyptraPoses_0
+  - first:
+      213: 4679590961086949318
+    second: CalyptraPoses_1
+  - first:
+      213: 4688471002382098806
+    second: CalyptraPoses_2
+  - first:
+      213: 2788152854134364752
+    second: CalyptraPoses_3
+  - first:
+      213: -6561882771814963894
+    second: CalyptraPoses_4
+  - first:
+      213: -5140824758276745406
+    second: CalyptraPoses_5
+  - first:
+      213: 3925276099383050405
+    second: CalyptraPoses_6
+  - first:
+      213: -8035047001293552644
+    second: CalyptraPoses_7
+  - first:
+      213: 6859409477409652573
+    second: CalyptraPoses_8
+  - first:
+      213: -7819997627484745469
+    second: CalyptraPoses_9
+  - first:
+      213: 5702099565580221987
+    second: CalyptraPoses_10
+  - first:
+      213: 5454172774140567930
+    second: CalyptraPoses_11
+  - first:
+      213: 5017157664005471999
+    second: CalyptraPoses_12
+  - first:
+      213: 255863989331181570
+    second: CalyptraPoses_13
+  - first:
+      213: 7251410365061056822
+    second: CalyptraPoses_14
+  - first:
+      213: 359593933942970561
+    second: CalyptraPoses_15
+  - first:
+      213: -3043508030443434519
+    second: CalyptraPoses_16
+  - first:
+      213: -6265006896823312699
+    second: CalyptraPoses_17
+  - first:
+      213: -2138420793171126605
+    second: CalyptraPoses_18
+  - first:
+      213: -4051408934164848418
+    second: CalyptraPoses_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 342
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Calyptra_WingUp
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 546
+        width: 577
+        height: 466
+      alignment: 9
+      pivot: {x: 0.63951474, y: 0.26609442}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68b66b1afaa82314f90f5507d7585338
+      internalID: -1554432969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Calyptra_WingDown
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 533
+        width: 611
+        height: 384
+      alignment: 9
+      pivot: {x: 0.60065466, y: 0.38541666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 319e80fd42c413c45b909451ba587d14
+      internalID: -1370233935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Calyptra_Swoop
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 74
+        width: 684
+        height: 364
+      alignment: 9
+      pivot: {x: 0.54532164, y: 0.3021978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb5f8feb17ff71647803bb3b2e6ef4b7
+      internalID: -1755502562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Calyptra_Latched
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 16
+        width: 492
+        height: 443
+      alignment: 9
+      pivot: {x: 0.5914634, y: 0.54176074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e927530123fa2346b868f0f6a6d4c90
+      internalID: 1412775646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 54c3d0ce35a50b24b9e53d44ba06a72a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Calyptra_Latched: 1412775646
+      Calyptra_Swoop: -1755502562
+      Calyptra_WingDown: -1370233935
+      Calyptra_WingUp: -1554432969
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace TCT.Gameplay
 {
-    public class ArenaSentinel : MonoBehaviour
+    public class ArenaSentinel : MonoBehaviour, IMeleeTarget
     {
         private enum State { Roam, Windup, Recover, Drop, Collected }
         [SerializeField] private ArenaFighter fighter;
@@ -12,16 +12,22 @@ namespace TCT.Gameplay
         [SerializeField] private GameObject crest;
         [SerializeField] private GameObject drop;
         [SerializeField] private float minX = -1f, maxX = 7f;
-        [SerializeField] private float maxHealth = 120f, damage = 25f;
+        [SerializeField] private float maxHealth = 120f, damage = 20f;
+        [SerializeField, Min(0f)] private float playerStunDuration;
         [SerializeField] private LootTable loot;
         private ComponentPool<SpriteRenderer> pickupPool;
         private readonly List<(SpriteRenderer sprite, ResourceDefinition resource, int amount)> pickups = new();
         private DemoExpedition expedition;
         private Vector3 spawn;
         private State state;
+        private VerticalKnockback verticalKnockback;
         private float until, patrolDirection, hitFlashUntil;
         private int strikeDirection;
-        private Color baseColor;
+        private Color baseColor, hitColor;
+        float IMeleeTarget.ExecutableHealth => 0f;
+        MeleeTargetType IMeleeTarget.TargetType => MeleeTargetType.Sentinel;
+        bool IMeleeTarget.IsInVerticalKnockback => verticalKnockback.IsActive;
+        bool IMeleeTarget.IsAirborne => verticalKnockback.IsActive || transform.position.y > spawn.y + 0.06f;
         public float Health { get; private set; }
         public Bounds HitBounds => body.bounds;
         public bool IsAlive => Health > 0f;
@@ -42,6 +48,7 @@ namespace TCT.Gameplay
             foreach (var item in pickups) pickupPool.Release(item.sprite);
             pickups.Clear();
             transform.position = spawn;
+            verticalKnockback = default;
             Health = maxHealth;
             state = State.Roam;
             patrolDirection = -1f;
@@ -54,6 +61,7 @@ namespace TCT.Gameplay
 
         private void Update()
         {
+            if (expedition.MenuBlocksGameplay || Time.timeScale <= 0f) return;
             Vector2 delta = fighter.transform.position - transform.position;
             if (state == State.Drop)
             {
@@ -72,12 +80,21 @@ namespace TCT.Gameplay
                 return;
             }
             if (!IsAlive || fighter.Defeated) return;
+            if (verticalKnockback.IsActive)
+            {
+                Vector3 position = transform.position;
+                position.y = verticalKnockback.Advance(position.y, spawn.y, float.PositiveInfinity, Time.deltaTime);
+                transform.position = position;
+                body.color = Time.time < hitFlashUntil ? hitColor : baseColor;
+                return;
+            }
 
             bool sameHeight = Mathf.Abs(delta.y) < 1.05f;
             if (state == State.Windup && Time.time >= until)
             {
                 float forward = delta.x * strikeDirection;
-                if (sameHeight && forward >= -0.2f && forward <= 1.5f) fighter.TakeHit(damage);
+                if (sameHeight && forward >= -0.2f && forward <= 1.5f)
+                    fighter.ReceiveAttack(damage, transform.position, playerStunDuration);
                 state = State.Recover;
                 until = Time.time + 0.7f;
             }
@@ -99,21 +116,30 @@ namespace TCT.Gameplay
                     Move(dir * (chasing ? 2.4f : 1.1f) * Time.deltaTime);
                 }
             }
-            body.color = state == State.Windup ? new Color(1f, 0.77f, 0.16f) :
-                Time.time < hitFlashUntil ? Color.white : baseColor;
+            body.color = Time.time < hitFlashUntil ? hitColor
+                : state == State.Windup ? new Color(1f, 0.77f, 0.16f) : baseColor;
         }
 
-        public void Hit(float damageTaken, int direction, WeaponDefinition killingWeapon)
+        void IMeleeTarget.Hit(MeleeHit hit)
         {
-            if (!IsAlive) return;
-            Health = Mathf.Max(0f, Health - damageTaken);
-            Move(direction * 0.24f);
-            hitFlashUntil = Time.time + 0.12f;
-            if (IsAlive) return;
+            if (!IsAlive || hit.Damage <= 0f) return;
+            Health = Mathf.Max(0f, Health - hit.Damage);
+            if (!hit.VerticalKnockback.IsActive) Move(hit.Direction.x * hit.Knockback);
+            hitFlashUntil = Time.time + hit.FlashDuration;
+            hitColor = Color.Lerp(baseColor, hit.FlashColor, hit.FlashStrength);
+            if (hit.FlashDuration > 0f) body.color = hitColor;
+            if (IsAlive)
+            {
+                if (hit.VerticalKnockback.IsActive) verticalKnockback = hit.VerticalKnockback;
+                if (state != State.Recover || until < Time.time + 0.14f)
+                    until = Time.time + 0.14f;
+                state = State.Recover;
+                return;
+            }
             state = State.Drop;
             body.enabled = false;
             crest.SetActive(false);
-            var rewards = loot.Resolve(killingWeapon);
+            var rewards = loot.Resolve(hit.Loot);
             foreach (var item in rewards.Entries)
             {
                 var sprite = pickupPool.Get(transform.position, Quaternion.Euler(0,0,45));

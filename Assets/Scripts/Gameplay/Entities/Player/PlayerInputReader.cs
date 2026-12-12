@@ -7,7 +7,7 @@ namespace TCT.Gameplay
     ///  
     /// Единственное место, которое знает про Input System. Остальной код читает только это.
     /// Чтобы отключить управление (диалог, кат-сцена, смерть): inputReader.enabled = false.
-    /// Пока компонент выключен, все действия отключены, и Move/JumpHeld/RunHeld возвращают «ничего не нажато».
+    /// Пока компонент выключен, все действия отключены, и Move/JumpHeld возвращают «ничего не нажато».
     ///  
     public class PlayerInputReader : MonoBehaviour
     {
@@ -19,7 +19,6 @@ namespace TCT.Gameplay
 
         public Vector2 Move => input.Movement.Move.ReadValue<Vector2>();
         public bool JumpHeld => input.Movement.Jump.IsPressed();
-        public bool RunHeld => input.Movement.Run.IsPressed();
 
         private void Awake()
         {

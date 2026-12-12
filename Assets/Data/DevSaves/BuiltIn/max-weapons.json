@@ -1,0 +1,43 @@
+{
+  "game": {
+    "version": 1,
+    "wallet": [
+      {
+        "resource": "Silver",
+        "amount": 3000
+      }
+    ],
+    "weapons": [
+      {
+        "weapon": "Sword",
+        "levels": [
+          10,
+          10,
+          5,
+          5,
+          5,
+          1,
+          1
+        ]
+      },
+      {
+        "weapon": "Scythe",
+        "levels": [
+          10,
+          10,
+          5,
+          5,
+          5,
+          1,
+          1
+        ]
+      }
+    ],
+    "equipped": "Scythe",
+    "demonNodes": [],
+    "belfryBlood": 1000,
+    "belfryDefeated": true
+  },
+  "checkpoint": 0,
+  "startFight": false
+}

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3bcc937448c53a7b89050d4e50a673c, type: 3}
+  m_Name: ClawLoot
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.LootTable
+  baseRewards:
+  - resource: {fileID: 11400000, guid: c5fb3efccdc55d0199dbddfefe1d2a64, type: 2}
+    amount: 40
+  - resource: {fileID: 11400000, guid: c24c88ee0b6157ba99bca049c5b20e7a, type: 2}
+    amount: 3

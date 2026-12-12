@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace TCT.Gameplay
 {
@@ -25,6 +27,36 @@ namespace TCT.Gameplay
             if (bank == this) return;
             foreach (var item in amounts) bank.Add(item.Key, item.Value);
             Clear();
+        }
+
+        public ResourceWallet RemoveFraction(float fraction)
+        {
+            var removed = new ResourceWallet();
+            fraction = UnityEngine.Mathf.Clamp01(fraction);
+            foreach (var resource in new List<ResourceDefinition>(amounts.Keys))
+            {
+                int count = UnityEngine.Mathf.CeilToInt(amounts[resource] * fraction);
+                amounts[resource] -= count;
+                removed.Add(resource, count);
+            }
+            return removed;
+        }
+
+        internal ResourceSave[] Capture() => amounts.Select(item => new ResourceSave
+        {
+            resource = item.Key.name,
+            amount = item.Value
+        }).ToArray();
+
+        internal void Restore(ResourceSave[] saved, ResourceDefinition[] resources)
+        {
+            Clear();
+            if (saved == null) return;
+            foreach (var item in saved)
+            {
+                var resource = Array.Find(resources, candidate => candidate && candidate.name == item.resource);
+                if (resource && item.amount > 0) amounts[resource] = Math.Min(item.amount, int.MaxValue / 4);
+            }
         }
 
         public void Clear() => amounts.Clear();

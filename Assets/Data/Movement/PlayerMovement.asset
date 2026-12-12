@@ -13,16 +13,23 @@ MonoBehaviour:
   m_Name: PlayerMovement
   m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.MovementConfig
   referenceDistance: 20
-  crossTime: 4
-  accelerationTime: 0.12
+  crossTime: 2.6666667
+  accelerationTime: 0.08
+  airAccelerationTime: 0.1
   decelerationTime: 0.06
-  turnTime: 0.08
-  airControl: 0.6
-  runMultiplier: 1.5
+  turnTime: 0.04
+  airControl: 0.8
+  airSpeedMultiplier: 0.78
+  airAttackSpeedMultiplier: 0.18666667
+  guardSpeedMultiplier: 0.35333333
+  moveDeadzone: 0.01
   jumpHeight: 3
-  riseTime: 0.4
-  fallGravityMultiplier: 1.5
-  jumpCutMultiplier: 3
+  riseTime: 0.41
+  airJumpHeightScale: 0.7
+  apexGravityMultiplier: 0.7
+  apexSpeed: 2
+  fallGravityMultiplier: 1.65
+  jumpCutMultiplier: 2.8
   maxFallSpeed: 25
   coyoteTime: 0.1
   jumpBufferTime: 0.1

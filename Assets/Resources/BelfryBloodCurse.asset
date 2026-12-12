@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9f9722c9ec497748881dfe0d698190e, type: 3}
+  m_Name: BelfryBloodCurse
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.DemonDefinition
+  displayName: "Проклятие крови — Второй пульс"
+  description: "Воспоминание — Звонница\n\nНабат стих, а рука всё ещё помнила вес верёвки."
+  portrait: {fileID: 0}
+  unlockMemory: {fileID: 11400000, guid: 6d816dfafbd84c56a297c71a3586be34, type: 2}
+  spokenLines:
+  - "Теперь ты слышишь кровь."
+  - "Кровь ещё помнит."
+  - "Ещё одна капля."
+  upgrades:
+  - id: fan
+    displayName: "Веер артерий"
+    description: "Заверши комбо, чтобы захватить врагов впереди. Пульс ударит через 0,4 с."
+    position: {x: 0, y: 0}
+    prerequisites: []
+    cost:
+      resource: {fileID: 11400000, guid: c24c88ee0b6157ba99bca049c5b20e7a, type: 2}
+      amount: 0
+  - id: circle
+    displayName: "Круг артерий"
+    description: "Нажми 1 для захвата вокруг себя. Удерживай 1 для расширения за один заряд лечения."
+    position: {x: 1, y: 0}
+    prerequisites: []
+    cost:
+      resource: {fileID: 11400000, guid: c24c88ee0b6157ba99bca049c5b20e7a, type: 2}
+      amount: 0
+  - id: wideFan
+    displayName: "Разветвление · веер"
+    description: "Увеличивает дальность веера и раскрывает его шире."
+    position: {x: 0, y: 0.53}
+    prerequisites: ["fan"]
+    cost:
+      resource: {fileID: 11400000, guid: c24c88ee0b6157ba99bca049c5b20e7a, type: 2}
+      amount: 100
+  - id: wideCircle
+    displayName: "Разветвление · круг"
+    description: "Увеличивает радиус обычного и усиленного круга."
+    position: {x: 1, y: 0.53}
+    prerequisites: ["circle"]
+    cost:
+      resource: {fileID: 11400000, guid: c24c88ee0b6157ba99bca049c5b20e7a, type: 2}
+      amount: 100
+  - id: overflow
+    displayName: "Перелив"
+    description: "При убийстве первым пульсом каждая свободная артерия ищет новую цель рядом с телом."
+    position: {x: 0.5, y: 0.46}
+    prerequisites: ["fan","circle"]
+    cost:
+      resource: {fileID: 11400000, guid: c24c88ee0b6157ba99bca049c5b20e7a, type: 2}
+      amount: 200
+  - id: heart
+    displayName: "Чужое русло"
+    description: "Три убийства одним пульсом создают среди тел сердце. Оно бьёт вокруг себя один раз."
+    position: {x: 0.5, y: 1}
+    prerequisites: ["overflow"]
+    cost:
+      resource: {fileID: 11400000, guid: c24c88ee0b6157ba99bca049c5b20e7a, type: 2}
+      amount: 350

@@ -1,0 +1,181 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9401ee521be6164dbab76761a8210a8, type: 3}
+  m_Name: SwordMoveset
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.WeaponMoveset
+  combo:
+  - clip: {fileID: 7400000, guid: 82840830266b1b2468e6ab4e51edd0f2, type: 2}
+    startup: 0.065
+    active: 0.07
+    recovery: 0.13
+    comboLead: 0.045
+    cancelDelay: 0.04
+    stepTime: 0.055
+    stepDistance: 0.17
+    playerRecoil: 0.045
+    enemyKnockback: 0.24
+    hitstop: 0.04
+    flashDuration: 0.13
+    shakeAmplitude: 0.065
+    shakeDuration: 0.13
+    clipImpact: 0.0638
+    damageScale: 0.7
+    reachScale: 0.91
+    height: 1.5
+    effect: {fileID: 21300000, guid: 575b0e5e828ef364dab3307240207f11, type: 3}
+    effectOffset: {x: 0.82, y: 0.01}
+    effectWidth: 2.05
+    effectAngle: -9
+    flipEffectVertically: 1
+  - clip: {fileID: 7400000, guid: ef0c075e4b23f164a8246f7a0b1dc2a2, type: 2}
+    startup: 0.085
+    active: 0.075
+    recovery: 0.14
+    comboLead: 0.05
+    cancelDelay: 0.05
+    stepTime: 0.06
+    stepDistance: 0.19
+    playerRecoil: 0.05
+    enemyKnockback: 0.27
+    hitstop: 0.045
+    flashDuration: 0.14
+    shakeAmplitude: 0.075
+    shakeDuration: 0.14
+    clipImpact: 0.1023
+    damageScale: 0.78
+    reachScale: 0.97
+    height: 2.15
+    effect: {fileID: 21300000, guid: 4072fdc04bd2e004abd4f264c7f36d5e, type: 3}
+    effectOffset: {x: 0.82, y: 0.24}
+    effectWidth: 1.7
+    effectAngle: 5
+    flipEffectVertically: 0
+  finisher:
+    clip: {fileID: 7400000, guid: f0d8cab7d54c7fb4e94e5cd7ec891c96, type: 2}
+    startup: 0.145
+    active: 0.09
+    recovery: 0.24
+    comboLead: 0
+    cancelDelay: 0.045
+    stepTime: 0.07
+    stepDistance: 0.25
+    playerRecoil: 0.065
+    enemyKnockback: 0.47
+    hitstop: 0.0667
+    flashDuration: 0.17
+    shakeAmplitude: 0.115
+    shakeDuration: 0.18
+    clipImpact: 0.1932
+    damageScale: 1.4
+    reachScale: 1.12
+    height: 1.74
+    effect: {fileID: 21300000, guid: bb38ebf2b80d0634faeb22570c268c9f, type: 3}
+    effectOffset: {x: 0.94, y: 0.06}
+    effectWidth: 2.48
+    effectAngle: -33
+    flipEffectVertically: 1
+  launcher:
+    clip: {fileID: 7400000, guid: ef0c075e4b23f164a8246f7a0b1dc2a2, type: 2}
+    startup: 0.085
+    active: 0.075
+    recovery: 0.14
+    comboLead: 0.05
+    cancelDelay: 0.05
+    stepTime: 0.06
+    stepDistance: 0.19
+    playerRecoil: 0.05
+    enemyKnockback: 0.27
+    hitstop: 0.045
+    flashDuration: 0.14
+    shakeAmplitude: 0.075
+    shakeDuration: 0.14
+    clipImpact: 0.1023
+    damageScale: 0.78
+    reachScale: 0.97
+    height: 2.15
+    effect: {fileID: 21300000, guid: 4072fdc04bd2e004abd4f264c7f36d5e, type: 3}
+    effectOffset: {x: 0.82, y: 0.24}
+    effectWidth: 1.7
+    effectAngle: 5
+    flipEffectVertically: 0
+  slam:
+    clip: {fileID: 7400000, guid: 82840830266b1b2468e6ab4e51edd0f2, type: 2}
+    startup: 0.065
+    active: 0.07
+    recovery: 0.13
+    comboLead: 0.045
+    cancelDelay: 0.04
+    stepTime: 0.055
+    stepDistance: 0.17
+    playerRecoil: 0.045
+    enemyKnockback: 0.24
+    hitstop: 0.04
+    flashDuration: 0.13
+    shakeAmplitude: 0.065
+    shakeDuration: 0.13
+    clipImpact: 0.0638
+    damageScale: 0.7
+    reachScale: 0.91
+    height: 1.5
+    effect: {fileID: 21300000, guid: 575b0e5e828ef364dab3307240207f11, type: 3}
+    effectOffset: {x: 0.82, y: 0.01}
+    effectWidth: 2.05
+    effectAngle: -9
+    flipEffectVertically: 1
+  dashStrike:
+    clip: {fileID: 7400000, guid: 613ec22a213739e4c8f22dfc76194576, type: 2}
+    startup: 0.12
+    active: 0.15
+    recovery: 0.1
+    comboLead: 0
+    cancelDelay: 0
+    stepTime: 0.06
+    stepDistance: 0
+    playerRecoil: 0.05
+    enemyKnockback: 0.28
+    hitstop: 0.034
+    flashDuration: 0.12
+    shakeAmplitude: 0.065
+    shakeDuration: 0.12
+    clipImpact: 0.0465
+    damageScale: 1.1
+    reachScale: 0.83
+    height: 1.32
+    effect: {fileID: 21300000, guid: a6810de856984a04aabc0288b1ad6e35, type: 3}
+    effectOffset: {x: 0.55, y: -0.06}
+    effectWidth: 2.36
+    effectAngle: 0
+    flipEffectVertically: 0
+  circleStrike:
+    clip: {fileID: 7400000, guid: 2e89efc960591894aa01600dc0805cdf, type: 2}
+    startup: 0.13
+    active: 0.12
+    recovery: 0.19
+    comboLead: 0
+    cancelDelay: 0
+    stepTime: 0.05
+    stepDistance: 0.08
+    playerRecoil: 0.035
+    enemyKnockback: 0.35
+    hitstop: 0.038
+    flashDuration: 0.13
+    shakeAmplitude: 0.075
+    shakeDuration: 0.14
+    clipImpact: 0.19
+    damageScale: 0.97
+    reachScale: 1.15
+    height: 2
+    effect: {fileID: 21300000, guid: 953751040a1bb95488c259617c314dc7, type: 3}
+    effectOffset: {x: 0, y: 0}
+    effectWidth: 4.65
+    effectAngle: 0
+    flipEffectVertically: 0
