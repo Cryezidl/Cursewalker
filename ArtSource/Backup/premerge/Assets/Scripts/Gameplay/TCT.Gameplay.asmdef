@@ -1,0 +1,19 @@
+{
+    "name": "TCT.Gameplay",
+    "rootNamespace": "",
+    "references": [
+        "GUID:ee08796faa3933f449d4c17f8d197e9a",
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:516a5277b8c3b4f4c8cc86b77b1591ff",
+        "Unity.Cinemachine"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

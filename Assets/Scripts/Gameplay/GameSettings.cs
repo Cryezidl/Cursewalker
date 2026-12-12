@@ -27,7 +27,7 @@ namespace TCT.Gameplay
                 Screen.SetResolution(PlayerPrefs.GetInt(WidthKey, Screen.width),
                     PlayerPrefs.GetInt(HeightKey, Screen.height), DisplayMode);
 
-            string language = PlayerPrefs.GetString(Prefix + "Language", "");
+            string language = PlayerPrefs.GetString(Prefix + "Language", "ru");   // the game is written in Russian first
             if (language.Length > 0) LocalizationSettings.InitializationOperation.Completed += _ => ApplyLanguage(language);
         }
 

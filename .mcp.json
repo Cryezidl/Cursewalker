@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "UnityMCP": {
+      "type": "stdio",
+      "command": "C:\\Users\\80709\\.local\\bin\\uvx.exe",
+      "args": ["--offline", "--from", "mcpforunityserver==10.3.0", "mcp-for-unity"],
+      "env": {}
+    },
+    "aseprite": {
+      "type": "stdio",
+      "command": "C:\\Users\\80709\\.local\\bin\\uv.exe",
+      "args": ["--directory", "C:\\Users\\80709\\.local\\share\\aseprite-mcp", "run", "-m", "aseprite_mcp"],
+      "env": {
+        "ASEPRITE_PATH": "C:\\Users\\80709\\Desktop\\Games\\Steam\\steamapps\\common\\Aseprite\\Aseprite.exe"
+      }
+    }
+  }
+}

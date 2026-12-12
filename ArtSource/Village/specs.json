@@ -1,0 +1,32 @@
+{
+ "HouseBurntA": {
+  "w": 1500,
+  "h": 1360,
+  "ground": 1330
+ },
+ "VillageWell": {
+  "w": 1100,
+  "h": 1150,
+  "ground": 1120
+ },
+ "StakeSkull": {
+  "w": 360,
+  "h": 900,
+  "ground": 880
+ },
+ "VillageSilhouettes": {
+  "w": 3200,
+  "h": 700,
+  "ground": 690
+ },
+ "DeadTree": {
+  "w": 1600,
+  "h": 1850,
+  "ground": 1820
+ },
+ "OrchardTreeA": {
+  "w": 1200,
+  "h": 1150,
+  "ground": 1130
+ }
+}

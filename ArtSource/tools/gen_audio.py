@@ -162,6 +162,71 @@ def zone_card():
     gong = sum(np.sin(2 * math.pi * f * t) * np.exp(-t * dc) * a for f, dc, a in [(65, 0.9, 1), (131.7, 1.4, 0.5), (174, 1.8, 0.35), (233, 2.4, 0.25), (311, 3, 0.15)])
     return reverb(gong * env(n, 0.06, 3, 1) + lp(noise(d), 300) * env(n, 0.3, 1, 2) * 0.2, 0.9, 0.45)
 
+
+# ---------------- boss (the Bellringer) & ui
+def boss_swing(i):
+    d = 0.7; n = int(d * SR); t = t_(d)
+    w = sweep_bp(noise(d), 180 + 40 * i, 900, 1.8) * np.sin(np.linspace(0, math.pi, n)) ** 1.5
+    chain = sum(bp(noise(d), 2500, 6000) * env(n, 0.001, 0.04) * np.roll(np.ones(n), 0) * (t > o) for o in (0.18, 0.24, 0.31)) * 0.25
+    return reverb(w * 1.4 + chain, 0.4, 0.25, 10 + i)
+def boss_charge():
+    d = 1.3; n = int(d * SR); t = t_(d)
+    rush = sweep_bp(noise(d), 120, 700, 1.5) * env(n, 0.25, 1.0, 2)
+    stomps = np.zeros(n)
+    for s0 in np.arange(0.05, 1.1, 0.16):
+        tt = t - s0; stomps += (tt > 0) * np.sin(2 * math.pi * 46 * tt) * np.exp(-np.maximum(tt, 0) * 18)
+    return reverb(rush * 1.2 + stomps * 0.9 + lp(noise(d), 90) * env(n, 0.2, 1, 2), 0.45, 0.25, 21)
+def boss_leap():
+    d = 0.8; n = int(d * SR); t = t_(d)
+    grunt = sweep_bp(noise(d), 260, 140, 1.3) * env(n, 0.02, 0.3, 3)
+    whoosh = sweep_bp(noise(d), 300, 1400, 1.7) * np.sin(np.linspace(0, math.pi, n)) ** 2 * 0.8
+    return reverb(grunt * 1.3 + whoosh, 0.35, 0.2, 22)
+def boss_slam(i):
+    d = 1.8; n = int(d * SR); t = t_(d)
+    boom = np.sin(2 * math.pi * (70 * np.exp(-t * 6) + 34 + 4 * i) * t) * env(n, 0.002, 0.55)
+    crunch = bp(noise(d), 300, 2500) * env(n, 0.001, 0.12) * 1.2
+    gravel = np.zeros(n)
+    for k in range(30):
+        s0 = int(rng.uniform(0.04, 0.9) * SR); m = 500
+        gravel[s0:s0 + m] += bp(rng.normal(size=m), 900, 4000) * np.exp(-np.arange(m) / 90) * rng.uniform(0.05, 0.25)
+    return reverb(boom * 1.4 + crunch + gravel, 0.55, 0.3, 23 + i)
+def boss_hit(i):
+    d = 0.5; n = int(d * SR); t = t_(d)
+    thud = np.sin(2 * math.pi * (90 * np.exp(-t * 14) + 48) * t) * env(n, 0.001, 0.2)
+    meat = bp(noise(d), 250 + 60 * i, 1600) * env(n, 0.001, 0.12) * 1.4
+    clang = sum(np.sin(2 * math.pi * f * t) * np.exp(-t * 9) for f in (311 + 20 * i, 466, 740)) * 0.08
+    return reverb(thud + meat + clang, 0.3, 0.2, 30 + i)
+def boss_transform():
+    d = 3.0; n = int(d * SR); t = t_(d)
+    growl = sweep_bp(noise(d), 90, 420, 1.25) * (0.6 + 0.4 * np.sin(2 * math.pi * 23 * t)) * env(n, 0.3, 2.2, 1.6)
+    tear = bp(noise(d), 700, 3500) * env(n, 0.001, 0.5, 3) * (t > 0.2) * 0.6
+    sub = np.sin(2 * math.pi * 38 * t) * env(n, 0.5, 2.5, 1.2) * 0.6
+    return reverb(growl * 1.3 + tear + sub, 0.9, 0.4, 33)
+def boss_death():
+    d = 4.5; n = int(d * SR); t = t_(d)
+    wail = sweep_bp(noise(d), 600, 90, 1.3) * env(n, 0.05, 3.5, 1.3) * (0.7 + 0.3 * np.sin(2 * math.pi * 6 * t))
+    bell = sum(np.sin(2 * math.pi * f * (1 - 0.06 * t / d) * t) * np.exp(-t * dc) * a for f, dc, a in [(98, 0.6, 1), (196.8, 0.9, 0.5), (262, 1.2, 0.35), (370, 1.6, 0.2)])
+    fall = np.zeros(n)
+    tt = t - 2.2; fall += (tt > 0) * np.sin(2 * math.pi * (60 * np.exp(-np.maximum(tt, 0) * 5) + 30) * tt) * np.exp(-np.maximum(tt, 0) * 3)
+    fall += (tt > 0) * lp(noise(d), 500) * np.exp(-np.maximum(tt, 0) * 4) * 0.8
+    return reverb(wail + bell * 0.5 + fall * 1.2, 1.0, 0.4, 34)
+def ui_click(i):
+    d = 0.12; n = int(d * SR); t = t_(d)
+    tick = bp(noise(d), 1500 + 300 * i, 5000) * env(n, 0.0005, 0.02)
+    body = np.sin(2 * math.pi * (420 + 60 * i) * t) * env(n, 0.001, 0.04) * 0.4
+    return tick + body
+def ui_buy():
+    d = 1.1; n = int(d * SR); t = t_(d)
+    out = np.zeros(n)
+    for k, (s0, f) in enumerate([(0.0, 1046), (0.07, 1318), (0.14, 1568)]):
+        tt = t - s0; m = tt > 0
+        out += m * sum(np.sin(2 * math.pi * f * r * tt) * np.exp(-np.maximum(tt, 0) * (7 + 5 * j)) * a for j, (r, a) in enumerate([(1, 1), (2.76, 0.35), (5.4, 0.15)])) * 0.5
+    clink = hp(noise(d), 3000) * env(n, 0.0005, 0.01) * 0.4
+    return reverb(out + clink + np.sin(2 * math.pi * 110 * t) * env(n, 0.002, 0.25) * 0.3, 0.35, 0.3, 40)
+def ui_deny():
+    d = 0.35; n = int(d * SR); t = t_(d)
+    return lp(noise(d), 500) * env(n, 0.002, 0.12) * 1.2 + np.sin(2 * math.pi * 92 * t) * env(n, 0.002, 0.2) * 0.6
+
 # ---------------- ambience & music (stereo, looped)
 def brown(d, seed):
     r = np.random.default_rng(seed); x = np.cumsum(r.normal(size=int(d * SR))); x = hp(x, 15); return x / np.max(np.abs(x))
@@ -238,6 +303,15 @@ def music(kind, d=64.0):
         L += hb * 0.35; R += hb * 0.35
     L = reverb(L, 1.2, 0.35, 1)[:n]; R = reverb(R, 1.2, 0.35, 2)[:n]
     return [_loop(L, 3 * SR), _loop(R, 3 * SR)]
+
+if GROUP in ("all", "sfx", "boss"):
+    for i in range(3): save(SFX, f"BossSwing_{i}", boss_swing(i), 0.8)
+    save(SFX, "BossCharge", boss_charge(), 0.85); save(SFX, "BossLeap", boss_leap(), 0.75)
+    for i in range(2): save(SFX, f"BossSlam_{i}", boss_slam(i), 0.95)
+    for i in range(3): save(SFX, f"BossHit_{i}", boss_hit(i), 0.85)
+    save(SFX, "BossTransform", boss_transform(), 0.9); save(SFX, "BossDeath", boss_death(), 0.95)
+    for i in range(2): save(SFX, f"UiClick_{i}", ui_click(i), 0.5)
+    save(SFX, "UiBuy", ui_buy(), 0.7); save(SFX, "UiDeny", ui_deny(), 0.6)
 
 if GROUP in ("all", "sfx"):
     for i in range(3): save(SFX, f"Swing_{i}", swing(i), 0.7)

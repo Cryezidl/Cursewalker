@@ -19,7 +19,7 @@ namespace TCT.Gameplay
         private readonly LocalizedStringTable strings = new() { TableReference = "UI" };
         private StringTable table;
         private DemoExpedition expedition;
-        private GUIStyle title, label, button;
+        private GUIStyle title, label, button, slider, thumb, toggle;
         private Page page;
         private bool paused;
         private float timeBeforePause;
@@ -99,7 +99,10 @@ namespace TCT.Gameplay
 
             SetStyles();
             GUI.depth = -100;
-            Fill(new Rect(0, 0, Screen.width, Screen.height), IsTitle ? Ink : new Color(0.015f, 0.012f, 0.026f, 0.80f));
+            var ink = InkUiSkin.Get();
+            bool inked = ink && ink.Ready;
+            if (inked) ink.DrawBackdrop(new Rect(0, 0, Screen.width, Screen.height), IsTitle);
+            else Fill(new Rect(0, 0, Screen.width, Screen.height), IsTitle ? Ink : new Color(0.015f, 0.012f, 0.026f, 0.80f));
 
             const float panelWidth = 640f, panelHeight = 610f, margin = 30f;
             float scale = Mathf.Min(1.25f, Screen.width / (panelWidth + 32), Screen.height / (panelHeight + 32));
@@ -108,9 +111,18 @@ namespace TCT.Gameplay
                 (Screen.height - panelHeight * scale) / 2f), Quaternion.identity, new Vector3(scale, scale, 1f));
             try
             {
-                Fill(new Rect(0, 0, panelWidth, panelHeight), new Color(0.063f, 0.047f, 0.100f));
-                Fill(new Rect(0, 0, panelWidth, 2), Gold);
-                GUILayout.BeginArea(new Rect(margin, 20, panelWidth - margin * 2, panelHeight - 38));
+                if (inked)
+                {
+                    ink.DrawPanel(new Rect(0, 0, panelWidth, panelHeight));
+                    ink.DrawRule(new Rect(margin + 34f, 100f, 300f, 12f), Color.white);
+                }
+                else
+                {
+                    Fill(new Rect(0, 0, panelWidth, panelHeight), new Color(0.063f, 0.047f, 0.100f));
+                    Fill(new Rect(0, 0, panelWidth, 2), Gold);
+                }
+                if (inked) GUILayout.BeginArea(new Rect(margin + 36, 44, panelWidth - margin * 2 - 72, panelHeight - 84));
+                else GUILayout.BeginArea(new Rect(margin, 20, panelWidth - margin * 2, panelHeight - 38));
                 GUILayout.Label(Text(IsTitle ? "menu.title" : "menu.pause"), title);
                 switch (page)
                 {
@@ -226,7 +238,8 @@ namespace TCT.Gameplay
             }
 
             bool vsync = QualitySettings.vSyncCount != 0;
-            bool nextVSync = GUILayout.Toggle(vsync, Text("settings.vsync"));
+            bool nextVSync = toggle != null ? GUILayout.Toggle(vsync, Text("settings.vsync"), toggle)
+                : GUILayout.Toggle(vsync, Text("settings.vsync"));
             if (vsync != nextVSync) GameSettings.SetVSync(nextVSync);
 
             GUILayout.Label(Text("settings.gameplay"), label);
@@ -245,7 +258,9 @@ namespace TCT.Gameplay
         {
             GUILayout.BeginHorizontal();
             GUILayout.Label(Text(key), label, GUILayout.Width(215));
-            float next = GUILayout.HorizontalSlider(value, 0f, 1f);
+            float next = slider != null
+                ? GUILayout.HorizontalSlider(value, 0f, 1f, slider, thumb)
+                : GUILayout.HorizontalSlider(value, 0f, 1f);
             GUILayout.Label($"{next:P0}", label, GUILayout.Width(48));
             GUILayout.EndHorizontal();
             if (!Mathf.Approximately(value, next)) changed(next);
@@ -340,7 +355,7 @@ namespace TCT.Gameplay
         {
             bool previous = GUI.enabled;
             GUI.enabled = previous && enabled;
-            bool clicked = GUILayout.Button(caption, button, GUILayout.Height(37));
+            bool clicked = GUILayout.Button(caption, button, GUILayout.Height(slider != null ? 46 : 37));
             GUI.enabled = previous;
             return clicked;
         }
@@ -348,6 +363,35 @@ namespace TCT.Gameplay
         private void SetStyles()
         {
             if (title != null) return;
+            var ink = InkUiSkin.Get();
+            if (ink && ink.Ready)
+            {
+                title = new GUIStyle(GUI.skin.label)
+                {
+                    font = ink.serifBold, fontSize = 38, fixedHeight = 62,
+                    alignment = TextAnchor.MiddleLeft, normal = { textColor = InkUiSkin.Blood }
+                };
+                label = new GUIStyle(GUI.skin.label)
+                {
+                    font = ink.serif, fontSize = 17, wordWrap = true, normal = { textColor = InkUiSkin.Ink }
+                };
+                button = ink.ButtonStyle(18);
+                button.margin = new RectOffset(0, 0, 3, 3);
+                slider = new GUIStyle(GUI.skin.horizontalSlider)
+                {
+                    fixedHeight = 12, border = new RectOffset(8, 8, 0, 0), margin = new RectOffset(4, 4, 12, 4),
+                    normal = { background = ink.underline }
+                };
+                thumb = new GUIStyle(GUI.skin.horizontalSliderThumb)
+                {
+                    fixedWidth = 20, fixedHeight = 20,
+                    normal = { background = ink.blot }, hover = { background = ink.blot }, active = { background = ink.blot }
+                };
+                toggle = new GUIStyle(GUI.skin.toggle) { font = ink.serif, fontSize = 17 };
+                toggle.normal.textColor = toggle.onNormal.textColor = InkUiSkin.Ink;
+                toggle.hover.textColor = toggle.onHover.textColor = InkUiSkin.Blood;
+                return;
+            }
             title = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 35, fontStyle = FontStyle.Bold, fixedHeight = 62,

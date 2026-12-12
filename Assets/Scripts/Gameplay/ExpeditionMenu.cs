@@ -14,15 +14,18 @@ namespace TCT.Gameplay
 
         private const float Width = 1120f;
         private const float Height = 650f;
-        private static readonly Color Ink = new(0.026f, 0.024f, 0.052f, 0.94f);
-        private static readonly Color Panel = new(0.041f, 0.038f, 0.079f, 0.90f);
-        private static readonly Color Slot = new(0.087f, 0.068f, 0.145f, 0.91f);
-        private static readonly Color Hover = new(0.15f, 0.11f, 0.23f, 0.96f);
-        private static readonly Color Rim = new(0.30f, 0.22f, 0.39f, 0.95f);
-        private static readonly Color Gold = new(0.85f, 0.69f, 0.47f);
-        private static readonly Color Lilac = new(0.75f, 0.64f, 0.94f);
-        private static readonly Color Muted = new(0.65f, 0.62f, 0.75f);
-        private static readonly Color Text = new(0.95f, 0.91f, 0.98f);
+        // brush ink on paper (was night-violet); names kept so the layout code reads the same
+        private static readonly Color Ink = new(0.10f, 0.075f, 0.085f, 0.94f);
+        private static readonly Color Panel = new(0.80f, 0.76f, 0.72f, 0.55f);
+        private static readonly Color Slot = new(0.80f, 0.76f, 0.72f, 0.45f);
+        private static readonly Color Hover = new(0.70f, 0.60f, 0.58f, 0.75f);
+        private static readonly Color Rim = new(0.16f, 0.12f, 0.13f, 0.75f);
+        private static readonly Color Gold = new(0.50f, 0.07f, 0.10f);
+        private static readonly Color Lilac = new(0.36f, 0.09f, 0.20f);
+        private static readonly Color Muted = new(0.38f, 0.32f, 0.33f);
+        private static readonly Color Text = new(0.10f, 0.075f, 0.085f);
+        private InkUiSkin skin;
+        private bool Inked => skin && skin.Ready;
 
         [SerializeField] private Texture2D backdrop;
         [SerializeField] private Texture2D sigil;
@@ -160,6 +163,7 @@ namespace TCT.Gameplay
                 margin = new RectOffset(),
                 richText = false
             };
+            skin ??= InkUiSkin.Get();
 
             if (merchant)
             {
@@ -168,7 +172,8 @@ namespace TCT.Gameplay
             }
 
             GUI.depth = -50;
-            Paint(new Rect(0, 0, Screen.width, Screen.height), new Color(0.012f, 0.009f, 0.025f, 0.88f));
+            if (Inked) skin.DrawBackdrop(new Rect(0, 0, Screen.width, Screen.height), false);
+            else Paint(new Rect(0, 0, Screen.width, Screen.height), new Color(0.012f, 0.009f, 0.025f, 0.88f));
             var previous = GUI.matrix;
             float scale = Mathf.Min(Screen.width / (Width + 32), Screen.height / (Height + 32));
             GUI.matrix = Matrix4x4.TRS(
@@ -207,14 +212,17 @@ namespace TCT.Gameplay
         private void DrawHeader()
         {
             var frame = new Rect(0, 0, Width, Height);
-            Paint(frame, Ink);
-            DrawTexture(frame, backdrop, new Color(0.88f, 0.87f, 1f), ScaleMode.ScaleAndCrop);
-            Outline(frame, Rim);
-            Outline(new Rect(5, 5, Width - 10, Height - 10), new Color(0.54f, 0.38f, 0.32f, 0.48f));
-            Paint(new Rect(6, 6, Width - 12, 118), Ink);
+            if (Inked) skin.DrawPanel(frame, 1f, 34f);
+            else
+            {
+                Paint(frame, Ink);
+                DrawTexture(frame, backdrop, new Color(0.88f, 0.87f, 1f), ScaleMode.ScaleAndCrop);
+                Outline(frame, Rim);
+                Paint(new Rect(6, 6, Width - 12, 118), Ink);
+            }
             DrawTexture(new Rect(25, 16, 48, 48), sigil, Gold);
-            Label(new Rect(82, 16, 500, 48), "THE CURSED TRAVELLER", 24, Text, bold: true);
-            if (Button(new Rect(974, 23, 112, 33), "Закрыть  [I]", Muted)) Close();
+            Label(new Rect(82, 16, 500, 48), "Проклятый странник", 28, Gold, bold: true);
+            if (Button(Inked ? new Rect(926, 30, 130, 34) : new Rect(950, 23, 120, 33), "Закрыть  [I]", Muted)) Close();
             if (Button(new Rect(34, 75, 181, 38), "Инвентарь", Gold, tab == Tab.Inventory))
             {
                 if (tab == Tab.Demons) ClearCurseSelection();
@@ -232,18 +240,23 @@ namespace TCT.Gameplay
                 tab = Tab.Demons;
                 ClearCurseSelection();
             }
-            Paint(new Rect(7, 124, Width - 14, 1), Rim);
+            if (Inked) skin.DrawUnderline(new Rect(20, 120, Width - 40, 12), new Color(1f, 1f, 1f, 0.8f));
+            else Paint(new Rect(7, 124, Width - 14, 1), Rim);
         }
 
         private void DrawFooter()
         {
-            Paint(new Rect(7, 600, Width - 14, 44), Ink);
-            Paint(new Rect(7, 599, Width - 14, 1), Rim);
+            if (!Inked)
+            {
+                Paint(new Rect(7, 600, Width - 14, 44), Ink);
+                Paint(new Rect(7, 599, Width - 14, 1), Rim);
+            }
             bool canGoBack = tab == Tab.Shop || (tab == Tab.Demons && selectedDemon) ||
                 (tab == Tab.Inventory && weaponPage);
             string hint = canGoBack ? "Esc  Назад      I  Закрыть" : "Esc / I  Вернуться в игру";
-            Label(new Rect(34, 603, 600, 36), hint, 15, Muted);
-            Label(new Rect(746, 603, 340, 36), "Игра на паузе", 15, Muted, TextAnchor.MiddleRight);
+            float fy = Inked ? 572f : 603f;
+            Label(new Rect(Inked ? 44 : 34, fy, 600, 36), hint, 15, Inked ? Text : Muted);
+            Label(new Rect(Inked ? 730 : 746, fy, 340, 36), "Игра на паузе", 15, Inked ? Text : Muted, TextAnchor.MiddleRight);
         }
 
         private void DrawShop()
@@ -270,7 +283,7 @@ namespace TCT.Gameplay
                 if (!weapon) continue;
                 float y = row++ * 114;
                 Box(new Rect(0, y, 1034, 104), Panel, Rim);
-                DrawTexture(new Rect(15, y + 9, 100, 86), weapon.inventoryIcon ? weapon.inventoryIcon : sigil, Color.white);
+                DrawTexture(new Rect(15, y + 9, 100, 86), Icon(weapon), Color.white);
                 Label(new Rect(134, y + 10, 620, 32), weapon.displayName, 22, Text, bold: true);
                 Label(new Rect(134, y + 47, 620, 46), weapon.description, 16, Muted, TextAnchor.UpperLeft, wrap: true);
 
@@ -329,11 +342,11 @@ namespace TCT.Gameplay
                 WeaponDefinition weapon = weapons[i];
                 bool equipped = weapon == expedition.Equipped;
                 if (Button(cell, "", Gold, weapon == selectedWeapon)) OpenWeaponPage(weapon);
-                DrawTexture(new Rect(cell.x + 26, cell.y + 7, 95, 98), weapon.inventoryIcon ? weapon.inventoryIcon : sigil, Color.white);
-                Label(new Rect(cell.x + 7, cell.y + 98, 133, 31), weapon.displayName, 15, Text,
+                DrawTexture(new Rect(cell.x + 34, cell.y + 12, 79, 80), Icon(weapon), Color.white);
+                Label(new Rect(cell.x + 12, cell.y + 92, 123, 34), weapon.displayName, 15, Text,
                     TextAnchor.MiddleCenter, bold: true, wrap: true);
                 if (equipped)
-                    Label(new Rect(cell.x + 5, cell.y + 130, 137, 17), "Экипировано", 12, Gold, TextAnchor.MiddleCenter);
+                    Label(new Rect(cell.x + 5, cell.y + 125, 137, 17), "Экипировано", 12, Gold, TextAnchor.MiddleCenter);
             }
             GUI.EndScrollView();
 
@@ -342,8 +355,9 @@ namespace TCT.Gameplay
             if (!selectedWeapon) return;
 
             var art = new Rect(724, 150, 354, 150);
-            if (backdrop) DrawTexture(art, backdrop, new Color(0.63f, 0.56f, 0.84f), ScaleMode.ScaleAndCrop);
-            DrawTexture(new Rect(825, 155, 152, 140), selectedWeapon.inventoryIcon ? selectedWeapon.inventoryIcon : sigil, Color.white);
+            if (Inked) skin.DrawCard(art, new Color(0.82f, 0.76f, 0.73f, 0.9f));
+            else if (backdrop) DrawTexture(art, backdrop, new Color(0.63f, 0.56f, 0.84f), ScaleMode.ScaleAndCrop);
+            DrawTexture(new Rect(825, 155, 152, 140), Icon(selectedWeapon), Color.white);
             Paint(new Rect(732, 300, 338, 1), Rim);
             Label(new Rect(738, 308, 326, 38), selectedWeapon.displayName, 23, Text, bold: true);
             Label(new Rect(738, 350, 326, 58), selectedWeapon.description, 16, Muted, TextAnchor.UpperLeft, wrap: true);
@@ -388,7 +402,7 @@ namespace TCT.Gameplay
 
             var hub = new Rect(268, 269, 154, 105);
             Box(hub, Ink, Gold);
-            DrawTexture(new Rect(315, 274, 60, 53), weapon.inventoryIcon ? weapon.inventoryIcon : sigil, Color.white);
+            DrawTexture(new Rect(315, 274, 60, 53), Icon(weapon), Color.white);
             Label(new Rect(271, 327, 148, 20), weapon.displayName, 13, Text, TextAnchor.MiddleCenter, bold: true);
             Label(new Rect(271, 347, 148, 22), progress.IsTempered ? "Закалка I" : "Без закалки", 13, Gold,
                 TextAnchor.MiddleCenter);
@@ -623,8 +637,33 @@ namespace TCT.Gameplay
         private bool Button(Rect rect, string title, Color accent, bool selected = false, bool enabled = true)
         {
             bool hover = enabled && rect.Contains(Event.current.mousePosition);
-            Box(rect, selected || hover ? Hover : Slot, selected || hover ? accent : Rim);
-            if (selected) Paint(new Rect(rect.x + 1, rect.y + 1, 3, rect.height - 2), accent);
+            if (Inked && title.Length > 0)
+            {
+                // a brush stroke: black at rest, blood when hovered or chosen, washed out when unavailable
+                var stroke = !enabled && !selected ? skin.buttonOff : selected || hover ? skin.buttonHover : skin.button;
+                var r = new Rect(rect.x - 6f, rect.y - 4f, rect.width + 12f, rect.height + 8f);
+                DrawTexture(r, stroke, Color.white, ScaleMode.StretchToFill);
+                bool was = GUI.enabled;
+                GUI.enabled = was && enabled;
+                bool hit = GUI.Button(rect, GUIContent.none, GUIStyle.none);
+                GUI.enabled = was;
+                Label(rect, title, 17, enabled || selected ? InkUiSkin.Paper : new Color(0.25f, 0.2f, 0.21f),
+                    TextAnchor.MiddleCenter, bold: true);
+                return hit;
+            }
+            if (Inked)
+            {
+                // a paper card; chosen or hovered cards get a red brush mark underneath
+                skin.DrawCard(rect, selected ? new Color(1f, 0.88f, 0.86f, 0.98f) : hover ? new Color(0.95f, 0.9f, 0.88f, 0.95f) : new Color(1f, 1f, 1f, 0.82f));
+                if (selected || hover)
+                    skin.DrawUnderline(new Rect(rect.x + 10f, rect.yMax - 12f, rect.width - 20f, 10f),
+                        selected ? InkUiSkin.BloodBright : new Color(0.3f, 0.2f, 0.2f, 0.7f));
+            }
+            else
+            {
+                Box(rect, selected || hover ? Hover : Slot, selected || hover ? accent : Rim);
+                if (selected) Paint(new Rect(rect.x + 1, rect.y + 1, 3, rect.height - 2), accent);
+            }
             bool previous = GUI.enabled;
             GUI.enabled = previous && enabled;
             bool clicked = GUI.Button(rect, GUIContent.none, GUIStyle.none);
@@ -637,7 +676,12 @@ namespace TCT.Gameplay
             TextAnchor align = TextAnchor.MiddleLeft, bool bold = false, bool wrap = false)
         {
             label.fontSize = size;
-            label.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
+            if (Inked)
+            {
+                label.font = bold ? skin.serifBold : skin.serif;
+                label.fontStyle = FontStyle.Normal;
+            }
+            else label.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
             label.alignment = align;
             label.normal.textColor = color;
             label.wordWrap = wrap;
@@ -659,11 +703,30 @@ namespace TCT.Gameplay
         private static Rect Inside(Rect rect, float padding) => new(
             rect.x + padding, rect.y + padding, rect.width - padding * 2, rect.height - padding * 2);
 
-        private static void Box(Rect rect, Color fill, Color border)
+        private void Box(Rect rect, Color fill, Color border)
         {
+            if (Inked)
+            {
+                skin.DrawCard(rect, new Color(1f, 1f, 1f, 0.8f));
+                return;
+            }
             Paint(rect, fill);
             Outline(rect, border);
         }
+
+        private Texture2D Icon(WeaponDefinition weapon)
+        {
+            if (!weapon) return sigil;
+            if (!merchantLook)
+            {
+                var stall = FindFirstObjectByType<MerchantStall>();
+                merchantLook = stall ? stall : null;
+            }
+            var ink = merchantLook ? merchantLook.Style.IconFor(weapon) : null;
+            return ink ? ink : weapon.inventoryIcon ? weapon.inventoryIcon : sigil;
+        }
+
+        private MerchantStall merchantLook;
 
         private static void Outline(Rect r, Color color)
         {
