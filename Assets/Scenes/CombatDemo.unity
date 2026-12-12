@@ -3321,6 +3321,64 @@ MonoBehaviour:
           rid: -2
         m_Provider2DCache:
           rid: -2
+--- !u!1 &475757413
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 475757415}
+  - component: {fileID: 475757414}
+  m_Layer: 0
+  m_Name: Ink FX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &475757414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475757413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddb1962d012aaae4a83a9cef7fe9f23e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.InkFx
+  splashes:
+  - {fileID: 21300000, guid: 12e9acedfa05bd447a235722efd92f0f, type: 3}
+  - {fileID: 21300000, guid: c44d3d9b470733549969234e38dfc3fc, type: 3}
+  - {fileID: 21300000, guid: 09eeda3b205972d47b387685723448be, type: 3}
+  drops:
+  - {fileID: 21300000, guid: 7be43bf8283e6794a9630674f8e0c6e1, type: 3}
+  - {fileID: 21300000, guid: a63a5f38817cc1740ba32df762ff22bf, type: 3}
+  stain: {fileID: 21300000, guid: dd82414e5a6bd6e4d81b662c979d0ec0, type: 3}
+  column: {fileID: 21300000, guid: c825623dc5a0c314f9fe94d9421ed9d2, type: 3}
+  ember: {fileID: 21300000, guid: de0e8a4583bf95f44b00f8fa7883bda9, type: 3}
+  glow: {fileID: 21300000, guid: 1a985cc3d2126e143a4c4871c8722b31, type: 3}
+  material: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  groundY: 0.5
+  maxStains: 40
+--- !u!4 &475757415
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475757413}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &476569133
 GameObject:
   m_ObjectHideFlags: 0
@@ -18941,7 +18999,7 @@ Transform:
   m_GameObject: {fileID: 8425607332449148014}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -50.002235, y: 2.919866, z: 0}
+  m_LocalPosition: {x: -57.093555, y: 2.892494, z: 0}
   m_LocalScale: {x: 0.5078125, y: 0.5078125, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19016,7 +19074,7 @@ Transform:
   m_GameObject: {fileID: 7023546652205749483}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -53.586292, y: 0.969866, z: 0}
+  m_LocalPosition: {x: -49.993164, y: 0.9424939, z: 0}
   m_LocalScale: {x: 0.44270834, y: 0.44270834, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19124,7 +19182,7 @@ SpriteRenderer:
   m_SortingOrder: 30
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: f4b1b66fce8bd7a46a82938a32fd3f0e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.12921695}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.12173743}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
@@ -19460,6 +19518,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 148844392999147068}
+  - component: {fileID: 2073683531054732791}
   m_Layer: 0
   m_Name: Campfire
   m_TagString: Untagged
@@ -19467,6 +19526,20 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &2073683531054732791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2073683531054732790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 431b808e3dc03104bb7eeeeef720d77b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.CampfireRespawnFx
+  hero: {fileID: 930000010}
+  fire: {fileID: 148844392999147068}
 --- !u!4 &2172242745570208238
 Transform:
   m_ObjectHideFlags: 0
@@ -28542,7 +28615,7 @@ SpriteRenderer:
   m_SortingOrder: -38
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 197d97a544199854288c4281d8b55e08, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.43604955}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.4259536}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
@@ -28711,7 +28784,7 @@ Transform:
   m_GameObject: {fileID: 8010360763755109730}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -51.46078, y: 2.319866, z: 0}
+  m_LocalPosition: {x: -47.02824, y: 2.2924938, z: 0}
   m_LocalScale: {x: 0.66406256, y: 0.66406256, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -29123,7 +29196,7 @@ SpriteRenderer:
   m_SortingOrder: -70
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 751eb9a24ca712949971ec67b849aecf, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.4343826}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.4016629}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
@@ -29768,3 +29841,4 @@ SceneRoots:
   - {fileID: 940000131}
   - {fileID: 940000171}
   - {fileID: 870347185}
+  - {fileID: 475757415}

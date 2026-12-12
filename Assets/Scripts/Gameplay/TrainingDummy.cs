@@ -43,6 +43,7 @@ namespace TCT.Gameplay
 
             lastHitAt = now;
             lastDamage = hit.Damage;
+            InkFx.DummyHit((Vector2)transform.position + Vector2.up * 0.8f, hit.Direction);
             totalDamage += hit.Damage;
             flashDuration = hit.FlashDuration;
             flashStrength = hit.FlashStrength;

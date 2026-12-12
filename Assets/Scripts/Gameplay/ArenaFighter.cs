@@ -766,6 +766,7 @@ namespace TCT.Gameplay
         private void ApplyDamage(float damage, bool grantsInvulnerability, float stunDuration)
         {
             Health = Mathf.Max(0f, Health - damage);
+            InkFx.HeroHurt(body.position + Vector2.up * 0.1f, new Vector2(Random.Range(-1f, 1f), 0.6f), Defeated);
             IsHealing = false;
             float now = Time.time;
             if (grantsInvulnerability) invulnerableUntil = now + settings.invulnerability;

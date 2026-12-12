@@ -485,6 +485,7 @@ namespace TCT.Gameplay
         {
             if (hit.Damage <= 0f || !IsAlive || (fromBlast && state == State.Primed)) return;
             health = Mathf.Max(0f, health - hit.Damage);
+            InkFx.EnemyHit(art.bounds.center, hit.Direction, health <= 0f);
             flashUntil = Time.time + hit.FlashDuration;
             flashColor = hit.FlashColor;
             flashStrength = hit.FlashStrength;
