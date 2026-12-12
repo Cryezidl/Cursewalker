@@ -23,319 +23,323 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 110000000001
-    m_Localized: "The Cursed Traveller"
+    m_Localized: The Cursed Traveller
     m_Metadata:
       m_Items: []
   - m_Id: 110000000002
-    m_Localized: "Пауза"
+    m_Localized: "\u041F\u0430\u0443\u0437\u0430"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000003
-    m_Localized: "Новая игра"
+    m_Localized: "\u041D\u043E\u0432\u0430\u044F \u0438\u0433\u0440\u0430"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000004
-    m_Localized: "Продолжить"
+    m_Localized: "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000005
-    m_Localized: "В главное меню"
+    m_Localized: "\u0412 \u0433\u043B\u0430\u0432\u043D\u043E\u0435 \u043C\u0435\u043D\u044E"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000006
-    m_Localized: "Выйти из игры"
+    m_Localized: "\u0412\u044B\u0439\u0442\u0438 \u0438\u0437 \u0438\u0433\u0440\u044B"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000007
-    m_Localized: "Вернуться в главное меню?"
+    m_Localized: "\u0412\u0435\u0440\u043D\u0443\u0442\u044C\u0441\u044F \u0432 \u0433\u043B\u0430\u0432\u043D\u043E\u0435 \u043C\u0435\u043D\u044E?"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000008
-    m_Localized: "Выйти из игры?"
+    m_Localized: "\u0412\u044B\u0439\u0442\u0438 \u0438\u0437 \u0438\u0433\u0440\u044B?"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000009
-    m_Localized: "Прогресс текущей вылазки будет потерян."
+    m_Localized: "\u0414\u043E\u0431\u044B\u0447\u0430 \u044D\u0442\u043E\u0439 \u0432\u044B\u043B\u0430\u0437\u043A\u0438 \u043F\u0440\u043E\u043F\u0430\u0434\u0451\u0442: \u0438\u0433\u0440\u0430 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F \u0443 \u043A\u043E\u0441\u0442\u0440\u0430."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000010
-    m_Localized: "Подтвердить"
+    m_Localized: "\u041F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044C"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000011
-    m_Localized: "Назад"
+    m_Localized: "\u041D\u0430\u0437\u0430\u0434"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000012
-    m_Localized: "Настройки"
+    m_Localized: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000013
-    m_Localized: "Звук"
+    m_Localized: "\u0417\u0432\u0443\u043A"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000014
-    m_Localized: "Общая громкость"
+    m_Localized: "\u041E\u0431\u0449\u0430\u044F \u0433\u0440\u043E\u043C\u043A\u043E\u0441\u0442\u044C"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000015
-    m_Localized: "Музыка"
+    m_Localized: "\u041C\u0443\u0437\u044B\u043A\u0430"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000016
-    m_Localized: "Эффекты"
+    m_Localized: "\u042D\u0444\u0444\u0435\u043A\u0442\u044B"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000017
-    m_Localized: "Экран"
+    m_Localized: "\u042D\u043A\u0440\u0430\u043D"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000018
-    m_Localized: "Режим экрана"
+    m_Localized: "\u0420\u0435\u0436\u0438\u043C \u044D\u043A\u0440\u0430\u043D\u0430"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000019
-    m_Localized: "Окно"
+    m_Localized: "\u041E\u043A\u043D\u043E"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000020
-    m_Localized: "Безрамочное окно"
+    m_Localized: "\u0411\u0435\u0437\u0440\u0430\u043C\u043E\u0447\u043D\u043E\u0435 \u043E\u043A\u043D\u043E"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000021
-    m_Localized: "Полный экран"
+    m_Localized: "\u041F\u043E\u043B\u043D\u044B\u0439 \u044D\u043A\u0440\u0430\u043D"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000022
-    m_Localized: "Разрешение"
+    m_Localized: "\u0420\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000023
-    m_Localized: "Вертикальная синхронизация"
+    m_Localized: "\u0412\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u0430\u044F \u0441\u0438\u043D\u0445\u0440\u043E\u043D\u0438\u0437\u0430\u0446\u0438\u044F"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000024
-    m_Localized: "Игра"
+    m_Localized: "\u0418\u0433\u0440\u0430"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000025
-    m_Localized: "Язык"
+    m_Localized: "\u042F\u0437\u044B\u043A"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000026
-    m_Localized: "Тряска камеры"
+    m_Localized: "\u0422\u0440\u044F\u0441\u043A\u0430 \u043A\u0430\u043C\u0435\u0440\u044B"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000027
-    m_Localized: "Управление"
+    m_Localized: "\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000028
-    m_Localized: "A / D — движение · Пробел — прыжок\nЛКМ / J — атака · W / S — направление · ПКМ — блок\nShift / K — рывок · Q — круговой удар · E — способность оружия\n1 — кровавый захват (удерживай для усиления)\nCtrl — лечение · B — вызов Звонаря\nI — инвентарь · Esc — назад / пауза"
+    m_Localized: "A / D \u2014 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435 \xB7 \u041F\u0440\u043E\u0431\u0435\u043B \u2014 \u043F\u0440\u044B\u0436\u043E\u043A\n\u041B\u041A\u041C / J \u2014 \u0430\u0442\u0430\u043A\u0430 \xB7 W / S \u2014 \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435 \xB7 \u041F\u041A\u041C \u2014 \u0431\u043B\u043E\u043A\nShift / K \u2014 \u0440\u044B\u0432\u043E\u043A \xB7 Q \u2014 \u043A\u0440\u0443\u0433\u043E\u0432\u043E\u0439 \u0443\u0434\u0430\u0440 \xB7 E \u2014 \u0441\u043F\u043E\u0441\u043E\u0431\u043D\u043E\u0441\u0442\u044C \u043E\u0440\u0443\u0436\u0438\u044F\n1 \u2014 \u043A\u0440\u043E\u0432\u0430\u0432\u044B\u0439 \u0437\u0430\u0445\u0432\u0430\u0442 (\u0443\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0439 \u0434\u043B\u044F \u0443\u0441\u0438\u043B\u0435\u043D\u0438\u044F)\nCtrl \u2014 \u043B\u0435\u0447\u0435\u043D\u0438\u0435 \xB7 B \u2014 \u0432\u044B\u0437\u043E\u0432 \u0417\u0432\u043E\u043D\u0430\u0440\u044F\nI \u2014 \u0438\u043D\u0432\u0435\u043D\u0442\u0430\u0440\u044C \xB7 Esc \u2014 \u043D\u0430\u0437\u0430\u0434 / \u043F\u0430\u0443\u0437\u0430"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000029
-    m_Localized: "Разработка"
+    m_Localized: "\u0420\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000030
-    m_Localized: "Все пресеты"
+    m_Localized: "\u0412\u0441\u0435 \u043F\u0440\u0435\u0441\u0435\u0442\u044B"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000031
-    m_Localized: "F5 — быстрый снимок · F9 — загрузка · F3 — отладка · R — чистый старт"
+    m_Localized: "F5 \u2014 \u0431\u044B\u0441\u0442\u0440\u044B\u0439 \u0441\u043D\u0438\u043C\u043E\u043A \xB7 F9 \u2014 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \xB7 F3 \u2014 \u043E\u0442\u043B\u0430\u0434\u043A\u0430 \xB7 R \u2014 \u0447\u0438\u0441\u0442\u044B\u0439 \u0441\u0442\u0430\u0440\u0442"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000032
-    m_Localized: "Название пресета"
+    m_Localized: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u043F\u0440\u0435\u0441\u0435\u0442\u0430"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000033
-    m_Localized: "Сохранить текущее состояние как пресет"
+    m_Localized: "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0442\u0435\u043A\u0443\u0449\u0435\u0435 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u043A\u0430\u043A \u043F\u0440\u0435\u0441\u0435\u0442"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000034
-    m_Localized: "Пресет сохранён."
+    m_Localized: "\u041F\u0440\u0435\u0441\u0435\u0442 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000035
-    m_Localized: "Быстрый снимок сохранён."
+    m_Localized: "\u0411\u044B\u0441\u0442\u0440\u044B\u0439 \u0441\u043D\u0438\u043C\u043E\u043A \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000036
-    m_Localized: "Быстрый снимок отсутствует или повреждён."
+    m_Localized: "\u0411\u044B\u0441\u0442\u0440\u044B\u0439 \u0441\u043D\u0438\u043C\u043E\u043A \u043E\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u0438\u043B\u0438 \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0451\u043D."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000037
-    m_Localized: "Не удалось записать пресет."
+    m_Localized: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u043F\u0440\u0435\u0441\u0435\u0442."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000038
-    m_Localized: "Пресет отсутствует или повреждён."
+    m_Localized: "\u041F\u0440\u0435\u0441\u0435\u0442 \u043E\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u0438\u043B\u0438 \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0451\u043D."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000039
-    m_Localized: "Сбросить счётчик Звонаря"
+    m_Localized: "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u0441\u0447\u0451\u0442\u0447\u0438\u043A \u0417\u0432\u043E\u043D\u0430\u0440\u044F"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000040
-    m_Localized: "Заполнить счётчик Звонаря"
+    m_Localized: "\u0417\u0430\u043F\u043E\u043B\u043D\u0438\u0442\u044C \u0441\u0447\u0451\u0442\u0447\u0438\u043A \u0417\u0432\u043E\u043D\u0430\u0440\u044F"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000041
-    m_Localized: "Объявить Звонаря побеждённым"
+    m_Localized: "\u041E\u0431\u044A\u044F\u0432\u0438\u0442\u044C \u0417\u0432\u043E\u043D\u0430\u0440\u044F \u043F\u043E\u0431\u0435\u0436\u0434\u0451\u043D\u043D\u044B\u043C"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000042
-    m_Localized: "Чистый старт в хабе"
+    m_Localized: "\u0427\u0438\u0441\u0442\u044B\u0439 \u0441\u0442\u0430\u0440\u0442 \u0432 \u0445\u0430\u0431\u0435"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000043
-    m_Localized: "Деревня · коса с закалкой I"
+    m_Localized: "\u0414\u0435\u0440\u0435\u0432\u043D\u044F \xB7 \u043A\u043E\u0441\u0430 \u0441 \u0437\u0430\u043A\u0430\u043B\u043A\u043E\u0439 I"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000044
-    m_Localized: "Перед Звонарём · 1 000 крови"
+    m_Localized: "\u041F\u0435\u0440\u0435\u0434 \u0417\u0432\u043E\u043D\u0430\u0440\u0451\u043C \xB7 1 000 \u043A\u0440\u043E\u0432\u0438"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000045
-    m_Localized: "Бой со Звонарём"
+    m_Localized: "\u0411\u043E\u0439 \u0441\u043E \u0417\u0432\u043E\u043D\u0430\u0440\u0451\u043C"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000046
-    m_Localized: "После Звонаря · награда получена"
+    m_Localized: "\u041F\u043E\u0441\u043B\u0435 \u0417\u0432\u043E\u043D\u0430\u0440\u044F \xB7 \u043D\u0430\u0433\u0440\u0430\u0434\u0430 \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0430"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000047
-    m_Localized: "Вторая зона · в разработке"
+    m_Localized: "\u0412\u0442\u043E\u0440\u0430\u044F \u0437\u043E\u043D\u0430 \xB7 \u0432 \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0435"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000048
-    m_Localized: "Максимум доступного оружия"
+    m_Localized: "\u041C\u0430\u043A\u0441\u0438\u043C\u0443\u043C \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E\u0433\u043E \u043E\u0440\u0443\u0436\u0438\u044F"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000050
-    m_Localized: "Прогресс текущей игры будет потерян."
+    m_Localized: "\u041F\u0440\u043E\u0433\u0440\u0435\u0441\u0441 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D \u0443 \u043A\u043E\u0441\u0442\u0440\u0430."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000060
-    m_Localized: "Проклятия"
+    m_Localized: "\u041F\u0440\u043E\u043A\u043B\u044F\u0442\u0438\u044F"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000061
-    m_Localized: "Первое проклятие скрыто"
+    m_Localized: "\u041F\u0435\u0440\u0432\u043E\u0435 \u043F\u0440\u043E\u043A\u043B\u044F\u0442\u0438\u0435 \u0441\u043A\u0440\u044B\u0442\u043E"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000062
-    m_Localized: "Победите босса у звонницы, чтобы открыть первое проклятие"
+    m_Localized: "\u041F\u043E\u0431\u0435\u0434\u0438\u0442\u0435 \u0431\u043E\u0441\u0441\u0430 \u0443 \u0437\u0432\u043E\u043D\u043D\u0438\u0446\u044B, \u0447\u0442\u043E\u0431\u044B \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u043F\u0435\u0440\u0432\u043E\u0435 \u043F\u0440\u043E\u043A\u043B\u044F\u0442\u0438\u0435"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000063
-    m_Localized: "‹  Проклятия"
+    m_Localized: "\u2039  \u041F\u0440\u043E\u043A\u043B\u044F\u0442\u0438\u044F"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000064
-    m_Localized: "Дерево прокачки"
+    m_Localized: "\u0414\u0435\u0440\u0435\u0432\u043E \u043F\u0440\u043E\u043A\u0430\u0447\u043A\u0438"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000065
-    m_Localized: "Выбери узел для прокачки за кровь"
+    m_Localized: "\u0412\u044B\u0431\u0435\u0440\u0438 \u0443\u0437\u0435\u043B \u0434\u043B\u044F \u043F\u0440\u043E\u043A\u0430\u0447\u043A\u0438 \u0437\u0430 \u043A\u0440\u043E\u0432\u044C"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000066
-    m_Localized: "Проклятие крови — Второй пульс"
+    m_Localized: "\u041F\u0440\u043E\u043A\u043B\u044F\u0442\u0438\u0435 \u043A\u0440\u043E\u0432\u0438 \u2014 \u0412\u0442\u043E\u0440\u043E\u0439 \u043F\u0443\u043B\u044C\u0441"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000067
-    m_Localized: "Воспоминание — Звонница\nНабат стих, а рука всё ещё помнила вес верёвки.\n\nВеер в конце комбо и круг на 1 открыты. Удержание 1 расширяет круг за заряд лечения."
+    m_Localized: "\u0412\u043E\u0441\u043F\u043E\u043C\u0438\u043D\u0430\u043D\u0438\u0435 \u2014 \u0417\u0432\u043E\u043D\u043D\u0438\u0446\u0430\n\u041D\u0430\u0431\u0430\u0442 \u0441\u0442\u0438\u0445, \u0430 \u0440\u0443\u043A\u0430 \u0432\u0441\u0451 \u0435\u0449\u0451 \u043F\u043E\u043C\u043D\u0438\u043B\u0430 \u0432\u0435\u0441 \u0432\u0435\u0440\u0451\u0432\u043A\u0438.\n\n\u0412\u0435\u0435\u0440 \u0432 \u043A\u043E\u043D\u0446\u0435 \u043A\u043E\u043C\u0431\u043E \u0438 \u043A\u0440\u0443\u0433 \u043D\u0430 1 \u043E\u0442\u043A\u0440\u044B\u0442\u044B. \u0423\u0434\u0435\u0440\u0436\u0430\u043D\u0438\u0435 1 \u0440\u0430\u0441\u0448\u0438\u0440\u044F\u0435\u0442 \u043A\u0440\u0443\u0433 \u0437\u0430 \u0437\u0430\u0440\u044F\u0434 \u043B\u0435\u0447\u0435\u043D\u0438\u044F."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000068
-    m_Localized: "Бесплатно"
+    m_Localized: "\u0411\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000069
-    m_Localized: "Открыто"
+    m_Localized: "\u041E\u0442\u043A\u0440\u044B\u0442\u043E"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000070
-    m_Localized: "Нужны предыдущие узлы"
+    m_Localized: "\u041D\u0443\u0436\u043D\u044B \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0438\u0435 \u0443\u0437\u043B\u044B"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000071
-    m_Localized: "Не хватает крови"
+    m_Localized: "\u041D\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u043A\u0440\u043E\u0432\u0438"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000072
-    m_Localized: "Купить за кровь"
+    m_Localized: "\u041A\u0443\u043F\u0438\u0442\u044C \u0437\u0430 \u043A\u0440\u043E\u0432\u044C"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000073
-    m_Localized: "Кровь"
+    m_Localized: "\u041A\u0440\u043E\u0432\u044C"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000074
-    m_Localized: "Победа · +2 000 серебра · Открыт Второй пульс"
+    m_Localized: "\u041F\u043E\u0431\u0435\u0434\u0430 \xB7 +2 000 \u0441\u0435\u0440\u0435\u0431\u0440\u0430 \xB7 \u041E\u0442\u043A\u0440\u044B\u0442 \u0412\u0442\u043E\u0440\u043E\u0439 \u043F\u0443\u043B\u044C\u0441"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000075
-    m_Localized: "Звонарь повержен · B — повторить бой"
+    m_Localized: "\u0417\u0432\u043E\u043D\u0430\u0440\u044C \u043F\u043E\u0432\u0435\u0440\u0436\u0435\u043D \xB7 B \u2014 \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C \u0431\u043E\u0439"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000076
-    m_Localized: "Веер артерий"
+    m_Localized: "\u0412\u0435\u0435\u0440 \u0430\u0440\u0442\u0435\u0440\u0438\u0439"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000077
-    m_Localized: "Заверши комбо, чтобы захватить врагов впереди. Пульс ударит через 0,4 с."
+    m_Localized: "\u0417\u0430\u0432\u0435\u0440\u0448\u0438 \u043A\u043E\u043C\u0431\u043E, \u0447\u0442\u043E\u0431\u044B \u0437\u0430\u0445\u0432\u0430\u0442\u0438\u0442\u044C \u0432\u0440\u0430\u0433\u043E\u0432 \u0432\u043F\u0435\u0440\u0435\u0434\u0438. \u041F\u0443\u043B\u044C\u0441 \u0443\u0434\u0430\u0440\u0438\u0442 \u0447\u0435\u0440\u0435\u0437 0,4 \u0441."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000078
-    m_Localized: "Круг артерий"
+    m_Localized: "\u041A\u0440\u0443\u0433 \u0430\u0440\u0442\u0435\u0440\u0438\u0439"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000079
-    m_Localized: "Нажми 1 для захвата вокруг себя. Удерживай 1 для расширения за один заряд лечения."
+    m_Localized: "\u041D\u0430\u0436\u043C\u0438 1 \u0434\u043B\u044F \u0437\u0430\u0445\u0432\u0430\u0442\u0430 \u0432\u043E\u043A\u0440\u0443\u0433 \u0441\u0435\u0431\u044F. \u0423\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0439 1 \u0434\u043B\u044F \u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F \u0437\u0430 \u043E\u0434\u0438\u043D \u0437\u0430\u0440\u044F\u0434 \u043B\u0435\u0447\u0435\u043D\u0438\u044F."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000080
-    m_Localized: "Разветвление · веер"
+    m_Localized: "\u0420\u0430\u0437\u0432\u0435\u0442\u0432\u043B\u0435\u043D\u0438\u0435 \xB7 \u0432\u0435\u0435\u0440"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000081
-    m_Localized: "Увеличивает дальность веера и раскрывает его шире."
+    m_Localized: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442 \u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u0432\u0435\u0435\u0440\u0430 \u0438 \u0440\u0430\u0441\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u0435\u0433\u043E \u0448\u0438\u0440\u0435."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000082
-    m_Localized: "Разветвление · круг"
+    m_Localized: "\u0420\u0430\u0437\u0432\u0435\u0442\u0432\u043B\u0435\u043D\u0438\u0435 \xB7 \u043A\u0440\u0443\u0433"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000083
-    m_Localized: "Увеличивает радиус обычного и усиленного круга."
+    m_Localized: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442 \u0440\u0430\u0434\u0438\u0443\u0441 \u043E\u0431\u044B\u0447\u043D\u043E\u0433\u043E \u0438 \u0443\u0441\u0438\u043B\u0435\u043D\u043D\u043E\u0433\u043E \u043A\u0440\u0443\u0433\u0430."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000084
-    m_Localized: "Перелив"
+    m_Localized: "\u041F\u0435\u0440\u0435\u043B\u0438\u0432"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000085
-    m_Localized: "При убийстве первым пульсом каждая свободная артерия ищет новую цель рядом с телом."
+    m_Localized: "\u041F\u0440\u0438 \u0443\u0431\u0438\u0439\u0441\u0442\u0432\u0435 \u043F\u0435\u0440\u0432\u044B\u043C \u043F\u0443\u043B\u044C\u0441\u043E\u043C \u043A\u0430\u0436\u0434\u0430\u044F \u0441\u0432\u043E\u0431\u043E\u0434\u043D\u0430\u044F \u0430\u0440\u0442\u0435\u0440\u0438\u044F \u0438\u0449\u0435\u0442 \u043D\u043E\u0432\u0443\u044E \u0446\u0435\u043B\u044C \u0440\u044F\u0434\u043E\u043C \u0441 \u0442\u0435\u043B\u043E\u043C."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000086
-    m_Localized: "Чужое русло"
+    m_Localized: "\u0427\u0443\u0436\u043E\u0435 \u0440\u0443\u0441\u043B\u043E"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000087
-    m_Localized: "Три убийства одним пульсом создают среди тел сердце. Оно бьёт вокруг себя один раз."
+    m_Localized: "\u0422\u0440\u0438 \u0443\u0431\u0438\u0439\u0441\u0442\u0432\u0430 \u043E\u0434\u043D\u0438\u043C \u043F\u0443\u043B\u044C\u0441\u043E\u043C \u0441\u043E\u0437\u0434\u0430\u044E\u0442 \u0441\u0440\u0435\u0434\u0438 \u0442\u0435\u043B \u0441\u0435\u0440\u0434\u0446\u0435. \u041E\u043D\u043E \u0431\u044C\u0451\u0442 \u0432\u043E\u043A\u0440\u0443\u0433 \u0441\u0435\u0431\u044F \u043E\u0434\u0438\u043D \u0440\u0430\u0437."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000088
-    m_Localized: "Воспоминание — Звонница"
+    m_Localized: "\u0412\u043E\u0441\u043F\u043E\u043C\u0438\u043D\u0430\u043D\u0438\u0435 \u2014 \u0417\u0432\u043E\u043D\u043D\u0438\u0446\u0430"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000089
-    m_Localized: "Набат стих, а рука всё ещё помнила вес верёвки."
+    m_Localized: "\u041D\u0430\u0431\u0430\u0442 \u0441\u0442\u0438\u0445, \u0430 \u0440\u0443\u043A\u0430 \u0432\u0441\u0451 \u0435\u0449\u0451 \u043F\u043E\u043C\u043D\u0438\u043B\u0430 \u0432\u0435\u0441 \u0432\u0435\u0440\u0451\u0432\u043A\u0438."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15443762309226496
+    m_Localized: "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C"
     m_Metadata:
       m_Items: []
   references:

@@ -3366,6 +3366,7 @@ MonoBehaviour:
   dangerWash: {fileID: 21300000, guid: ab85738339f961a4d89a9c48499595bc, type: 3}
   groundY: 0.5
   maxStains: 40
+  vignette: {fileID: 2800000, guid: 160797a0fc1873546a518b4480c127dd, type: 3}
 --- !u!4 &475757415
 Transform:
   m_ObjectHideFlags: 0
@@ -5433,6 +5434,7 @@ GameObject:
   - component: {fileID: 930009099}
   - component: {fileID: 940000201}
   - component: {fileID: 940000203}
+  - component: {fileID: 940000204}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -7875,6 +7877,7 @@ MonoBehaviour:
     bar: {fileID: 2800000, guid: cb92de2a9b7990d42ac8a94beecde4b5, type: 3}
     swash: {fileID: 2800000, guid: ae98286091c7fa44fbb0fd38a54a4a7e, type: 3}
     rule: {fileID: 2800000, guid: f6ba987ac9f9d814a9c95d4db7119dfa, type: 3}
+    arrow: {fileID: 2800000, guid: 07627934161470040a6a863beadb0b07, type: 3}
   memoryCampfire: {fileID: 337080828}
   starter: {fileID: 11400000, guid: beec61aca979536ebf94b0ae19a32bcf, type: 2}
   stock:
@@ -8002,6 +8005,22 @@ MonoBehaviour:
   backdrop: {fileID: 2800000, guid: e6779a15236c58446a771ecc12196def, type: 3}
   sigil: {fileID: 2800000, guid: e12f29481b32c494e95d3e0548fa6aa3, type: 3}
   demons: []
+--- !u!114 &940000204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 724484864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a37d4ce9759e424783600410d505d06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.HeroMotion
+  art: {fileID: 930000101}
+  stepDistance: 1.05
+  maxLean: 4
+  pivotToFeet: 0.1
 --- !u!1 &940277940
 GameObject:
   m_ObjectHideFlags: 0
@@ -10084,6 +10103,229 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.6432, y: 0.78}
   m_EdgeRadius: 0
+--- !u!1 &1229994854
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1229994857}
+  - component: {fileID: 1229994856}
+  - component: {fileID: 1229994855}
+  m_Layer: 0
+  m_Name: Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1229994855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1229994854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3187e5830b891846a7677d654c5d62d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.AmbientDirector
+  wind: {fileID: 8300000, guid: 4cf0bcc4c6252b143be79ce78c3357c2, type: 3}
+  fire: {fileID: 8300000, guid: c3ae0d3c591c8654eac9362041f04cd1, type: 3}
+  musicHub: {fileID: 8300000, guid: d0a7a6c6b9506d44081bd46613fac209, type: 3}
+  musicRoute: {fileID: 8300000, guid: cb0f426ab44a971449fa66a3d9e18082, type: 3}
+  campfire: {fileID: 148844392999147068}
+  campfireRange: 9
+  zones:
+  - fromX: -200
+    toX: -34
+    wind: 0.7
+    fire: 0
+    hubMusic: 0.5
+    routeMusic: 0
+  - fromX: -34
+    toX: -19.3
+    wind: 0.3
+    fire: 0
+    hubMusic: 1
+    routeMusic: 0
+  - fromX: -19.3
+    toX: 4
+    wind: 0.8
+    fire: 0
+    hubMusic: 0
+    routeMusic: 0.6
+  - fromX: 4
+    toX: 70.8
+    wind: 0.4
+    fire: 0.6
+    hubMusic: 0
+    routeMusic: 1
+  - fromX: 70.8
+    toX: 110.7
+    wind: 0.6
+    fire: 0.25
+    hubMusic: 0
+    routeMusic: 0.9
+  - fromX: 110.7
+    toX: 200
+    wind: 1
+    fire: 0
+    hubMusic: 0
+    routeMusic: 0.5
+  blend: 5
+  fadeSpeed: 0.5
+  musicLevel: 0.55
+  ambienceLevel: 0.8
+--- !u!114 &1229994856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1229994854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b54e45de1373dbf48ae5a9b57aebf684, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.Sfx
+  banks:
+  - id: Swing
+    clips:
+    - {fileID: 8300000, guid: 3e808e9231de5fd40a8ece57d5f43cce, type: 3}
+    - {fileID: 8300000, guid: 63ff1e5817fc9bb41a94825970bd2a98, type: 3}
+    - {fileID: 8300000, guid: 1016f884d5e5b674bb669c1823457128, type: 3}
+    volume: 0.55
+    pitchJitter: 0.08
+    cooldown: 0.05
+  - id: HitFlesh
+    clips:
+    - {fileID: 8300000, guid: b3c076674167e1d4ab5f460a52aa91e1, type: 3}
+    - {fileID: 8300000, guid: 545680cf2608d9645a61fe7d92ef6dbc, type: 3}
+    - {fileID: 8300000, guid: 91ad2c94dbba1eb4e9ed37985c7e1116, type: 3}
+    volume: 0.8
+    pitchJitter: 0.1
+    cooldown: 0.03
+  - id: Kill
+    clips:
+    - {fileID: 8300000, guid: ee97077cb44fd954a925f7f16e3748d1, type: 3}
+    - {fileID: 8300000, guid: db4a3d341d5f4714696bccc976cd2cf0, type: 3}
+    volume: 0.9
+    pitchJitter: 0.08
+    cooldown: 0.05
+  - id: HitWood
+    clips:
+    - {fileID: 8300000, guid: 74547f2136f5fb241bddcbd680a2721b, type: 3}
+    - {fileID: 8300000, guid: f0fa2f866ee26dd408641643e23fa6ec, type: 3}
+    volume: 0.6
+    pitchJitter: 0.08
+    cooldown: 0.05
+  - id: HeroHurt
+    clips:
+    - {fileID: 8300000, guid: 38fd72383677e7b4d90a15e33ecaa920, type: 3}
+    - {fileID: 8300000, guid: b643a7c052b2dcb42a5c9b834bac7d89, type: 3}
+    volume: 0.85
+    pitchJitter: 0.06
+    cooldown: 0.1
+  - id: Step
+    clips:
+    - {fileID: 8300000, guid: b9d909c5c6e7d5c46b76b43be34b2d2f, type: 3}
+    - {fileID: 8300000, guid: 980bcd6132f0ec94ba4199fa0347c80c, type: 3}
+    - {fileID: 8300000, guid: f68e22a633d19ef448fe48579f2b1def, type: 3}
+    - {fileID: 8300000, guid: cd47fe6641385f24596feca0f80683d3, type: 3}
+    volume: 0.32
+    pitchJitter: 0.12
+    cooldown: 0.12
+  - id: EnemyStep
+    clips:
+    - {fileID: 8300000, guid: 32e7f3a8a5d43704d848bc1337db9af5, type: 3}
+    - {fileID: 8300000, guid: 917a3fbb15ccfcf42865469639f5a465, type: 3}
+    - {fileID: 8300000, guid: 5ade5a99b87cdca45b05a18a3e9f05bf, type: 3}
+    volume: 0.35
+    pitchJitter: 0.15
+    cooldown: 0.07
+  - id: Land
+    clips:
+    - {fileID: 8300000, guid: 43b02d1297d2e4942b8b77475f488f92, type: 3}
+    volume: 0.55
+    pitchJitter: 0.08
+    cooldown: 0.1
+  - id: Jump
+    clips:
+    - {fileID: 8300000, guid: 2a46de424afdeda40adb36b449358aac, type: 3}
+    volume: 0.4
+    pitchJitter: 0.1
+    cooldown: 0.1
+  - id: Flap
+    clips:
+    - {fileID: 8300000, guid: 4c708879e67e185438d33fa50936f6cd, type: 3}
+    volume: 0.35
+    pitchJitter: 0.15
+    cooldown: 0.05
+  - id: BlastFuse
+    clips:
+    - {fileID: 8300000, guid: f5970da2c8d6d4247967eac7d10ff9ae, type: 3}
+    volume: 0.6
+    pitchJitter: 0.04
+    cooldown: 0.2
+  - id: Blast
+    clips:
+    - {fileID: 8300000, guid: 675689fc8cc057b4f8f19c2f3bb042d3, type: 3}
+    volume: 0.95
+    pitchJitter: 0.05
+    cooldown: 0.1
+  - id: Respawn
+    clips:
+    - {fileID: 8300000, guid: a488cf7385ffb7745b3bf4c8ff443e06, type: 3}
+    volume: 0.7
+    pitchJitter: 0
+    cooldown: 0.5
+  - id: Pickup
+    clips:
+    - {fileID: 8300000, guid: edb9b7743f96e2545909bb3b33c584d7, type: 3}
+    - {fileID: 8300000, guid: b7903bb4acbf14c43bfef6438ab0a84d, type: 3}
+    - {fileID: 8300000, guid: 9e647e598c6ec5f4f8e738d8350c6c17, type: 3}
+    volume: 0.3
+    pitchJitter: 0.04
+    cooldown: 0.06
+  - id: TraceDrop
+    clips:
+    - {fileID: 8300000, guid: 75e8bbb2c49dff045b8c52854a337657, type: 3}
+    volume: 0.75
+    pitchJitter: 0
+    cooldown: 0.5
+  - id: TracePickup
+    clips:
+    - {fileID: 8300000, guid: 2418f0502d2e8a2419b92016dff60aab, type: 3}
+    volume: 0.75
+    pitchJitter: 0
+    cooldown: 0.5
+  - id: ZoneCard
+    clips:
+    - {fileID: 8300000, guid: 704a333bb5471df48a2af8e4eb2171e6, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+    cooldown: 1
+  voices: 16
+  hearing: 16
+--- !u!4 &1229994857
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1229994854}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1239513626
 GameObject:
   m_ObjectHideFlags: 0
@@ -19001,7 +19243,7 @@ Transform:
   m_GameObject: {fileID: 8425607332449148014}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -52.830894, y: 2.8643801, z: 0}
+  m_LocalPosition: {x: -55.322464, y: 2.9254162, z: 0}
   m_LocalScale: {x: 0.5078125, y: 0.5078125, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19076,7 +19318,7 @@ Transform:
   m_GameObject: {fileID: 7023546652205749483}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -49.288918, y: 0.9143799, z: 0}
+  m_LocalPosition: {x: -49.31253, y: 0.9754162, z: 0}
   m_LocalScale: {x: 0.44270834, y: 0.44270834, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19184,7 +19426,7 @@ SpriteRenderer:
   m_SortingOrder: 30
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: f4b1b66fce8bd7a46a82938a32fd3f0e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.11367305}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.110509224}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
@@ -28617,7 +28859,7 @@ SpriteRenderer:
   m_SortingOrder: -38
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 197d97a544199854288c4281d8b55e08, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.44614574}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.4778824}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
@@ -28786,7 +29028,7 @@ Transform:
   m_GameObject: {fileID: 8010360763755109730}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -51.58948, y: 2.26438, z: 0}
+  m_LocalPosition: {x: -60.257015, y: 2.325416, z: 0}
   m_LocalScale: {x: 0.66406256, y: 0.66406256, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -29198,7 +29440,7 @@ SpriteRenderer:
   m_SortingOrder: -70
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 751eb9a24ca712949971ec67b849aecf, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.38339132}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.38925225}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
@@ -29844,3 +30086,4 @@ SceneRoots:
   - {fileID: 940000171}
   - {fileID: 870347185}
   - {fileID: 475757415}
+  - {fileID: 1229994857}

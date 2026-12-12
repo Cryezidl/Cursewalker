@@ -47,20 +47,69 @@ namespace TCT.Gameplay
         internal static Sprite DangerRingSprite => instance ? instance.dangerRing : null;
         internal static Sprite DangerWashSprite => instance ? instance.dangerWash : null;
         internal static Material SpriteMaterial => instance ? instance.material : null;
+        internal static Sprite StainSprite => instance ? instance.stain : null;
+        internal static Sprite ColumnSprite => instance ? instance.column : null;
+        internal static Sprite GlowSprite => instance ? instance.glow : null;
 
         internal static void EnemyHit(Vector2 position, Vector2 direction, bool kill)
         {
-            if (instance) instance.Splash(position, direction, kill ? 1.5f : 0.95f, Blood, kill ? 16 : 8);
+            if (!instance) return;
+            instance.Splash(position, direction, kill ? 1.5f : 0.95f, Blood, kill ? 16 : 8);
+            Sfx.Play(kill ? "Kill" : "HitFlesh", position);
+            if (kill) instance.KillShake();
         }
 
         internal static void DummyHit(Vector2 position, Vector2 direction)
         {
-            if (instance) instance.Splash(position, direction, 0.6f, Dust, 4, false);
+            if (!instance) return;
+            instance.Splash(position, direction, 0.6f, Dust, 4, false);
+            Sfx.Play("HitWood", position);
         }
 
         internal static void HeroHurt(Vector2 position, Vector2 direction, bool defeated)
         {
-            if (instance) instance.Splash(position, direction, defeated ? 1.8f : 0.75f, Ink, defeated ? 22 : 6);
+            if (!instance) return;
+            instance.Splash(position, direction, defeated ? 1.8f : 0.75f, Ink, defeated ? 22 : 6);
+            Sfx.Play("HeroHurt", position, defeated ? 1f : 0.8f, defeated ? 0.8f : 1f);
+            instance.hurtFlash = defeated ? 1f : 0.75f;
+        }
+
+        // ------------------------------------------------------------------ screen feedback
+
+        [SerializeField] private Texture2D vignette;
+        private float hurtFlash, heartbeat;
+        private ArenaFighter hero;
+        private CombatCameraShake shake;
+
+        private void KillShake()
+        {
+            if (!shake) shake = FindFirstObjectByType<CombatCameraShake>();
+            if (shake) shake.Shake(0.11f, 0.2f, 24f);
+        }
+
+        private void OnGUI()
+        {
+            if (!vignette || Event.current.type != EventType.Repaint) return;
+            if (!hero) hero = FindFirstObjectByType<ArenaFighter>();
+            float low = 0f;
+            if (hero && !hero.Defeated && hero.MaxHealth > 0f)
+            {
+                float hp = hero.Health / hero.MaxHealth;
+                if (hp < 0.35f)
+                {
+                    heartbeat += Time.deltaTime * Mathf.Lerp(1.9f, 1.1f, hp / 0.35f);
+                    float beat = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(heartbeat * Mathf.PI * 2f)), 6f);
+                    low = (0.35f + 0.4f * beat) * (0.45f + 0.55f * (1f - hp / 0.35f));
+                }
+            }
+            hurtFlash = Mathf.MoveTowards(hurtFlash, 0f, Time.unscaledDeltaTime * 2.2f);
+            float a = Mathf.Clamp01(Mathf.Max(hurtFlash * 0.8f, low));
+            if (a <= 0.01f) return;
+            var previous = GUI.color;
+            GUI.depth = 10;
+            GUI.color = new Color(0.42f, 0.03f, 0.06f, a);
+            GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), vignette, ScaleMode.StretchToFill, true);
+            GUI.color = previous;
         }
 
         internal static void Respawn(Vector2 heroFeet, Vector2 fire)

@@ -335,6 +335,10 @@ MonoBehaviour:
     m_Key: memory.belfry.text
     m_Metadata:
       m_Items: []
+  - m_Id: 15443762309226496
+    m_Key: menu.continue
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

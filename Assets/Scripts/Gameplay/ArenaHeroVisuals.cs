@@ -23,6 +23,7 @@ namespace TCT.Gameplay
         private MaterialPropertyBlock hitFlashProperties;
         private const float FlashDuration = 0.16f;
         private float started, flashUntil;
+        private float strideDistance, strideSpeed = 4f;
         private bool wasGrounded;
         private int attackDirection, guardFacing;
         private bool guarding, flashApplied, swinging;
@@ -72,6 +73,7 @@ namespace TCT.Gameplay
             swingClip = move.clip ? move.clip : attack;
             swinging = true;
             Show(swingClip);
+            Sfx.Play("Swing", body ? body.position : (Vector2)transform.position);
         }
 
         internal void ShowDash(int facing, AttackMove move, WeaponDefinition weapon, bool grounded)
@@ -248,6 +250,14 @@ namespace TCT.Gameplay
                 float vertical = body.linearVelocity.y;
                 int frame = vertical > 1.4f ? 0 : vertical < -1.4f ? 2 : 1;
                 time = frame / displayed.frameRate;
+            }
+            else if (current == run || current == walk)
+            {
+                // advance the gait by distance covered, so feet don't skate while speeding up or slowing down
+                float vx = Mathf.Abs(body.linearVelocity.x);
+                strideSpeed = Mathf.Max(strideSpeed, vx);
+                strideDistance += vx * Time.deltaTime;
+                time = Mathf.Repeat(strideDistance / strideSpeed, displayed.length);
             }
             else if (displayed.isLooping) time = Mathf.Repeat(time, displayed.length);
             else time = Mathf.Min(time, displayed.length);

@@ -14,7 +14,7 @@ namespace TCT.Gameplay
         private LineRenderer source;
         private SpriteRenderer ring, wash, flare;
         private float radius, shownSince, spin;
-        private bool wasOn;
+        private bool wasOn, wasBlast;
 
         internal static void Attach(LineRenderer line, float radius)
         {
@@ -51,8 +51,15 @@ namespace TCT.Gameplay
         private void LateUpdate()
         {
             bool on = source && source.enabled;
-            if (on && !wasOn) shownSince = Time.time;
+            if (on && !wasOn)
+            {
+                shownSince = Time.time;
+                if (source.startWidth <= 0.1f) Sfx.Play("BlastFuse", transform.position, 0.8f);
+            }
             wasOn = on;
+            bool blastNow = on && source.startWidth > 0.1f;
+            if (blastNow && !wasBlast) Sfx.Play("Blast", transform.position);
+            wasBlast = blastNow;
             ring.enabled = wash.enabled = flare.enabled = on;
             if (!on) return;
 

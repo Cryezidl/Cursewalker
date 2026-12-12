@@ -36,6 +36,7 @@ namespace TCT.Gameplay
 
         internal bool BlocksGameplay => paused || resumedFrame == Time.frameCount;
         private bool IsTitle => !expedition;
+        private bool? saveExists;
         internal void Bind(DemoExpedition owner) => expedition = owner;
 
         private void OnEnable() => strings.TableChanged += SetTable;
@@ -132,7 +133,16 @@ namespace TCT.Gameplay
         {
             if (IsTitle)
             {
-                if (Button("menu.new")) GameFlow.StartGame();
+                if (saveExists ??= SaveService.Exists)
+                {
+                    string caption = Text("menu.continue");
+                    if (DrawButton(caption == "…" ? "Продолжить" : caption, true)) GameFlow.StartGame();
+                }
+                if (Button("menu.new"))
+                {
+                    SaveService.Delete();
+                    GameFlow.StartGame();
+                }
             }
             else if (Button("menu.resume")) Resume();
 

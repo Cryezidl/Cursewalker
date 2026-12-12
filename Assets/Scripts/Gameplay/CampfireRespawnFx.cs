@@ -24,7 +24,10 @@ namespace TCT.Gameplay
             if (!hero) return;
             bool defeated = hero.Defeated;
             if (wasDefeated && !defeated)
+            {
                 InkFx.Respawn((Vector2)hero.transform.position + Vector2.down * 0.5f, fire.position);
+                Sfx.Play("Respawn", fire.position);
+            }
             wasDefeated = defeated;
         }
     }

@@ -119,7 +119,8 @@ namespace TCT.Gameplay
         {
             villageSpawner = route.GetComponentInChildren<VillageEnemySpawner>();
             Restart();
-            var snapshot = GameFlow.TakeSnapshot();
+            ClearDeathTraces();
+            var snapshot = GameFlow.TakeSnapshot() ?? LoadPersistentSave();
             if (snapshot != null) RestoreSnapshot(snapshot);
         }
 
@@ -207,11 +208,14 @@ namespace TCT.Gameplay
             pocket.DepositInto(bank);
             fighter.RestoreHealth();
             Say("Хаб. Добыча перенесена в кошелёк.");
+            AutoSave();
         }
 
         private void RespawnAfterDefeat()
         {
+            Vector2 deathSpot = DeathSpot();
             var lost = pocket.RemoveFraction(DefeatLoss);
+            DropDeathTrace(deathSpot, lost);
             Respawn();
 
             var message = new StringBuilder("Возрождение у костра");
@@ -231,6 +235,7 @@ namespace TCT.Gameplay
 
         public void Collect(ResourceDefinition resource, int count)
         {
+            Sfx.Play("Pickup", body.position, 0.7f);
             (AtHubPosition ? bank : pocket).Add(resource, count);
             if (Time.time >= belfryNoticeUntil)
                 Say($"+{count} · {resource.displayName}");
@@ -293,6 +298,7 @@ namespace TCT.Gameplay
             SpeakBloodCurse();
             bank.Add(Silver, BelfrySilverReward);
             Say(CurseText("victory"));
+            AutoSave();
         }
 
         internal string CurseText(string key) => gameMenu.Text("curse." + key);
@@ -496,6 +502,7 @@ namespace TCT.Gameplay
                 DrawHudLabel(subtitle, belfrySubtitle, true);
             }
             DrawWeaponAbilityHud(width, height);
+            DrawGoalPointer(width, height);
             DrawZoneCard(width, height);
 
             const string controls = "A/D · движение   Пробел · двойной прыжок   ЛКМ/J · комбо   ПКМ · блок   Q · круговой   E · оружие   1 · захват   Shift/K · рывок   F · торг   I · инвентарь   Esc · пауза";
@@ -586,6 +593,8 @@ namespace TCT.Gameplay
         {
             if (fighter.Defeated) return "Поражение. Возрождение у костра…";
             if (BelfryFightActive) return BelfryIntroActive ? "Звонарь поглощает монстров" : "Срази Кровавого Звонаря";
+            string goal = GoalObjective();
+            if (goal != null) return goal;
             float x = body.position.x;
             if (route.IsStartingArea(x)) return "Хаб →";
             if (InHub) return "Торговец сталью · F — торговать";

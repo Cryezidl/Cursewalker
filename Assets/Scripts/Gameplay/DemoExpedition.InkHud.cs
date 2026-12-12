@@ -11,7 +11,7 @@ namespace TCT.Gameplay
         internal sealed class InkHudLook
         {
             public Font serif, serifBold, serifItalic;
-            public Texture2D panel, strip, bar, swash, rule;
+            public Texture2D panel, strip, bar, swash, rule, arrow;
         }
 
         [SerializeField] private InkHudLook inkHud = new();
@@ -125,6 +125,7 @@ namespace TCT.Gameplay
             if (!zonesSeen.Add(area)) return;
             zoneTitle = area;
             zoneStartedAt = Time.unscaledTime;
+            Sfx.PlayUi("ZoneCard", 0.6f);
         }
 
         private static string ZoneEpigraph(string area)

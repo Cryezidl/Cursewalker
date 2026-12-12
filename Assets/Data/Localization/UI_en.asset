@@ -23,319 +23,323 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 110000000001
-    m_Localized: "The Cursed Traveller"
+    m_Localized: The Cursed Traveller
     m_Metadata:
       m_Items: []
   - m_Id: 110000000002
-    m_Localized: "Paused"
+    m_Localized: Paused
     m_Metadata:
       m_Items: []
   - m_Id: 110000000003
-    m_Localized: "New game"
+    m_Localized: New game
     m_Metadata:
       m_Items: []
   - m_Id: 110000000004
-    m_Localized: "Resume"
+    m_Localized: Resume
     m_Metadata:
       m_Items: []
   - m_Id: 110000000005
-    m_Localized: "Main menu"
+    m_Localized: Main menu
     m_Metadata:
       m_Items: []
   - m_Id: 110000000006
-    m_Localized: "Quit game"
+    m_Localized: Quit game
     m_Metadata:
       m_Items: []
   - m_Id: 110000000007
-    m_Localized: "Return to the main menu?"
+    m_Localized: Return to the main menu?
     m_Metadata:
       m_Items: []
   - m_Id: 110000000008
-    m_Localized: "Quit the game?"
+    m_Localized: Quit the game?
     m_Metadata:
       m_Items: []
   - m_Id: 110000000009
-    m_Localized: "Progress from this expedition will be lost."
+    m_Localized: 'Loot from this expedition will be lost: the game saves at the campfire.'
     m_Metadata:
       m_Items: []
   - m_Id: 110000000010
-    m_Localized: "Confirm"
+    m_Localized: Confirm
     m_Metadata:
       m_Items: []
   - m_Id: 110000000011
-    m_Localized: "Back"
+    m_Localized: Back
     m_Metadata:
       m_Items: []
   - m_Id: 110000000012
-    m_Localized: "Settings"
+    m_Localized: Settings
     m_Metadata:
       m_Items: []
   - m_Id: 110000000013
-    m_Localized: "Audio"
+    m_Localized: Audio
     m_Metadata:
       m_Items: []
   - m_Id: 110000000014
-    m_Localized: "Master volume"
+    m_Localized: Master volume
     m_Metadata:
       m_Items: []
   - m_Id: 110000000015
-    m_Localized: "Music"
+    m_Localized: Music
     m_Metadata:
       m_Items: []
   - m_Id: 110000000016
-    m_Localized: "Sound effects"
+    m_Localized: Sound effects
     m_Metadata:
       m_Items: []
   - m_Id: 110000000017
-    m_Localized: "Display"
+    m_Localized: Display
     m_Metadata:
       m_Items: []
   - m_Id: 110000000018
-    m_Localized: "Display mode"
+    m_Localized: Display mode
     m_Metadata:
       m_Items: []
   - m_Id: 110000000019
-    m_Localized: "Windowed"
+    m_Localized: Windowed
     m_Metadata:
       m_Items: []
   - m_Id: 110000000020
-    m_Localized: "Borderless"
+    m_Localized: Borderless
     m_Metadata:
       m_Items: []
   - m_Id: 110000000021
-    m_Localized: "Exclusive fullscreen"
+    m_Localized: Exclusive fullscreen
     m_Metadata:
       m_Items: []
   - m_Id: 110000000022
-    m_Localized: "Resolution"
+    m_Localized: Resolution
     m_Metadata:
       m_Items: []
   - m_Id: 110000000023
-    m_Localized: "Vertical sync"
+    m_Localized: Vertical sync
     m_Metadata:
       m_Items: []
   - m_Id: 110000000024
-    m_Localized: "Gameplay"
+    m_Localized: Gameplay
     m_Metadata:
       m_Items: []
   - m_Id: 110000000025
-    m_Localized: "Language"
+    m_Localized: Language
     m_Metadata:
       m_Items: []
   - m_Id: 110000000026
-    m_Localized: "Camera shake"
+    m_Localized: Camera shake
     m_Metadata:
       m_Items: []
   - m_Id: 110000000027
-    m_Localized: "Controls"
+    m_Localized: Controls
     m_Metadata:
       m_Items: []
   - m_Id: 110000000028
-    m_Localized: "A / D — move · Space — jump\nLMB / J — attack · W / S — aim · RMB — block\nShift / K — dash · Q — sweep · E — weapon skill\n1 — blood grasp (hold to empower)\nCtrl — heal · B — summon the Bellringer\nI — inventory · Esc — back / pause"
+    m_Localized: "A / D \u2014 move \xB7 Space \u2014 jump\nLMB / J \u2014 attack \xB7 W / S \u2014 aim \xB7 RMB \u2014 block\nShift / K \u2014 dash \xB7 Q \u2014 sweep \xB7 E \u2014 weapon skill\n1 \u2014 blood grasp (hold to empower)\nCtrl \u2014 heal \xB7 B \u2014 summon the Bellringer\nI \u2014 inventory \xB7 Esc \u2014 back / pause"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000029
-    m_Localized: "Development"
+    m_Localized: Development
     m_Metadata:
       m_Items: []
   - m_Id: 110000000030
-    m_Localized: "All presets"
+    m_Localized: All presets
     m_Metadata:
       m_Items: []
   - m_Id: 110000000031
-    m_Localized: "F5 — quick save · F9 — quick load · F3 — debug panel · R — clean start"
+    m_Localized: "F5 \u2014 quick save \xB7 F9 \u2014 quick load \xB7 F3 \u2014 debug panel \xB7 R \u2014 clean start"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000032
-    m_Localized: "Preset name"
+    m_Localized: Preset name
     m_Metadata:
       m_Items: []
   - m_Id: 110000000033
-    m_Localized: "Save current state as preset"
+    m_Localized: Save current state as preset
     m_Metadata:
       m_Items: []
   - m_Id: 110000000034
-    m_Localized: "Preset saved."
+    m_Localized: Preset saved.
     m_Metadata:
       m_Items: []
   - m_Id: 110000000035
-    m_Localized: "Quicksave created."
+    m_Localized: Quicksave created.
     m_Metadata:
       m_Items: []
   - m_Id: 110000000036
-    m_Localized: "The quicksave is missing or damaged."
+    m_Localized: The quicksave is missing or damaged.
     m_Metadata:
       m_Items: []
   - m_Id: 110000000037
-    m_Localized: "Could not write the preset."
+    m_Localized: Could not write the preset.
     m_Metadata:
       m_Items: []
   - m_Id: 110000000038
-    m_Localized: "Preset is missing or damaged."
+    m_Localized: Preset is missing or damaged.
     m_Metadata:
       m_Items: []
   - m_Id: 110000000039
-    m_Localized: "Reset Bellringer progress"
+    m_Localized: Reset Bellringer progress
     m_Metadata:
       m_Items: []
   - m_Id: 110000000040
-    m_Localized: "Fill Bellringer progress"
+    m_Localized: Fill Bellringer progress
     m_Metadata:
       m_Items: []
   - m_Id: 110000000041
-    m_Localized: "Mark the Bellringer defeated"
+    m_Localized: Mark the Bellringer defeated
     m_Metadata:
       m_Items: []
   - m_Id: 110000000042
-    m_Localized: "Clean start in the hub"
+    m_Localized: Clean start in the hub
     m_Metadata:
       m_Items: []
   - m_Id: 110000000043
-    m_Localized: "Village · Temper I scythe"
+    m_Localized: "Village \xB7 Temper I scythe"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000044
-    m_Localized: "Before the Bellringer · 1,000 blood"
+    m_Localized: "Before the Bellringer \xB7 1,000 blood"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000045
-    m_Localized: "Bellringer fight"
+    m_Localized: Bellringer fight
     m_Metadata:
       m_Items: []
   - m_Id: 110000000046
-    m_Localized: "After the Bellringer · reward collected"
+    m_Localized: "After the Bellringer \xB7 reward collected"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000047
-    m_Localized: "Second zone · in development"
+    m_Localized: "Second zone \xB7 in development"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000048
-    m_Localized: "Max out available weapons"
+    m_Localized: Max out available weapons
     m_Metadata:
       m_Items: []
   - m_Id: 110000000050
-    m_Localized: "Progress in the current game will be lost."
+    m_Localized: Your progress is saved at the campfire.
     m_Metadata:
       m_Items: []
   - m_Id: 110000000060
-    m_Localized: "Curses"
+    m_Localized: Curses
     m_Metadata:
       m_Items: []
   - m_Id: 110000000061
-    m_Localized: "First curse locked"
+    m_Localized: First curse locked
     m_Metadata:
       m_Items: []
   - m_Id: 110000000062
-    m_Localized: "Defeat the boss at the belfry to unlock your first curse"
+    m_Localized: Defeat the boss at the belfry to unlock your first curse
     m_Metadata:
       m_Items: []
   - m_Id: 110000000063
-    m_Localized: "‹  Curses"
+    m_Localized: "\u2039  Curses"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000064
-    m_Localized: "Upgrade tree"
+    m_Localized: Upgrade tree
     m_Metadata:
       m_Items: []
   - m_Id: 110000000065
-    m_Localized: "Select a node to upgrade with blood"
+    m_Localized: Select a node to upgrade with blood
     m_Metadata:
       m_Items: []
   - m_Id: 110000000066
-    m_Localized: "Blood Curse — Second Pulse"
+    m_Localized: "Blood Curse \u2014 Second Pulse"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000067
-    m_Localized: "Memory — The Belfry\nThe bell fell silent. Your hand still remembers the weight of the rope.\n\nFinish a combo for a fan or tap 1 for a circle. Hold 1 to widen it for one healing charge."
+    m_Localized: "Memory \u2014 The Belfry\nThe bell fell silent. Your hand still remembers the weight of the rope.\n\nFinish a combo for a fan or tap 1 for a circle. Hold 1 to widen it for one healing charge."
     m_Metadata:
       m_Items: []
   - m_Id: 110000000068
-    m_Localized: "Free"
+    m_Localized: Free
     m_Metadata:
       m_Items: []
   - m_Id: 110000000069
-    m_Localized: "Unlocked"
+    m_Localized: Unlocked
     m_Metadata:
       m_Items: []
   - m_Id: 110000000070
-    m_Localized: "Requires earlier nodes"
+    m_Localized: Requires earlier nodes
     m_Metadata:
       m_Items: []
   - m_Id: 110000000071
-    m_Localized: "Insufficient blood"
+    m_Localized: Insufficient blood
     m_Metadata:
       m_Items: []
   - m_Id: 110000000072
-    m_Localized: "Buy with blood"
+    m_Localized: Buy with blood
     m_Metadata:
       m_Items: []
   - m_Id: 110000000073
-    m_Localized: "Blood"
+    m_Localized: Blood
     m_Metadata:
       m_Items: []
   - m_Id: 110000000074
-    m_Localized: "Victory · +2,000 silver · Second Pulse unlocked"
+    m_Localized: "Victory \xB7 +2,000 silver \xB7 Second Pulse unlocked"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000075
-    m_Localized: "Bellringer defeated · B — fight again"
+    m_Localized: "Bellringer defeated \xB7 B \u2014 fight again"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000076
-    m_Localized: "Artery Fan"
+    m_Localized: Artery Fan
     m_Metadata:
       m_Items: []
   - m_Id: 110000000077
-    m_Localized: "Finish a combo to latch onto enemies ahead. The pulse hits after 0.4 s."
+    m_Localized: Finish a combo to latch onto enemies ahead. The pulse hits after 0.4 s.
     m_Metadata:
       m_Items: []
   - m_Id: 110000000078
-    m_Localized: "Artery Circle"
+    m_Localized: Artery Circle
     m_Metadata:
       m_Items: []
   - m_Id: 110000000079
-    m_Localized: "Tap 1 to latch onto nearby enemies. Hold 1 to widen the circle for one healing charge."
+    m_Localized: Tap 1 to latch onto nearby enemies. Hold 1 to widen the circle for one healing charge.
     m_Metadata:
       m_Items: []
   - m_Id: 110000000080
-    m_Localized: "Branching · Fan"
+    m_Localized: "Branching \xB7 Fan"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000081
-    m_Localized: "Extends the fan and widens its angle."
+    m_Localized: Extends the fan and widens its angle.
     m_Metadata:
       m_Items: []
   - m_Id: 110000000082
-    m_Localized: "Branching · Circle"
+    m_Localized: "Branching \xB7 Circle"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000083
-    m_Localized: "Increases the radius of both the normal and charged circle."
+    m_Localized: Increases the radius of both the normal and charged circle.
     m_Metadata:
       m_Items: []
   - m_Id: 110000000084
-    m_Localized: "Transfusion"
+    m_Localized: Transfusion
     m_Metadata:
       m_Items: []
   - m_Id: 110000000085
-    m_Localized: "Each kill by the first pulse frees an artery to strike a new target near the body."
+    m_Localized: Each kill by the first pulse frees an artery to strike a new target near the body.
     m_Metadata:
       m_Items: []
   - m_Id: 110000000086
-    m_Localized: "Foreign Vessel"
+    m_Localized: Foreign Vessel
     m_Metadata:
       m_Items: []
   - m_Id: 110000000087
-    m_Localized: "Three kills in one pulse form a heart among the bodies. It strikes nearby enemies once."
+    m_Localized: Three kills in one pulse form a heart among the bodies. It strikes nearby enemies once.
     m_Metadata:
       m_Items: []
   - m_Id: 110000000088
-    m_Localized: "Memory — The Belfry"
+    m_Localized: "Memory \u2014 The Belfry"
     m_Metadata:
       m_Items: []
   - m_Id: 110000000089
-    m_Localized: "The tolling had stopped, but the hand still remembered the weight of the rope."
+    m_Localized: The tolling had stopped, but the hand still remembered the weight of the rope.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15443762309226496
+    m_Localized: Continue
     m_Metadata:
       m_Items: []
   references:

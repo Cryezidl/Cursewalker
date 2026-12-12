@@ -62,3 +62,23 @@ core = np.array([70, 20, 24], np.float32); hi = np.array([250, 236, 228], np.flo
 rgb = core * (1 - edge[..., None] ** 2) + hi * (edge[..., None] ** 2)
 save(rgb, stroke, "InkSlashCue")
 print("ok")
+
+# --- guidance arrow (points right): brush shaft + two tapered strokes for the head, dry ends
+W, H = 256, 160
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+def seg_stroke(p0, p1, w0, w1):
+    px, py = xx - p0[0], yy - p0[1]; dx, dy = p1[0] - p0[0], p1[1] - p0[1]; L2 = dx * dx + dy * dy
+    u = np.clip((px * dx + py * dy) / L2, 0, 1); d = np.hypot(px - u * dx, py - u * dy)
+    w = w0 + (w1 - w0) * u
+    return np.clip((w - d) / 2.0, 0, 1), u
+a = np.zeros((H, W), np.float32)
+sh, u1 = seg_stroke((18, 84), (200, 78), 7, 12)
+h1, u2 = seg_stroke((228, 78), (150, 26), 15, 4)
+h2, u3 = seg_stroke((228, 80), (156, 136), 15, 4)
+a = np.maximum.reduce([sh, h1, h2])
+br = fnoise((H, W), (0.6, 6))
+a *= np.clip(1.25 + 0.6 * br, 0, 1)
+a = np.clip(a, 0, 1)
+v = np.full((H, W), 245.0)
+save(np.dstack([v, v, v]), a, "InkArrow")
+print("arrow ok")

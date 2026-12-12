@@ -21,6 +21,8 @@ namespace TCT.Gameplay
 
         private Vector3 lastPos;
         private float distance, speed, timeOffset;
+        private int lastFrame = -1;
+        [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.35f;
 
         public void Configure(SpriteRenderer target, Sprite[] rest, Sprite[] walkFrames, Sprite[] idleFrames,
             float stride, float flap)
@@ -47,14 +49,21 @@ namespace TCT.Gameplay
             float t = Time.time + timeOffset;
             if (flapFps > 0f && walk.Length > 0)
             {
-                art.sprite = walk[(int)(t * flapFps) % walk.Length];
+                int f = (int)(t * flapFps) % walk.Length;
+                if (f == 0 && lastFrame != 0) Sfx.Play("Flap", p, 0.35f);
+                lastFrame = f;
+                art.sprite = walk[f];
                 return;
             }
             if (speed > moveThreshold && walk.Length > 0)
             {
                 distance += dx;
                 float phase = distance / Mathf.Max(0.05f, strideLength);
-                art.sprite = walk[(int)(phase * walk.Length) % walk.Length];
+                int f = (int)(phase * walk.Length) % walk.Length;
+                // a footfall on each half of the cycle
+                if (f != lastFrame && (f == 0 || f == walk.Length / 2)) Sfx.Play("EnemyStep", p, footstepVolume);
+                lastFrame = f;
+                art.sprite = walk[f];
             }
             else if (idle.Length > 0)
             {
