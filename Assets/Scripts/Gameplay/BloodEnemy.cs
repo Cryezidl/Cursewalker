@@ -557,6 +557,7 @@ namespace TCT.Gameplay
                     float angle = 2f * Mathf.PI * i / blastRing.positionCount;
                     blastRing.SetPosition(i, new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * blastRadius);
                 }
+                InkDangerRing.Attach(blastRing, blastRadius);
             }
             blastRing.transform.position = hurtbox.transform.TransformPoint(hurtbox.offset);
             SetBlastRing(0.05f, 0.28f);

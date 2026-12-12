@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 3889003503195689005}
   - component: {fileID: 6525089805450989280}
   - component: {fileID: 4378690146748956464}
+  - component: {fileID: 8327066532687487409}
   m_Layer: 11
   m_Name: SmolderingVillager
   m_TagString: Untagged
@@ -208,6 +209,37 @@ MonoBehaviour:
   blastEnemyDamage: 60
   blastHeroDamage: 20
   blastKnockback: 1.6
+--- !u!114 &8327066532687487409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1379055323583677662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 434378e4e746a6d4ca34312c86b761b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.EnemyInkAnimator
+  art: {fileID: 7574392706643094650}
+  restPoses:
+  - {fileID: 21300000, guid: 69794defaad224642a0443f494596bc3, type: 3}
+  walk:
+  - {fileID: 21300000, guid: 5cb1e93df0a375b41a7c13fcc2832403, type: 3}
+  - {fileID: 21300000, guid: 7556534f6a7140c4bacba184be4ba0c8, type: 3}
+  - {fileID: 21300000, guid: 3c331016ffe86b2429483a0fdef90895, type: 3}
+  - {fileID: 21300000, guid: d4267850169862f4d8065ac8e9f82bb6, type: 3}
+  - {fileID: 21300000, guid: 427577df51abbc446a3746761514e1a6, type: 3}
+  - {fileID: 21300000, guid: 1bb1182542afc624abc66e3ae4a3e2f2, type: 3}
+  idle:
+  - {fileID: 21300000, guid: 490379b90f26df84fa1baf04adb2ea77, type: 3}
+  - {fileID: 21300000, guid: 251d81157ba70174d93bf1357790f88f, type: 3}
+  - {fileID: 21300000, guid: dee563ff10a72ce449b93c7a0c6ee20c, type: 3}
+  - {fileID: 21300000, guid: f56be28c5e969f147bfc2a5cb1be99ee, type: 3}
+  strideLength: 0.95
+  idleFps: 5
+  flapFps: 0
+  moveThreshold: 0.25
 --- !u!1 &1825677816153054639
 GameObject:
   m_ObjectHideFlags: 0
@@ -381,7 +413,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 7
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: bb38ebf2b80d0634faeb22570c268c9f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 742f9920bee5ed246b73de821f40a2b3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

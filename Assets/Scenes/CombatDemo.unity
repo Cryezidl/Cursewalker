@@ -3362,6 +3362,8 @@ MonoBehaviour:
   ember: {fileID: 21300000, guid: de0e8a4583bf95f44b00f8fa7883bda9, type: 3}
   glow: {fileID: 21300000, guid: 1a985cc3d2126e143a4c4871c8722b31, type: 3}
   material: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  dangerRing: {fileID: 21300000, guid: bc7f6cf82c5c4d94db9016f5eeaf8531, type: 3}
+  dangerWash: {fileID: 21300000, guid: ab85738339f961a4d89a9c48499595bc, type: 3}
   groundY: 0.5
   maxStains: 40
 --- !u!4 &475757415
@@ -18999,7 +19001,7 @@ Transform:
   m_GameObject: {fileID: 8425607332449148014}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -57.093555, y: 2.892494, z: 0}
+  m_LocalPosition: {x: -52.830894, y: 2.8643801, z: 0}
   m_LocalScale: {x: 0.5078125, y: 0.5078125, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19074,7 +19076,7 @@ Transform:
   m_GameObject: {fileID: 7023546652205749483}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -49.993164, y: 0.9424939, z: 0}
+  m_LocalPosition: {x: -49.288918, y: 0.9143799, z: 0}
   m_LocalScale: {x: 0.44270834, y: 0.44270834, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19182,7 +19184,7 @@ SpriteRenderer:
   m_SortingOrder: 30
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: f4b1b66fce8bd7a46a82938a32fd3f0e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.12173743}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.11367305}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
@@ -28615,7 +28617,7 @@ SpriteRenderer:
   m_SortingOrder: -38
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 197d97a544199854288c4281d8b55e08, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.4259536}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.44614574}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
@@ -28784,7 +28786,7 @@ Transform:
   m_GameObject: {fileID: 8010360763755109730}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -47.02824, y: 2.2924938, z: 0}
+  m_LocalPosition: {x: -51.58948, y: 2.26438, z: 0}
   m_LocalScale: {x: 0.66406256, y: 0.66406256, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -29196,7 +29198,7 @@ SpriteRenderer:
   m_SortingOrder: -70
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 751eb9a24ca712949971ec67b849aecf, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.4016629}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.38339132}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2

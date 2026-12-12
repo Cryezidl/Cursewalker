@@ -173,7 +173,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 7
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: bb38ebf2b80d0634faeb22570c268c9f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 742f9920bee5ed246b73de821f40a2b3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -195,6 +195,7 @@ GameObject:
   - component: {fileID: 6676306585874223492}
   - component: {fileID: 1601743344430337464}
   - component: {fileID: 4527739633638279962}
+  - component: {fileID: 3319267525925113878}
   m_Layer: 11
   m_Name: Calyptra
   m_TagString: Untagged
@@ -300,6 +301,32 @@ MonoBehaviour:
   blastEnemyDamage: 60
   blastHeroDamage: 20
   blastKnockback: 1.6
+--- !u!114 &3319267525925113878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7587487433579926983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 434378e4e746a6d4ca34312c86b761b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.EnemyInkAnimator
+  art: {fileID: 1442432984906999728}
+  restPoses:
+  - {fileID: 21300000, guid: e8cc8235026f524469112621834e1e06, type: 3}
+  - {fileID: 21300000, guid: 6ec6046d468a07243bfc5a829ee9d770, type: 3}
+  walk:
+  - {fileID: 21300000, guid: 5e289e374066fd14c94e1f488c861942, type: 3}
+  - {fileID: 21300000, guid: f5bebb01d2bdbd847b12029ae4483dea, type: 3}
+  - {fileID: 21300000, guid: 2bc7ff46c0aa5974885aab62cdff9659, type: 3}
+  - {fileID: 21300000, guid: c45d684db0d17c040a3d5dba4c610a44, type: 3}
+  idle: []
+  strideLength: 1
+  idleFps: 5
+  flapFps: 11
+  moveThreshold: 0.25
 --- !u!1 &8126708559808544205
 GameObject:
   m_ObjectHideFlags: 0

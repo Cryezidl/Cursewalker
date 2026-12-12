@@ -14,6 +14,7 @@ namespace TCT.Gameplay
         [SerializeField] private Sprite[] drops;
         [SerializeField] private Sprite stain, column, ember, glow;
         [SerializeField] private Material material;
+        [SerializeField] private Sprite dangerRing, dangerWash;
         [SerializeField] private float groundY = 0.5f;
         [SerializeField] private int maxStains = 40;
 
@@ -42,6 +43,10 @@ namespace TCT.Gameplay
         private void OnDestroy() { if (instance == this) instance = null; }
 
         // ------------------------------------------------------------------ hooks
+
+        internal static Sprite DangerRingSprite => instance ? instance.dangerRing : null;
+        internal static Sprite DangerWashSprite => instance ? instance.dangerWash : null;
+        internal static Material SpriteMaterial => instance ? instance.material : null;
 
         internal static void EnemyHit(Vector2 position, Vector2 direction, bool kill)
         {

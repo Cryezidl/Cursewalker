@@ -88,6 +88,19 @@ def eye(c, x, y, r, col="#e9ddd6", pupil="#8a1b22"):
     c.put(c.mask(pts), flat(c, pupil), 0.6)
 
 
+def two_bone(root, foot, l1, l2, bend):
+    """Middle joint of a 2-bone limb; bend=+1 puts it ahead (+x), -1 behind."""
+    dx, dy = foot[0] - root[0], foot[1] - root[1]
+    d = max(1e-3, min(math.hypot(dx, dy), l1 + l2 - 0.5))
+    a = math.atan2(dy, dx)
+    cosk = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)
+    k = math.acos(max(-1.0, min(1.0, cosk)))
+    cand = [(root[0] + math.cos(a + k) * l1, root[1] + math.sin(a + k) * l1),
+            (root[0] + math.cos(a - k) * l1, root[1] + math.sin(a - k) * l1)]
+    cand.sort(key=lambda p: p[0])
+    return cand[1] if bend > 0 else cand[0]
+
+
 def save(c, name, pivot):
     path = os.path.join(OUT, name + ".png")
     c.save(path, crop=False)
@@ -98,7 +111,7 @@ def save(c, name, pivot):
 def quadruped(c, P, pose, key):
     """Fox / rat rig. P holds proportions and colours; pose picks joint positions."""
     G = P["G"]
-    q = P["poses"][pose]
+    q = pose if isinstance(pose, dict) else P["poses"][pose]
     hip, sho = q["hip"], q["sho"]
     ax = (sho[0] - hip[0], sho[1] - hip[1])
     L = math.hypot(*ax)
@@ -186,7 +199,7 @@ def legs(hip, sho, G, back, front, lift=0):
 
 FOX = {
     "G": 312, "leg_w": 15, "tail_w": 16, "back": 34, "belly": 30, "chest": 14, "arch": 10, "ribs": 5, "tufts": 14, "tuft_len": 22,
-    "head": 62, "ear": 0.55, "skin": "#5d5156", "leg_far": "#3a3034", "leg_near": "#4a3f43", "tail_col": "#4a3f43",
+    "head": 62, "ear": 0.55, "stride": 28, "lift": 20, "bob": 5, "skin": "#5d5156", "leg_far": "#3a3034", "leg_near": "#4a3f43", "tail_col": "#4a3f43",
     "head_col": "#5d5156", "eyes": [(0.6, -0.2, 5), (0.85, -0.18, 3.5), (1.05, -0.17, 2.5)],
     "poses": {
         0: {"hip": (190, 160), "sho": (370, 165), "head": (420, 160), "head_ang": 0.25, "jaw": 0.15,
@@ -210,7 +223,7 @@ FOX = {
 
 RAT = {
     "G": 166, "leg_w": 9, "tail_w": 7, "back": 34, "belly": 20, "chest": 4, "arch": 18, "ribs": 3, "tufts": 12, "tuft_len": 12,
-    "head": 30, "ear": 0.6, "skin": "#6e6266", "leg_far": "#3f3539", "leg_near": "#544a4e", "tail_col": "#9a7f80",
+    "head": 30, "ear": 0.6, "stride": 13, "lift": 10, "bob": 3, "skin": "#6e6266", "leg_far": "#3f3539", "leg_near": "#544a4e", "tail_col": "#9a7f80",
     "head_col": "#6e6266", "incisor": True, "eyes": [(0.55, -0.22, 4)],
     "poses": {
         0: {"hip": (110, 112), "sho": (190, 118), "head": (210, 120), "head_ang": 0.3, "jaw": 0.1,
@@ -233,6 +246,47 @@ RAT = {
 }
 
 
+def quad_anim(P, mode, i):
+    """Walk (6 frames, trot) or idle (4 frames, breathing) built from pose 0 with leg IK."""
+    b = P["poses"][0]
+    n = 6 if mode == "walk" else 4
+    ph = i / n
+    tw = 2 * math.pi
+    stride, lift = P["stride"], P["lift"]
+    bob = (-abs(math.sin(tw * ph)) * P["bob"]) if mode == "walk" else math.sin(tw * ph) * P["bob"] * 0.5
+    q = {"hip": (b["hip"][0], b["hip"][1] + bob), "sho": (b["sho"][0], b["sho"][1] + bob * (0.6 if mode == "walk" else 1.2))}
+    def leg(rest, off):
+        root = (rest[0][0], rest[0][1] + bob)
+        paw = rest[-1]
+        l1 = math.hypot(rest[1][0] - rest[0][0], rest[1][1] - rest[0][1])
+        l2 = sum(math.hypot(rest[k + 1][0] - rest[k][0], rest[k + 1][1] - rest[k][1]) for k in range(1, len(rest) - 1))
+        if mode == "walk":
+            th = tw * (ph + off)
+            foot = (paw[0] - stride * math.cos(th), paw[1] - lift * max(0.0, math.sin(th)))
+        else:
+            foot = paw
+        return [root, two_bone(root, foot, l1, l2, -1), foot]
+    q["legs_far"] = [leg(b["legs_far"][0], 0.0), leg(b["legs_far"][1], 0.5)]
+    q["legs_near"] = [leg(b["legs_near"][0], 0.5), leg(b["legs_near"][1], 0.0)]
+    sway = math.sin(tw * ph) * (0.18 if mode == "walk" else 0.1)
+    t0 = b["tail"][0]
+    q["tail"] = [rot((x, y + bob), (t0[0], t0[1] + bob), sway * (k / 3)) for k, (x, y) in enumerate(b["tail"])]
+    hb = math.sin(tw * ph * (2 if mode == "walk" else 1)) * (3 if mode == "walk" else 2)
+    q["head"] = (b["head"][0], b["head"][1] + bob * 0.7 + hb)
+    q["head_ang"] = b["head_ang"] + math.sin(tw * ph) * 0.05
+    q["jaw"] = b["jaw"] + (0.08 * (1 + math.sin(tw * ph)) if mode == "idle" else 0.05)
+    return q
+
+
+def paint_quad_anim(name, P, W, H, seed):
+    for mode, n in (("walk", 6), ("idle", 4)):
+        for i in range(n):
+            c = Canvas(W, H, seed=seed + 50 + i)
+            c.brush_opts = {"fill_angle": -10.0}
+            quadruped(c, P, quad_anim(P, mode, i), seed * 10 + 7)
+            save(c, f"{name}_{mode}_{i}", [0.5, (H - P["G"]) / H])
+
+
 def paint_quad(name, P, W, H, seed):
     for pose in range(4):
         c = Canvas(W, H, seed=seed + pose)
@@ -243,24 +297,32 @@ def paint_quad(name, P, W, H, seed):
 
 
 # --------------------------------------------------------------------------- humanoids
-def humanoid(c, pose, key, kind):
+def humanoid(c, pose, key, kind, anim=None):
     """Hunched cursed villager. kind = 'claw' (giant bone claw arm) or 'ember' (charred, burning)."""
     G = c.H - 6
     bx = c.bx
-    lean = [0.0, 0.18, 0.28, -0.05][pose]
-    hipY = G - 150
+    A = anim or {}
+    lean = [0.0, 0.18, 0.28, -0.05][pose] + A.get("lean", 0.0)
+    hipY = G - 150 + A.get("bob", 0.0)
     hip = (bx, hipY)
     neck = (bx + 70 * math.sin(lean) + 18, hipY - 150 * math.cos(lean) + 10)
     skin = "#5a4e52" if kind == "claw" else "#2a2124"
     rag = "#3a3034" if kind == "claw" else "#241c1f"
     # legs (far, near)
     stance = [(-18, 26), (-34, 40), (-40, 52), (-24, 30)][pose]
-    tube(c, [(bx + 6, hipY), (bx + stance[1] - 4, G - 70), (bx + stance[1], G)], 26, 14, tex(c, "#2e262a", key + 1, math.pi / 2, 0.5), 2.6)
-    tube(c, [(bx - 6, hipY), (bx + stance[0] - 6, G - 74), (bx + stance[0], G)], 30, 16, tex(c, "#3a3034", key + 2, math.pi / 2, 0.5), 2.8)
+    if "feet" in A:
+        (ff, fn) = A["feet"]
+        r1, r2 = (bx + 6, hipY), (bx - 6, hipY)
+        tube(c, [r1, two_bone(r1, ff, 76, 78, 1), ff], 26, 14, tex(c, "#2e262a", key + 1, math.pi / 2, 0.5), 2.6)
+        tube(c, [r2, two_bone(r2, fn, 76, 78, 1), fn], 30, 16, tex(c, "#3a3034", key + 2, math.pi / 2, 0.5), 2.8)
+    else:
+        tube(c, [(bx + 6, hipY), (bx + stance[1] - 4, G - 70), (bx + stance[1], G)], 26, 14, tex(c, "#2e262a", key + 1, math.pi / 2, 0.5), 2.6)
+        tube(c, [(bx - 6, hipY), (bx + stance[0] - 6, G - 74), (bx + stance[0], G)], 30, 16, tex(c, "#3a3034", key + 2, math.pi / 2, 0.5), 2.8)
     # far arm
     far = {"claw": [[(0, 0), (-20, 70), (-10, 130)], [(0, 0), (30, 60), (70, 80)], [(0, 0), (20, 70), (40, 120)], [(0, 0), (-10, -60), (30, -110)]],
            "ember": [[(0, 0), (-14, 70), (-4, 135)], [(0, 0), (40, 50), (90, 50)], [(0, 0), (50, 30), (110, 20)], [(0, 0), (-20, -60), (-10, -120)]]}[kind][pose]
     sh_far = (neck[0] - 14, neck[1] + 22)
+    far = [rot(p, (0, 0), A.get("swing_far", 0.0)) for p in far]
     tube(c, [(sh_far[0] + x, sh_far[1] + y) for x, y in far], 20, 11, tex(c, skin, key + 3, 1.2, 0.5), 2.4)
     # torso: ragged robe
     w_top, w_bot = 70, 92
@@ -305,6 +367,7 @@ def humanoid(c, pose, key, kind):
     sh = (neck[0] + 16, neck[1] + 24)
     if kind == "claw":
         arm = [[(0, 0), (30, 80), (60, 140)], [(0, 0), (60, 30), (120, 30)], [(0, 0), (80, 0), (170, -10)], [(0, 0), (40, -70), (110, -120)]][pose]
+        arm = [rot(p, (0, 0), A.get("swing_near", 0.0)) for p in arm]
         pts = [(sh[0] + x, sh[1] + y) for x, y in arm]
         tube(c, pts, 30, 22, tex(c, FLESH, key + 8, 0.4, 0.3), 2.8)
         hand = pts[-1]
@@ -319,6 +382,7 @@ def humanoid(c, pose, key, kind):
         poly(c, knuck, flat(c, BONE_SH), 2.4, 0.8, 5)
     else:
         arm = [[(0, 0), (16, 72), (12, 140)], [(0, 0), (50, 50), (110, 46)], [(0, 0), (60, 30), (130, 30)], [(0, 0), (20, -60), (40, -125)]][pose]
+        arm = [rot(p, (0, 0), A.get("swing_near", 0.0)) for p in arm]
         pts = [(sh[0] + x, sh[1] + y) for x, y in arm]
         tube(c, pts, 22, 12, tex(c, "#2a2124", key + 8, 1.2, 0.6), 2.6)
         h = pts[-1]
@@ -326,6 +390,31 @@ def humanoid(c, pose, key, kind):
             b = math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0]) + (k - 1.5) * 0.3
             tube(c, [h, (h[0] + math.cos(b) * 26, h[1] + math.sin(b) * 26)], 6, 2, flat(c, "#2a2124"), 1.4, 0.3)
         c.beam((sh[0] + 4, sh[1] + 30), (pts[-1][0] - 10, pts[-1][1] - 6), 3, base="#e2742c", ink_w=0.6, jag=1.5, dark=0.0)
+
+
+def humanoid_anim(mode, i, bx, G):
+    tw = 2 * math.pi
+    if mode == "walk":
+        th = tw * i / 6
+        stride, lift = 30, 20
+        ff = (bx + 10 - stride * math.cos(th), G - lift * max(0.0, math.sin(th)))
+        fn = (bx + 4 - stride * math.cos(th + math.pi), G - lift * max(0.0, math.sin(th + math.pi)))
+        return {"feet": (ff, fn), "bob": abs(math.sin(th)) * -7 + 3, "lean": 0.06 + 0.03 * math.sin(2 * th),
+                "swing_far": 0.32 * math.cos(th), "swing_near": -0.22 * math.cos(th)}
+    th = tw * i / 4
+    return {"bob": math.sin(th) * 3, "lean": 0.02 * math.sin(th), "swing_far": 0.05 * math.sin(th + 1),
+            "swing_near": 0.07 * math.sin(th)}
+
+
+def paint_humanoid_anim(name, kind, W, H, bx, seed):
+    G = H - 6
+    for mode, n in (("walk", 6), ("idle", 4)):
+        for i in range(n):
+            c = Canvas(W, H, seed=seed + 50 + i)  # hem tatters flutter per frame
+            c.brush_opts = {"fill_angle": -75.0}
+            c.bx = bx
+            humanoid(c, 0, seed * 10 + 7, kind, humanoid_anim(mode, i, bx, G))
+            save(c, f"{name}_{mode}_{i}", [bx / W, 6 / H])
 
 
 def paint_humanoid(name, kind, W, H, bx, seed):
@@ -338,10 +427,12 @@ def paint_humanoid(name, kind, W, H, bx, seed):
 
 
 # --------------------------------------------------------------------------- Calyptra (flying)
-def calyptra(c, pose, key):
+def calyptra(c, pose, key, anim=None):
     cx, cy = c.W / 2, c.H / 2
     body_ang = [0.15, 0.1, 0.55, 0.35][pose]
-    wing = [-1.25, 0.55, -2.6, -0.2][pose]  # angle of the wing span (radians, 0 = horizontal back)
+    wing = [-1.25, 0.55, -2.6, -0.2][pose]
+    if anim:
+        wing, cy, body_ang = anim["wing"], cy + anim["bob"], body_ang + anim.get("tilt", 0.0)  # angle of the wing span (radians, 0 = horizontal back)
     # far wing (darker), then abdomen, thorax, near wing, head
     def wing_poly(root, ang, span, chord, shade):
         tip = (root[0] - math.cos(ang) * span, root[1] + math.sin(ang) * span)
@@ -408,6 +499,16 @@ def calyptra(c, pose, key):
         line(c, (hc[0] + 4, hc[1] - 22), (hc[0] + 30 + 18 * k, hc[1] - 60), 2.2)
 
 
+def paint_calyptra_anim(seed):
+    W, H = 560, 480
+    frames = [(-1.35, -8, -0.04), (-0.55, -2, 0.0), (0.5, 7, 0.04), (-0.4, 2, 0.02)]
+    for i, (w, b, t) in enumerate(frames):
+        c = Canvas(W, H, seed=seed + 60 + i)
+        c.brush_opts = {"fill_angle": -30.0}
+        calyptra(c, 0, seed * 10 + 7, {"wing": w, "bob": b, "tilt": t})
+        save(c, f"Calyptra_flap_{i}", [0.5, 0.5])
+
+
 def paint_calyptra(seed):
     W, H = 560, 480
     for pose in range(4):
@@ -417,6 +518,13 @@ def paint_calyptra(seed):
         save(c, f"Calyptra_{pose}", [0.5, 0.5])
 
 
+ALL_ANIM = {
+    "FoxAnim": lambda: paint_quad_anim("Fox", FOX, 520, 320, 600),
+    "AshRatAnim": lambda: paint_quad_anim("AshRat", RAT, 270, 172, 610),
+    "ClawAnim": lambda: paint_humanoid_anim("Claw", "claw", 560, 520, 210, 620),
+    "VillagerAnim": lambda: paint_humanoid_anim("Villager", "ember", 420, 520, 190, 630),
+    "CalyptraAnim": lambda: paint_calyptra_anim(640),
+}
 ALL = {
     "Fox": lambda: paint_quad("Fox", FOX, 520, 320, 600),
     "AshRat": lambda: paint_quad("AshRat", RAT, 270, 172, 610),
@@ -424,6 +532,7 @@ ALL = {
     "SmolderingVillager": lambda: paint_humanoid("Villager", "ember", 420, 520, 190, 630),
     "Calyptra": lambda: paint_calyptra(640),
 }
+ALL.update(ALL_ANIM)
 spec_path = os.path.join(OUT, "specs.json")
 if os.path.exists(spec_path):
     SPECS.update(json.load(open(spec_path)))

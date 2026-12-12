@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 3889003503195689005}
   - component: {fileID: 6525089805450989280}
   - component: {fileID: 4378690146748956464}
+  - component: {fileID: 6101762707494226749}
   m_Layer: 11
   m_Name: Claw
   m_TagString: Untagged
@@ -208,6 +209,37 @@ MonoBehaviour:
   blastEnemyDamage: 60
   blastHeroDamage: 20
   blastKnockback: 1.6
+--- !u!114 &6101762707494226749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1379055323583677662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 434378e4e746a6d4ca34312c86b761b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.EnemyInkAnimator
+  art: {fileID: 7574392706643094650}
+  restPoses:
+  - {fileID: 21300000, guid: 3bdae340782a51f4597fe9833723bfd6, type: 3}
+  walk:
+  - {fileID: 21300000, guid: 4c6fe1716ec17eb4fbbd492c52f47ed4, type: 3}
+  - {fileID: 21300000, guid: f11bdf04322db1a4db6664799a95421f, type: 3}
+  - {fileID: 21300000, guid: 0ee61338c42650c42bae27e87651fd17, type: 3}
+  - {fileID: 21300000, guid: 27cee639b452d004583828e9f8499445, type: 3}
+  - {fileID: 21300000, guid: 0339f8d4587cee34694743e6967b87db, type: 3}
+  - {fileID: 21300000, guid: 45c6bdfe07df1d841966aa5f0666e28f, type: 3}
+  idle:
+  - {fileID: 21300000, guid: 2ed986ed32e113e488f4d213c49e3030, type: 3}
+  - {fileID: 21300000, guid: ea5ef357ead5c974d89a5d4633958afa, type: 3}
+  - {fileID: 21300000, guid: 2a645e1cff5c3ab49a0236ee096e808b, type: 3}
+  - {fileID: 21300000, guid: 1a6218ec4b73e9b488b3f2aea4000f25, type: 3}
+  strideLength: 1.05
+  idleFps: 5
+  flapFps: 0
+  moveThreshold: 0.25
 --- !u!1 &1825677816153054639
 GameObject:
   m_ObjectHideFlags: 0
@@ -381,7 +413,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 7
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: bb38ebf2b80d0634faeb22570c268c9f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 742f9920bee5ed246b73de821f40a2b3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

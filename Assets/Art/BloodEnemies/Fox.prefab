@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 7
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: bb38ebf2b80d0634faeb22570c268c9f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 742f9920bee5ed246b73de821f40a2b3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 8274587757607437763}
   - component: {fileID: 8750363611231756289}
   - component: {fileID: 1556825532891195711}
+  - component: {fileID: 6303510124210031435}
   m_Layer: 11
   m_Name: Fox
   m_TagString: Untagged
@@ -208,6 +209,37 @@ MonoBehaviour:
   blastEnemyDamage: 60
   blastHeroDamage: 20
   blastKnockback: 1.6
+--- !u!114 &6303510124210031435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3858404477146658668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 434378e4e746a6d4ca34312c86b761b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.EnemyInkAnimator
+  art: {fileID: 2628282292376634502}
+  restPoses:
+  - {fileID: 21300000, guid: 72d8840daf65f5b4fa6694295c8c97cd, type: 3}
+  walk:
+  - {fileID: 21300000, guid: 20ca244e230525248af327784c6fd6a2, type: 3}
+  - {fileID: 21300000, guid: 5c2de85f2b228af45a9efe486ed5a112, type: 3}
+  - {fileID: 21300000, guid: 804689e67bab9fc47bfe0f1a03a79442, type: 3}
+  - {fileID: 21300000, guid: ba126815990449142a3e472569d93875, type: 3}
+  - {fileID: 21300000, guid: 90faab70fce7df046940c26ff68060c0, type: 3}
+  - {fileID: 21300000, guid: d0b1f8a39536b6c4586045e4e17285d6, type: 3}
+  idle:
+  - {fileID: 21300000, guid: 96bd37f3cd9a2aa4887d785aa46c1326, type: 3}
+  - {fileID: 21300000, guid: 0ee072ea0a677904db0afb5b56dc41de, type: 3}
+  - {fileID: 21300000, guid: a7a6e1391f0b57d488801beb9e245de1, type: 3}
+  - {fileID: 21300000, guid: 34aa7300a58d3be4b808618166b88882, type: 3}
+  strideLength: 1.5
+  idleFps: 5
+  flapFps: 0
+  moveThreshold: 0.25
 --- !u!1 &6259977913127044316
 GameObject:
   m_ObjectHideFlags: 0

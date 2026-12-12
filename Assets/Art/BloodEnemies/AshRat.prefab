@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 7
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: bb38ebf2b80d0634faeb22570c268c9f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 742f9920bee5ed246b73de821f40a2b3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 8274587757607437763}
   - component: {fileID: 8750363611231756289}
   - component: {fileID: 1556825532891195711}
+  - component: {fileID: 5305256195778842407}
   m_Layer: 11
   m_Name: AshRat
   m_TagString: Untagged
@@ -208,6 +209,37 @@ MonoBehaviour:
   blastEnemyDamage: 60
   blastHeroDamage: 20
   blastKnockback: 1.6
+--- !u!114 &5305256195778842407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3858404477146658668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 434378e4e746a6d4ca34312c86b761b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TCT.Gameplay::TCT.Gameplay.EnemyInkAnimator
+  art: {fileID: 2628282292376634502}
+  restPoses:
+  - {fileID: 21300000, guid: 9f3ea9f3af5d10746befbb8481920f08, type: 3}
+  walk:
+  - {fileID: 21300000, guid: 36e97c3f541fed44f9fefdab5da04a24, type: 3}
+  - {fileID: 21300000, guid: 477b89267c30fda40b5cc1f4971e958e, type: 3}
+  - {fileID: 21300000, guid: 4e1de3337f07a55499ba3307dcb496d9, type: 3}
+  - {fileID: 21300000, guid: 59dad803ee941a74aa8ef95fa7040de4, type: 3}
+  - {fileID: 21300000, guid: 0e1b82b4c91cdd64bad307e6e4bbd0ab, type: 3}
+  - {fileID: 21300000, guid: 50be80945cbfd7d438b46086bd84c7c5, type: 3}
+  idle:
+  - {fileID: 21300000, guid: 2c83664ea63184c47bcd1c019ad6aaaf, type: 3}
+  - {fileID: 21300000, guid: 024b97de9210fc8499bc02978ab96f48, type: 3}
+  - {fileID: 21300000, guid: d57c7977601030d44a986761d4b2c743, type: 3}
+  - {fileID: 21300000, guid: a528ff6f57978324991aa5d4e7f3b146, type: 3}
+  strideLength: 0.6
+  idleFps: 5
+  flapFps: 0
+  moveThreshold: 0.25
 --- !u!1 &6259977913127044316
 GameObject:
   m_ObjectHideFlags: 0
