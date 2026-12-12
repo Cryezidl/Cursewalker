@@ -38,7 +38,10 @@ namespace TCT.Gameplay
         private bool open, weaponPage;
         private float timeBeforePause;
         private int closedFrame = -1;
+        private MerchantStall merchant;
+        private MerchantShopWindow merchantWindow;
         internal bool BlocksGameplay => open || Time.frameCount == closedFrame;
+        internal bool MerchantOpen => open && merchant;
         private static Rect OpenButton => new(Screen.width - 188, 12, 176, 34);
 
         internal DemonDefinition FindDemon(string assetName) =>
@@ -62,6 +65,14 @@ namespace TCT.Gameplay
             }
 
             if (keys == null) return;
+            if (MerchantOpen)
+            {
+                if (keys.escapeKey.wasPressedThisFrame || keys.fKey.wasPressedThisFrame || keys.iKey.wasPressedThisFrame)
+                    Close();
+                else if (keys.tabKey.wasPressedThisFrame)
+                    merchantWindow.TogglePage();
+                return;
+            }
             if (keys.iKey.wasPressedThisFrame)
             {
                 if (open) Close();
@@ -86,6 +97,17 @@ namespace TCT.Gameplay
             selectedWeapon = expedition.Equipped;
             weaponPage = false;
             tab = Tab.Inventory;
+            merchant = null;
+        }
+
+        internal void OpenMerchant(MerchantStall stall)
+        {
+            if (!expedition.Equipped || open || !stall) return;
+            Open();
+            if (!open) return;
+            merchant = stall;
+            if (merchantWindow == null || merchantWindow.Owner != stall) merchantWindow = new MerchantShopWindow(stall);
+            merchantWindow.Opened(expedition);
         }
 
         private void Close()
@@ -94,6 +116,11 @@ namespace TCT.Gameplay
             open = false;
             closedFrame = Time.frameCount;
             Time.timeScale = timeBeforePause;
+            if (merchant)
+            {
+                merchant.OnShopClosed();
+                merchant = null;
+            }
         }
 
         private void OnDisable() => Close();
@@ -113,6 +140,12 @@ namespace TCT.Gameplay
                 margin = new RectOffset(),
                 richText = false
             };
+
+            if (merchant)
+            {
+                merchantWindow.Draw(expedition, Close);
+                return;
+            }
 
             GUI.depth = -50;
             Paint(new Rect(0, 0, Screen.width, Screen.height), new Color(0.012f, 0.009f, 0.025f, 0.88f));

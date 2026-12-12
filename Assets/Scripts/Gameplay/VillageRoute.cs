@@ -13,6 +13,7 @@ namespace TCT.Gameplay
 
         public bool IsStartingArea(float x) => x < hubStart.position.x;
         public bool IsHub(float x) => x >= hubStart.position.x && x < hubBoundary.position.x;
+        public float HubEnd => hubBoundary.position.x;
         public bool IsRoad(float x) => x >= hubBoundary.position.x && x < VillageEntrance;
         public float VillageEntrance => villageGate.position.x;
         public float VillageEnd => belfry.position.x;

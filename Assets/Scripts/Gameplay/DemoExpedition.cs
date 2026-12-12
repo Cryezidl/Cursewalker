@@ -149,7 +149,7 @@ namespace TCT.Gameplay
             else
                 foreach (var enemy in FindObjectsByType<BloodEnemy>(FindObjectsSortMode.None))
                     enemy.ResetEncounter();
-            Say("Оружейная в хабе доступна через меню [I].");
+            Say("В хабе ждёт торговец сталью.");
         }
 
         private void Update()
@@ -496,7 +496,7 @@ namespace TCT.Gameplay
             }
             DrawWeaponAbilityHud(width, height);
 
-            const string controls = "A/D · движение    Пробел · двойной прыжок    ЛКМ/J · комбо    ПКМ · блок    Q · круговой    E · оружие    1 · захват    Shift/K · рывок    I · инвентарь    Esc · пауза";
+            const string controls = "A/D · движение   Пробел · двойной прыжок   ЛКМ/J · комбо   ПКМ · блок   Q · круговой   E · оружие   1 · захват   Shift/K · рывок   F · торг   I · инвентарь   Esc · пауза";
             DrawHudBox(new Rect(14, height - 33, Mathf.Min(1090, width - 28), 25), new Color(0.026f, 0.027f, 0.06f, 0.88f));
             DrawHudLabel(new Rect(24, height - 33, Mathf.Min(1070, width - 48), 25), controls);
 
@@ -592,7 +592,7 @@ namespace TCT.Gameplay
             if (BelfryFightActive) return BelfryIntroActive ? "Звонарь поглощает монстров" : "Срази Кровавого Звонаря";
             float x = body.position.x;
             if (route.IsStartingArea(x)) return "Хаб →";
-            if (InHub) return "Оружейная в меню [I] · Мистическая палатка";
+            if (InHub) return "Торговец сталью · F — торговать";
             if (route.IsRoad(x)) return "← Хаб       Вражеская деревня →";
             if (route.IsVillage(x)) return "← Дорога к хабу       Арена босса →";
             if (route.IsBossArena(x))
