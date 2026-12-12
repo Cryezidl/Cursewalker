@@ -75,7 +75,7 @@ def flesh(c, cx, cy, rx, ry, key, veins=6, pustules=5):
         f = 1 + 0.18 * math.sin(t * 3 + key) + 0.1 * math.sin(t * 7 + key * 2) + r.normal() * 0.04
         pts.append((cx + math.cos(t) * rx * f, cy + math.sin(t) * ry * f))
     m = c.mask(c.jag(pts, 1.6, 8, 0.03))
-    yy, xx = c.yy / c.S, c.xx / c.S
+    yy, xx = c.yy / c.S - c.oy, c.xx / c.S
     d = np.clip(1 - np.hypot((xx - cx + rx * 0.25) / rx, (yy - cy + ry * 0.3) / ry), 0, 1)
     tex = hexc(FLESH)[None, None] * (1 - d[..., None]) * 0.85 + hexc(FLESH_LT)[None, None] * d[..., None]
     tex = tex + hexc(FLESH_DK)[None, None] * 0.15
@@ -304,19 +304,40 @@ def village_well():
 
 
 # --------------------------------------------------------------------------- road / orchard props
+def limb(c, x0, y0, x1, y1, w0, w1, key, base=WOOD_DK, bend=0.0):
+    """Tapered, slightly bent limb; w1 near 0 gives a sharp twig tip."""
+    L = math.hypot(x1 - x0, y1 - y0) + 1e-6
+    nx, ny = -(y1 - y0) / L, (x1 - x0) / L
+    left, right = [], []
+    for i in range(9):
+        t = i / 8
+        bx = x0 + (x1 - x0) * t + nx * bend * math.sin(t * math.pi)
+        by = y0 + (y1 - y0) * t + ny * bend * math.sin(t * math.pi)
+        hw = (w0 + (w1 - w0) * t) / 2
+        left.append((bx + nx * hw, by + ny * hw))
+        right.append((bx - nx * hw, by - ny * hw))
+    pts = c.jag(left + right[::-1], max(0.8, w0 * 0.05), 10, 0.03)
+    ink = max(1.6, min(4.5, w0 * 0.16))
+    c.put(c.mask(pts), c.wood_tex(base, math.atan2(y1 - y0, x1 - x0), dark=0.8, streak_density=0.8, key=key), ink)
+
+
 def branch(c, x0, y0, ang, L, w, depth, key, rng):
     x1, y1 = x0 + math.cos(ang) * L, y0 + math.sin(ang) * L
-    c.beam((x0, y0), (x1, y1), w, base=WOOD_DK, ink_w=max(2.0, w * 0.18), jag=max(1.0, w * 0.06), key=key, dark=0.8)
-    if depth == 0 or w < 7:
+    last = depth == 0 or w < 9
+    w1 = w * (0.12 if last else 0.66)
+    limb(c, x0, y0, x1, y1, w * 1.05, w1, key, bend=rng.normal() * L * 0.06)
+    if last:
         return
     for k in range(rng.integers(2, 4)):
-        branch(c, x1, y1, ang + rng.normal() * 0.6, L * rng.uniform(0.55, 0.75), w * 0.62, depth - 1, key * 3 + k, rng)
+        branch(c, x1, y1, ang + rng.normal() * 0.6, L * rng.uniform(0.55, 0.75), w * 0.64, depth - 1, key * 3 + k, rng)
 
 
 def dead_tree():
-    W, H, G = 1500, 1500, 1470
-    c = Canvas(W, H, seed=305)
-    c_off = 200
+    W, H, G = 1600, 1500, 1470
+    TOP = 350
+    c = Canvas(W, H + TOP, seed=305)
+    c.oy = TOP
+    c_off = 250
     c.brush_opts = {"fill_angle": -85.0}
     rng = np.random.default_rng(5)
     trunk = [(x + c_off, y) for x, y in [(440, G), (480, G - 300), (470, 700), (520, 520), (580, 520), (600, 800), (640, G - 280), (720, G)]]
@@ -337,13 +358,15 @@ def dead_tree():
     c.beam((210 + o, 1048), (340 + o, 1048), 10, base=WOOD, ink_w=2, jag=0.8)
     ground_bits(c, G, (580, 960, 1100), 40)
     c.save(os.path.join(OUT, "DeadTree.png"), crop=False)
-    register("DeadTree", c, G)
+    register("DeadTree", c, G + TOP)
 
 
 def orchard_tree(seed, name):
-    W, H, G = 1100, 900, 880
-    c = Canvas(W, H, seed=seed)
-    o = 150
+    W, H, G = 1200, 900, 880
+    TOP = 250
+    c = Canvas(W, H + TOP, seed=seed)
+    c.oy = TOP
+    o = 200
     c.brush_opts = {"fill_angle": -80.0}
     rng = np.random.default_rng(seed)
     trunk = [(x + o, y) for x, y in [(330, G), (370, G - 200), (350, 520), (410, 420), (450, 440), (440, 600), (460, G - 200), (500, G)]]
@@ -351,14 +374,14 @@ def orchard_tree(seed, name):
     for ang in (-2.4, -1.9, -1.3, -0.7):
         branch(c, 420 + o, 450, ang + rng.normal() * 0.15, rng.uniform(160, 220), 30, 3, int(ang * 100) + seed, rng)
     # a few shrivelled black fruit
-    for i in range(6):
+    for i in range(0):  # fruit removed: random spots did not sit on branches
         x, y = rng.uniform(250, 850), rng.uniform(220, 420)
         c.beam((x, y), (x + 2, y + 18), 3, base="#18121a", ink_w=1.2, jag=0.5)
         f = [(x + 10 * math.cos(t), y + 30 + 12 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 10, endpoint=False)]
         c.put(c.mask(c.jag(f, 1.0, 5)), flat(c, "#3a1218"), 2.0)
     ground_bits(c, G, (430, 710), 30)
     c.save(os.path.join(OUT, name + ".png"), crop=False)
-    register(name, c, G)
+    register(name, c, G + TOP)
 
 
 def fence():

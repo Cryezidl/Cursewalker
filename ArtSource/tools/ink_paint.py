@@ -117,6 +117,7 @@ class Canvas:
         self.yy, self.xx = yy, xx
         self._noise = {}
         self.ink_scale = 1.0
+        self.oy = 0.0  # vertical offset in canvas px applied to drawn shapes (extra headroom)
 
     # ---------- helpers ----------
     def noise(self, sigma, key=0):
@@ -149,7 +150,7 @@ class Canvas:
 
     def mask(self, pts):
         im = Image.new("L", (self.W * self.S, self.H * self.S), 0)
-        ImageDraw.Draw(im).polygon([(x * self.S, y * self.S) for x, y in pts], fill=255)
+        ImageDraw.Draw(im).polygon([(x * self.S, (y + self.oy) * self.S) for x, y in pts], fill=255)
         return np.asarray(im) > 127
 
     # ---------- painting ----------
@@ -238,7 +239,7 @@ class Canvas:
         im = Image.new("L", (self.W * self.S, self.H * self.S), 0)
         dr = ImageDraw.Draw(im)
         for p in polys:
-            dr.polygon([(px * self.S, py * self.S) for px, py in p], fill=255)
+            dr.polygon([(px * self.S, (py + self.oy) * self.S) for px, py in p], fill=255)
         self.ink(np.asarray(im) > 127)
 
     def grass(self, x, y, h, n=9, spread=1.0):
@@ -253,7 +254,7 @@ class Canvas:
             # Curved blade: quadratic through a bent midpoint.
             mx, my = bx + math.cos(ang) * L * 0.5 + self.rng.normal() * 4, y + math.sin(ang) * L * 0.5
             pts = [(bx - w, y), (mx - w * 0.5, my), (tx, ty), (mx + w * 0.5, my), (bx + w, y)]
-            dr.polygon([(px * self.S, py * self.S) for px, py in pts], fill=255)
+            dr.polygon([(px * self.S, (py + self.oy) * self.S) for px, py in pts], fill=255)
         self.ink(np.asarray(im) > 127)
 
     def rock(self, cx, by, w, h, base="#cbbcbc", shade="#8f7f85", key=0):
