@@ -8,7 +8,7 @@ namespace TCT.Gameplay
     [RequireComponent(typeof(ArenaFighter))]
     public sealed partial class DemoExpedition : MonoBehaviour
     {
-        private const float DefeatDelay = 0.9f;
+        private const float DefeatDelay = 2.6f;   // long enough to read the death card
         private const float DefeatLoss = 0.25f;
         private const int BelfryBloodRequired = 1000;
         private const int BelfrySilverReward = 2000;
@@ -290,6 +290,7 @@ namespace TCT.Gameplay
                 belfryQuietUntil = Time.time + BelfryQuietDuration;
                 return;
             }
+            BeginVictoryFinale(belfryBoss ? (Vector2)belfryBoss.transform.position : new Vector2(route.BellX, route.RoadSurface));
             belfryBlood = BelfryBloodRequired;
             BelfryBossDefeated = true;
             GrantBaseArteries();
@@ -505,6 +506,8 @@ namespace TCT.Gameplay
             DrawWeaponAbilityHud(width, height);
             DrawGoalPointer(width, height);
             DrawZoneCard(width, height);
+            DrawStoryCards(width, height);
+            DrawDeathCard(width, height);
 
             const string controls = "A/D · движение   Пробел · двойной прыжок   ЛКМ/J · комбо   ПКМ · блок   Q · круговой   E · оружие   1 · захват   Shift/K · рывок   F · торг   I · инвентарь   Esc · пауза";
             DrawHudPanel(new Rect(14, height - 33, Mathf.Min(1090, width - 28), 25), new Color(0.026f, 0.027f, 0.06f, 0.88f));

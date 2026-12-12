@@ -26,6 +26,9 @@ namespace TCT.Gameplay
         private void LateUpdate()
         {
             if (!body || !movement || !fighter) return;
+            UpdateFinale();
+            UpdateDeathCard();
+            UpdateDebugShortcut();
             if (!fighter.Defeated && movement.IsGrounded && body.position.y > route.RoadSurface - 1.5f &&
                 !route.IsHub(body.position.x))
             {
@@ -192,6 +195,7 @@ namespace TCT.Gameplay
                 return Goal("Колокол звонит. Иди к звоннице", route.BellX);
             }
 
+            if (BelfryMemoryPending) return Goal("Вернись к костру: проклятие хочет говорить", CampfireX);
             if (!InHub) return Goal("Звонарь повержен. Вернись к костру — торговец ждёт", hubEntry.position.x);
             return Goal("Усиль оружие у торговца (F) · дорога дальше пока закрыта", null);
         }

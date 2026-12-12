@@ -145,9 +145,18 @@ namespace TCT.Gameplay
 
         private void DrawZoneCard(float width, float height)
         {
-            if (!InkReady || string.IsNullOrEmpty(zoneTitle)) return;
-            float t = Time.unscaledTime - zoneStartedAt;
-            if (t < 0f || t > ZoneDuration) return;
+            if (string.IsNullOrEmpty(zoneTitle) || StoryCardActive) return;
+            DrawInkCard(width, height, zoneTitle, ZoneEpigraph(zoneTitle), null,
+                Time.unscaledTime - zoneStartedAt, ZoneDuration, height * 0.3f, 44);
+        }
+
+        /// A brush swash dragged across the screen with a staggered serif title, a red rule
+        /// and up to two italic lines underneath. Shared by zone titles, victory, chapter end and death.
+        private void DrawInkCard(float width, float height, string heading, string line1, string line2,
+            float t, float duration, float cy, int fontSize, bool onDark = false)
+        {
+            if (!InkReady || string.IsNullOrEmpty(heading)) return;
+            if (t < 0f || t > duration) return;
 
             zoneStyle ??= new GUIStyle(GUI.skin.label)
             {
@@ -155,25 +164,24 @@ namespace TCT.Gameplay
                 padding = new RectOffset(),
                 wordWrap = false
             };
-            float fadeOut = 1f - Mathf.Clamp01((t - (ZoneDuration - 0.5f)) / 0.5f);
+            float fadeOut = 1f - Mathf.Clamp01((t - (duration - 0.5f)) / 0.5f);
             var previous = GUI.color;
 
             // title letters, measured one by one so they can be spaced and staggered
-            string title = zoneTitle.ToUpperInvariant();
+            string title = heading.ToUpperInvariant();
             zoneStyle.font = inkHud.serifBold;
-            zoneStyle.fontSize = 44;
+            zoneStyle.fontSize = fontSize;
             float settle = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - 0.15f) / 0.7f));
-            float spacing = Mathf.Lerp(16f, 7f, settle);
+            float spacing = Mathf.Lerp(16f, 7f, settle) * fontSize / 44f;
             var widths = new float[title.Length];
             float textWidth = 0f;
             for (int i = 0; i < title.Length; i++)
             {
                 widths[i] = zoneStyle.CalcSize(new GUIContent(title[i].ToString())).x;
-                if (title[i] == ' ') widths[i] = 16f;
+                if (title[i] == ' ') widths[i] = 16f * fontSize / 44f;
                 textWidth += widths[i] + (i < title.Length - 1 ? spacing : 0f);
             }
 
-            float cy = height * 0.3f;
             float swashW = Mathf.Min(width - 40f, Mathf.Max(560f, textWidth + 260f));
             float swashH = swashW * 0.17f;
             var swash = new Rect((width - swashW) * 0.5f, cy - swashH * 0.5f, swashW, swashH);
@@ -188,6 +196,7 @@ namespace TCT.Gameplay
             }
 
             float x = (width - textWidth) * 0.5f;
+            float half = fontSize * 0.68f;
             for (int i = 0; i < title.Length; i++)
             {
                 float local = Mathf.Clamp01((t - 0.18f - i * 0.025f) / 0.22f);
@@ -195,12 +204,12 @@ namespace TCT.Gameplay
                 {
                     float drop = (1f - local) * -10f;
                     GUI.color = new Color(HudPaper.r, HudPaper.g, HudPaper.b, local * fadeOut * previous.a);
-                    GUI.Label(new Rect(x, cy - 30f + drop, widths[i] + 4f, 60f), title[i].ToString(), zoneStyle);
+                    GUI.Label(new Rect(x, cy - half + drop, widths[i] + 4f, half * 2f), title[i].ToString(), zoneStyle);
                 }
                 x += widths[i] + spacing;
             }
 
-            // red rule and an italic epigraph in ink underneath
+            // red rule and italic lines in ink underneath
             float under = Mathf.Clamp01((t - 0.55f) / 0.3f) * fadeOut;
             if (inkHud.rule && under > 0f)
             {
@@ -209,14 +218,22 @@ namespace TCT.Gameplay
                 GUI.DrawTexture(new Rect((width - ruleW) * 0.5f, swash.yMax - 4f, ruleW, 12f), inkHud.rule,
                     ScaleMode.StretchToFill, true);
             }
-            string epigraph = ZoneEpigraph(zoneTitle);
-            if (epigraph != null && inkHud.serifItalic && under > 0f)
+            if (inkHud.serifItalic && under > 0f)
             {
                 zoneStyle.font = inkHud.serifItalic;
                 zoneStyle.fontSize = 19;
                 zoneStyle.alignment = TextAnchor.MiddleCenter;
-                GUI.color = new Color(HudInk.r, HudInk.g, HudInk.b, under * previous.a);
-                GUI.Label(new Rect(0f, swash.yMax + 8f, width, 28f), epigraph, zoneStyle);
+                Color lineInk = onDark ? HudPaper : HudInk;
+                GUI.color = new Color(lineInk.r, lineInk.g, lineInk.b, under * previous.a);
+                if (!string.IsNullOrEmpty(line1)) GUI.Label(new Rect(0f, swash.yMax + 8f, width, 28f), line1, zoneStyle);
+                float under2 = Mathf.Clamp01((t - 0.9f) / 0.3f) * fadeOut;
+                if (!string.IsNullOrEmpty(line2) && under2 > 0f)
+                {
+                    zoneStyle.font = inkHud.serifBold;
+                    Color accent = onDark ? new Color(0.85f, 0.32f, 0.3f) : HudBlood;
+                    GUI.color = new Color(accent.r, accent.g, accent.b, under2 * previous.a);
+                    GUI.Label(new Rect(0f, swash.yMax + 36f, width, 28f), line2, zoneStyle);
+                }
                 zoneStyle.alignment = TextAnchor.MiddleLeft;
             }
             GUI.color = previous;
