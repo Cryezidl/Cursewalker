@@ -63,6 +63,7 @@ namespace TCT.Gameplay
         public bool IsGrounded => isGrounded;
         internal float FeetY => bodyCollider.bounds.min.y;
         internal float BodyHeight => bodyCollider.bounds.size.y;
+        internal float BodyHalfWidth => bodyCollider.bounds.extents.x;
         internal bool Guarding { get; set; }
         public PlayerState State { get; private set; } = PlayerState.Idle;
 
@@ -92,7 +93,7 @@ namespace TCT.Gameplay
             rb.freezeRotation = true;
             rb.interpolation = RigidbodyInterpolation2D.Interpolate; // плавная картинка между шагами физики
             rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-            combatTravelFilter.SetLayerMask(groundLayer);
+            combatTravelFilter.SetLayerMask(groundLayer.value | LayerMask.GetMask("BossBody"));
             combatTravelFilter.useTriggers = false;
             groundContactFilter = combatTravelFilter;
             groundContactFilter.SetNormalAngle(55f, 125f);

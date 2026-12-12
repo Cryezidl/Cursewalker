@@ -195,10 +195,6 @@ MonoBehaviour:
     m_Key: preset.before-boss
     m_Metadata:
       m_Items: []
-  - m_Id: 110000000045
-    m_Key: preset.boss-fight
-    m_Metadata:
-      m_Items: []
   - m_Id: 110000000046
     m_Key: preset.after-boss
     m_Metadata:

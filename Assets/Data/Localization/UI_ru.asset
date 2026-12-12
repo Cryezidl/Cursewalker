@@ -198,10 +198,6 @@ MonoBehaviour:
     m_Localized: "Перед Звонарём · 1 000 крови"
     m_Metadata:
       m_Items: []
-  - m_Id: 110000000045
-    m_Localized: "Бой со Звонарём"
-    m_Metadata:
-      m_Items: []
   - m_Id: 110000000046
     m_Localized: "После Звонаря · награда получена"
     m_Metadata:
